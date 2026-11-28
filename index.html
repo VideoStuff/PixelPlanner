@@ -4456,8 +4456,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.12.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.12';
+// (pixelplanner-v4.13.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.13';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -8192,7 +8192,9 @@ $('#rdlgOk').addEventListener('click', async () => {
   for (const st of [() => localStorage, () => sessionStorage]){
     try { const a = st(); for (const k of Object.keys(a)) if (ours(k)) a.removeItem(k); } catch (e) {}
   }
-  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
+  // Only PixelPlanner's own offline copies ('pixelplanner-…'): other tools on the same web address (for example
+  // bohtools.com) keep their offline copies in the same browser storage, and they aren't ours to erase.
+  try { if (window.caches) for (const k of await caches.keys()) if (k.startsWith('pixelplanner-')) await caches.delete(k); } catch (e) {}
   try { await PICS.tx('readwrite', st => st.clear()); PICS.mem = []; indexedDB.deleteDatabase('pixelplanner-pictures'); } catch (e) {} // the picture library
   try { indexedDB.deleteDatabase('pixelplanner-shows'); } catch (e) {} // the shows folder and open show's file
   rdlg.hidden = true; toast('PixelPlanner was reset. Reloading…');
