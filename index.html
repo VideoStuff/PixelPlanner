@@ -804,7 +804,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <p>Once it has been opened with internet at least once, PixelPlanner, its fonts and its Excel and PowerPoint exports work offline. When you're online it picks up the latest version by itself. Your work is saved in the browser the same way as on the website.</p>
 <h2>Shows: New, Open and Save</h2>
 <p>A show is everything you've built: every layout, the Preset Guide's presets and its pictures. The <strong>New</strong>, <strong>Open</strong> and <strong>Save</strong> buttons at the top work with show files on your computer (<code>.json</code> files).</p>
-<ul><li><strong>Save</strong> (Ctrl+S): the first time, PixelPlanner asks you to choose a folder for your shows. In the window that opens, pick a folder, or click <strong>New Folder</strong> to make one (for example "PixelPlanner Shows" in Documents). You only do this once. The show is saved there, named after the show name at the top. After that, <strong>Save</strong> saves over the same file. A dot on the Save button means the show has changes that aren't saved to a file yet.</li><li><strong>Open</strong> (Ctrl+O): lists the shows in your shows folder, newest first. Click one to open it, or use <strong>Browse…</strong> to open a show from anywhere else.</li><li><strong>New</strong>: starts a blank show. If the open show has unsaved changes, it offers to save it first.</li><li><strong>Options → Save show as…</strong> (Ctrl+Shift+S) saves a copy under a new name or in another folder, and that copy becomes the open show. <strong>Options → Shows folder…</strong> changes the folder. <strong>Options → Open a .json file…</strong> opens any saved show file.</li><li>After a reload or restart, the browser may ask once for your OK to use the shows folder again: choose <strong>Allow</strong> (or <strong>Edit files</strong>).</li><li>Choosing a folder works in Chrome and Edge on a computer. In Safari, Firefox, on phones and tablets, and when PixelPlanner is opened inside another page, <strong>Save</strong> downloads the show to your Downloads folder instead, and <strong>Open</strong> asks you to pick the file.</li><li>Your work is also kept in the browser as you go, so closing the page doesn't lose it, but only a saved show file is safe from clearing the browser or <strong>Reset app</strong>.</li></ul>
+<ul><li><strong>Signed in to BOHtools</strong> (PixelPlanner at bohtools.com/pixelplanner/, with an approved account): <strong>Save</strong> puts the show in your BOHtools account instead, so it's there on any computer you sign in on, and <strong>Open</strong> lists the shows in your account as well as the ones in your shows folder. <strong>Save as</strong> can still save a copy on this computer. The New, Open and Save windows look the same in every BOHtools tool. Not signed in, everything works as described below.</li><li><strong>Save</strong> (Ctrl+S): the first time, PixelPlanner asks you to choose a folder for your shows. In the window that opens, pick a folder, or click <strong>New Folder</strong> to make one (for example "PixelPlanner Shows" in Documents). You only do this once. The show is saved there, named after the show name at the top. After that, <strong>Save</strong> saves over the same file. A dot on the Save button means the show has changes that aren't saved to a file yet.</li><li><strong>Open</strong> (Ctrl+O): lists the shows in your shows folder, newest first. Click one to open it, or use <strong>Browse…</strong> to open a show from anywhere else.</li><li><strong>New</strong>: starts a blank show. If the open show has unsaved changes, it offers to save it first.</li><li><strong>Options → Save show as…</strong> (Ctrl+Shift+S) saves a copy under a new name or in another folder, and that copy becomes the open show. <strong>Options → Shows folder…</strong> changes the folder. <strong>Options → Open a .json file…</strong> opens any saved show file.</li><li>After a reload or restart, the browser may ask once for your OK to use the shows folder again: choose <strong>Allow</strong> (or <strong>Edit files</strong>).</li><li>Choosing a folder works in Chrome and Edge on a computer. In Safari, Firefox, on phones and tablets, and when PixelPlanner is opened inside another page, <strong>Save</strong> downloads the show to your Downloads folder instead, and <strong>Open</strong> asks you to pick the file.</li><li>Your work is also kept in the browser as you go, so closing the page doesn't lose it, but only a saved show file is safe from clearing the browser or <strong>Reset app</strong>.</li></ul>
 <h2>What it does</h2>
 <h3>Screen Builder</h3>
 <ul><li>Add LED walls (by cabinet, columns and rows) and projection screens or displays (by size or diagonal).</li><li><strong>LED wall cutouts</strong>: remove cabinets in a wall's <strong>Cutouts</strong> map (or right-click a cabinet). They become holes, as if the cabinets weren't there: a screen placed behind the wall (lower in the Screens list) shows through them on the layout, in every export and in the Preset Guide, and PiPs in the hole count on the screen behind. Overlaps leave out the holes in either wall: only the strips where the screen behind tucks under remaining cabinets count, each measured across its narrow side, with one label per pair of screens.</li><li><strong>Curved and reshaped projection screens</strong>: in a screen's <strong>Shape</strong> section, bow each end out (+) or in (−) by typing an amount or using its slider (from fully in to fully out: half the end's length, so ±7.5 ft on a 15 ft high screen), and move any corner by an exact amount. Or turn on <strong>Corner handles</strong> (also in the screen's right-click menu) and drag the corners on the layout, to the nearest inch. The width, height and pixels you type are the flat face; PixelPlanner works out the projector raster (the upright box around the shape, at the face's pixel density) and uses it for the canvas and every export, with the part off the screen face shaded.</li><li><strong>Pixel density matching</strong>: resizes every screen's content so one pixel covers the same physical area as on a reference screen, then lays all screens out on one content canvas.</li><li>Arrange screens on a to-scale layout with snapping, spacing, row alignment, a ground line, rulers and a measure tool. Dragging near the canvas centre snaps to it and shows a centre line.</li><li>Objects in front of the screens: lecterns, stages, ADA ramps (with handrails), custom rectangles, shapes you draw point by point, and a 6 ft person for scale. Option to keep objects centred on the canvas as screens change.</li><li>Notes, multiple layouts per guide, undo and redo.</li><li><strong>Options → Clear layout…</strong> (or right-click the layout or its tab) removes every screen, object and note from the open layout after you confirm, so you can build it again from the first screen. A layout can have no screens.</li><li>Units in feet, feet and inches, inches or meters.</li></ul>
@@ -4456,8 +4456,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.13.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.13';
+// (pixelplanner-v4.14.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.14';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -7971,6 +7971,9 @@ function histReset(){ clearTimeout(hist.t); hist.past = []; hist.future = []; hi
 // show's own file. Elsewhere (Safari, Firefox, phones, the claude.ai viewer) Save downloads the file and Open picks one.
 const FSA = typeof window.showDirectoryPicker === 'function' && typeof window.showSaveFilePicker === 'function' && window.top === window.self;
 const SHOW = {dir: null, file: null, fileName: null, saved: null};
+// On bohtools.com, New / Open / Save come from the shared BOHtools buttons instead (set up below), the same in every
+// BOHtools tool; they also save to the person's BOHtools account. Elsewhere this stays null and the code here is used.
+let SHARED = null;
 const SHOW_TYPES = [{description: 'PixelPlanner show', accept: {'application/json': ['.json']}}];
 // The folder and the open show's file are kept in IndexedDB: browsers can store these handles there, but not in localStorage.
 const SHOWDB = {
@@ -7992,9 +7995,11 @@ function showMark(){
   b.classList.toggle('dirty', d);
   b.title = (d ? 'Save show: it has changes that aren\'t saved to a file yet' : 'Save show: everything is saved') + (where ? ' (' + where + ')' : '') + ' (Ctrl+S)';
 }
-function showMarkSoon(){ clearTimeout(showMarkSoon.t); showMarkSoon.t = setTimeout(showMark, 400); } // hoisted, as save() calls it before this runs
+function showMarkSoon(){ if (SHARED){ SHARED.changed(); return; } clearTimeout(showMarkSoon.t); showMarkSoon.t = setTimeout(showMark, 400); } // hoisted, as save() calls it before this runs
 // The show now matches this file (just saved or opened, or a new show with no file yet).
 function showSet(file, name){
+  // With the shared BOHtools buttons: the same show tidied up counts as still saved; anything else opened has no file yet.
+  if (SHARED){ if (file === SHOW.file && name === SHOW.fileName) SHARED.resaved(); else SHARED.detached(); return; }
   SHOW.file = file || null; SHOW.fileName = name || null; SHOW.saved = showPrint();
   store('pp-show', JSON.stringify({fileName: SHOW.fileName, saved: SHOW.saved})); SHOWDB.put('file', SHOW.file); showMark();
 }
@@ -8060,6 +8065,7 @@ async function downloadShow(){
 }
 let showBusy = false; // one save or open at a time, so a double click doesn't open two windows
 async function saveShow(){
+  if (SHARED){ histCommit(); return SHARED.save(); }
   if (showBusy) return; showBusy = true;
   try {
     histCommit();
@@ -8085,6 +8091,7 @@ async function saveShow(){
   finally { showBusy = false; }
 }
 async function saveShowAs(){
+  if (SHARED){ histCommit(); return SHARED.saveAs(); }
   if (showBusy) return; showBusy = true;
   try {
     histCommit();
@@ -8107,6 +8114,7 @@ const osDlg = $('#openShowDlg');
 let osReturn = null;
 const closeOpenShow = () => { osDlg.hidden = true; if (osReturn && osReturn.focus) osReturn.focus({preventScroll: true}); };
 async function openShow(){
+  if (SHARED) return SHARED.open();
   if (!FSA){ $('#fileIn').click(); return; }
   osReturn = document.activeElement;
   const dirty = showDirty();
@@ -8140,18 +8148,26 @@ $('#osBrowse').addEventListener('click', async () => {
   if (await openShowFile(h)) closeOpenShow();
 });
 // New: a blank show with nothing in it, after asking if the open one has unsaved changes.
+// A blank show: nothing in it, named "Untitled show", with its own undo history.
+async function blankShow(){
+  closeEditor(); closeCtx(); multi.clear(); selObj = null; cornerEd = null; meas = null;
+  freshStart(); firstOpen = false; S.name = 'Untitled show'; view = null;
+  await PICS.replace([]); pgSetState(null, []);
+  if (document.body.classList.contains('tab-presets')) pgPost({type: 'pp-screens', canvases: pgCanvases(), name: S.name});
+  refreshAll(); save(); histReset();
+}
 async function newShow(){
+  if (SHARED){
+    if (await SHARED.newShow()){ const n = $('#pname'); n.focus(); n.select(); toast('New show. Type its name at the top, then add your first screen.'); }
+    return;
+  }
   if (showDirty()){
     const v = await askShow('Start a new show?', `${S.name || 'The open show'} has changes that aren't saved to a file. Save it first, or they'll be lost (the new show replaces it in this browser).`,
       [{label: 'Save first', value: 'save'}, '|', {label: 'Cancel', value: null}, {label: 'Don\'t save', value: 'go', cls: 'danger'}]);
     if (!v) return;
     if (v === 'save'){ await saveShow(); if (showDirty()) return; } // the save didn't happen, so keep the show
   }
-  closeEditor(); closeCtx(); multi.clear(); selObj = null; cornerEd = null; meas = null;
-  freshStart(); firstOpen = false; S.name = 'Untitled show'; view = null;
-  await PICS.replace([]); pgSetState(null, []);
-  if (document.body.classList.contains('tab-presets')) pgPost({type: 'pp-screens', canvases: pgCanvases(), name: S.name});
-  refreshAll(); save(); histReset(); showSet(null, null);
+  await blankShow(); showSet(null, null);
   const n = $('#pname'); n.focus(); n.select(); toast('New show. Type its name at the top, then add your first screen.');
 }
 $('#btnNewShow').addEventListener('click', newShow);
@@ -8160,6 +8176,7 @@ $('#btnSaveShow').addEventListener('click', saveShow);
 $('#btnSaveJson').addEventListener('click', () => { setOpt(false); saveShowAs(); });
 $('#btnShowsDir').addEventListener('click', async () => {
   setOpt(false);
+  if (SHARED){ SHARED.pickFolder(); return; }
   if (!FSA){ toast('This browser saves shows to your Downloads folder. Use Chrome or Edge on a computer to choose a folder.'); return; }
   pickShowsDir();
 });
@@ -8170,6 +8187,33 @@ document.addEventListener('keydown', e => {
   if (k === 'o' && e.shiftKey) return;
   e.preventDefault(); showKey(k, e.shiftKey);
 });
+// On bohtools.com: the shared BOHtools New / Open / Save (bohtools.com/shared/bohtools-shows.js). They keep using the
+// shows folder chosen here before, and the open show's file, the first time. If they can't load (PixelPlanner opened
+// from another address or as a downloaded file), the code above carries on as before.
+(async () => {
+  if (!/^https?:$/.test(location.protocol)) return;
+  try {
+    const m = await import('/shared/bohtools-shows.js');
+    await 0; // after the whole script has started
+    SHARED = await m.attachShows({
+      tool: 'pixelplanner', toolName: 'PixelPlanner', ext: '.json',
+      name: () => S.name || 'Untitled show',
+      rename: n => { S.name = n; $('#pname').value = n; save(); },
+      contents: async () => { histCommit(); return guideFileJSON(PICS.clean(await PICS.all())); },
+      load: async (text, fname) => loadGuide(JSON.parse(text), fname),
+      blank: () => blankShow(),
+      fingerprint: () => showPrint(),
+      toast: m => toast(m),
+      theme: () => (document.documentElement.getAttribute('data-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')),
+      status: st => {
+        const b = $('#btnSaveShow'); if (!b) return;
+        b.classList.toggle('dirty', st.dirty);
+        b.title = (st.dirty ? 'Save show: it has changes that aren\'t saved yet' : 'Save show: everything is saved') + (st.fileName ? ' (' + st.fileName.replace(/\.json$/i, '') + ', in ' + st.place + ')' : '') + ' (Ctrl+S)';
+      },
+      legacy: async () => ({dir: await SHOWDB.get('dir'), file: await SHOWDB.get('file'), fileName: SHOW.fileName, saved: SHOW.saved}),
+    });
+  } catch (e) { SHARED = null; }
+})();
 // Loading the example wipes the current guide, so ask first (the viewer blocks the browser's own confirm()).
 const cdlg = $('#confirmDlg');
 let cdlgReturn = null;
@@ -8188,7 +8232,7 @@ rdlg.addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagati
 $('#rdlgSaveFirst').addEventListener('click', saveShow);
 $('#rdlgOk').addEventListener('click', async () => {
   window.__ppResetting = true; clearTimeout(saveT); clearTimeout(hist.t);
-  const ours = k => /^(mcg-|pp-|msg\.|presetguide)/.test(k);
+  const ours = k => /^(mcg-|pp-|msg\.|presetguide)/.test(k) || k === 'bohtools-shows:pixelplanner';
   for (const st of [() => localStorage, () => sessionStorage]){
     try { const a = st(); for (const k of Object.keys(a)) if (ours(k)) a.removeItem(k); } catch (e) {}
   }
@@ -8196,7 +8240,7 @@ $('#rdlgOk').addEventListener('click', async () => {
   // bohtools.com) keep their offline copies in the same browser storage, and they aren't ours to erase.
   try { if (window.caches) for (const k of await caches.keys()) if (k.startsWith('pixelplanner-')) await caches.delete(k); } catch (e) {}
   try { await PICS.tx('readwrite', st => st.clear()); PICS.mem = []; indexedDB.deleteDatabase('pixelplanner-pictures'); } catch (e) {} // the picture library
-  try { indexedDB.deleteDatabase('pixelplanner-shows'); } catch (e) {} // the shows folder and open show's file
+  try { indexedDB.deleteDatabase('pixelplanner-shows'); indexedDB.deleteDatabase('bohtools-shows-pixelplanner'); } catch (e) {} // the shows folder and open show's file
   rdlg.hidden = true; toast('PixelPlanner was reset. Reloading…');
   setTimeout(() => { try { location.reload(); } catch (e) {} }, 400);
   // If this view can't reload itself, start fresh in place.
