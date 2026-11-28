@@ -6,7 +6,7 @@ Plan multiscreen video layouts for live events: LED walls, projection screens an
 
 **Open the app:** https://videostuff.github.io/PixelPlanner/
 
-It is a single web page (`index.html`). Nothing to install: open it in a current Chrome, Edge, Firefox or Safari. Your work is saved in your browser and can be saved to and opened from a `.json` file.
+It is a single web page (`index.html`). Nothing to install: open it in a current Chrome, Edge, Firefox or Safari. Your work is saved in your browser, and each show can be saved as a file on your computer.
 
 ## Install it
 
@@ -17,6 +17,18 @@ PixelPlanner can be installed as an app, so it opens in its own window with its 
 - **Safari on Mac:** choose **File → Add to Dock**.
 
 Once it has been opened with internet at least once, PixelPlanner, its fonts and its Excel and PowerPoint exports work offline. When you're online it picks up the latest version by itself. Your work is saved in the browser the same way as on the website.
+
+## Shows: New, Open and Save
+
+A show is everything you've built: every layout, the Preset Guide's presets and its pictures. The **New**, **Open** and **Save** buttons at the top work with show files on your computer (`.json` files).
+
+- **Save** (Ctrl+S): the first time, PixelPlanner asks you to choose a folder for your shows. In the window that opens, pick a folder, or click **New Folder** to make one (for example "PixelPlanner Shows" in Documents). You only do this once. The show is saved there, named after the show name at the top. After that, **Save** saves over the same file. A dot on the Save button means the show has changes that aren't saved to a file yet.
+- **Open** (Ctrl+O): lists the shows in your shows folder, newest first. Click one to open it, or use **Browse…** to open a show from anywhere else.
+- **New**: starts a blank show. If the open show has unsaved changes, it offers to save it first.
+- **Options → Save show as…** (Ctrl+Shift+S) saves a copy under a new name or in another folder, and that copy becomes the open show. **Options → Shows folder…** changes the folder. **Options → Open a .json file…** opens any saved show file.
+- After a reload or restart, the browser may ask once for your OK to use the shows folder again: choose **Allow** (or **Edit files**).
+- Choosing a folder works in Chrome and Edge on a computer. In Safari, Firefox, on phones and tablets, and when PixelPlanner is opened inside another page, **Save** downloads the show to your Downloads folder instead, and **Open** asks you to pick the file.
+- Your work is also kept in the browser as you go, so closing the page doesn't lose it, but only a saved show file is safe from clearing the browser or **Reset app**.
 
 ## What it does
 
@@ -39,7 +51,7 @@ Once it has been opened with internet at least once, PixelPlanner, its fonts and
 - **Page Up / Page Down** step through presets.
 - Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.
 - **Ruler** (or press **M**): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under **Snap ruler ends to** in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. **Lock** a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its **Length**, **Across** or **Down** in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick **Include ruler measurements** in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.
-- **Picture library**: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the guide's `.json`, and shown in the PowerPoint and Excel exports.
+- **Picture library**: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.
 - Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.
 - **Export…** lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary: a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels.
 
@@ -56,7 +68,7 @@ Once it has been opened with internet at least once, PixelPlanner, its fonts and
 1. Open the app link above.
 2. You start with a blank layout. The first time, a welcome box offers to load an example layout instead (it's also in **Options → Load example**): an LED wall standing on its ground support on the ground line, with a projection screen each side. Add your screens on the left.
 3. Arrange them on the layout, then switch to **Preset Guide** to plan PiPs.
-4. Use the **Export** tab under the layout for files, and **Options → Save .json** to keep your work.
+4. Use the **Export** tab under the layout for files, and **Save** at the top to keep your show as a file on your computer.
 
 Hover over (or tap) a circled **i** to see what a section does. Press **?** (or **Options → Keyboard shortcuts**) for every shortcut, and use **Options → Layout text size** to make the labels on both layouts smaller or larger.
 

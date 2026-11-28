@@ -362,6 +362,18 @@ td.acc{color:var(--accent)}
 .cdlg h3{margin:0;font-family:var(--f-display);font-size:20px;text-wrap:balance}
 .cdlg p{margin:0;color:var(--muted);font-size:14px}
 .cdlg-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+/* Show file buttons (New, Open, Save) at the top, and the Open show list. */
+.showbar{display:flex;gap:4px}
+.btn.sb{display:inline-flex;align-items:center;gap:6px;padding:6px 10px}
+.btn.sb svg{width:18px;height:18px;flex:none}
+.btn.sb.dirty::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.shows-list{display:grid;gap:4px;max-height:min(50vh,360px);overflow-y:auto;margin:0;padding:0;list-style:none}
+.shows-list button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:9px 10px;font:500 14px var(--f-body);color:var(--ink);cursor:pointer}
+.shows-list button:hover,.shows-list button:focus-visible{border-color:var(--accent)}
+.shows-list .when{color:var(--muted);font-size:12px;white-space:nowrap}
+.shows-list .cur{font-weight:700}
+.cdlg .warn{color:var(--danger)}
+.cdlg .folder{font:600 13px var(--f-mono);color:var(--ink);word-break:break-all}
 /* Test pattern pop-up */
 .tp-back{position:fixed;inset:0;z-index:55;background:rgba(5,7,10,.72);display:flex;align-items:center;justify-content:center;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
@@ -529,14 +541,20 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
     <button type="button" role="tab" id="tabBuilder" aria-selected="true" aria-pressed="true" aria-controls="side">Screen Builder</button><button type="button" role="tab" id="tabPresets" aria-selected="false" aria-pressed="false" aria-controls="pgWrap">Preset Guide</button>
   </div>
   <div class="hdr-tools">
+    <div class="showbar" role="group" aria-label="Show file">
+      <button class="btn sb" id="btnNewShow" type="button" title="New show: start a blank show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg><span>New</span></button>
+      <button class="btn sb" id="btnOpenShow" type="button" title="Open show: open a show saved on this computer (Ctrl+O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1"/><path d="M3 7v11a2 2 0 0 0 2 2h12.5a2 2 0 0 0 1.9-1.4L22 12H7.5a2 2 0 0 0-1.9 1.4L3 20"/></svg><span>Open</span></button>
+      <button class="btn sb" id="btnSaveShow" type="button" title="Save show to this computer (Ctrl+S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span>Save</span></button>
+    </div>
     <div class="seg builder-only" role="group" aria-label="Physical units" id="units">
       <button type="button" data-u="ft">ft</button><button type="button" data-u="ftin" title="Feet and inches, like 6' 6&quot;">ft-in</button><button type="button" data-u="in">in</button><button type="button" data-u="m">m</button>
     </div>
     <div class="optwrap">
       <button class="btn ghost" id="btnOptions" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="optMenu">Options <span aria-hidden="true">▾</span></button>
       <div class="optmenu" id="optMenu" role="group" aria-label="Options" hidden>
-        <button class="optitem" id="btnImport" type="button">Open .json</button>
-        <button class="optitem" id="btnSaveJson" type="button">Save .json</button>
+        <button class="optitem" id="btnSaveJson" type="button" title="Save a copy of the show under a new name or in another folder">Save show as… <kbd style="margin-left:auto">Ctrl+Shift+S</kbd></button>
+        <button class="optitem" id="btnImport" type="button" title="Open any PixelPlanner .json file, from any folder">Open a .json file…</button>
+        <button class="optitem" id="btnShowsDir" type="button" title="Choose the folder on this computer where shows are saved">Shows folder…</button>
         <div class="optsep" role="separator"></div>
         <div class="optsec builder-only">
           <span class="eyebrow">Layout view</span>
@@ -779,20 +797,23 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <h1>PixelPlanner</h1>
 <p>Plan multiscreen video layouts for live events: LED walls, projection screens and monitors. PixelPlanner works out each screen's pixels, builds the content canvas, and exports the guides and templates your content, playback and switcher teams need.</p>
 <p><strong>Disclaimer:</strong> PixelPlanner was created by AI and tested by live event industry professionals. Check its numbers against your equipment's specifications before you rely on them for a show.</p>
-<p>Your work is saved in your browser and can be saved to and opened from a <code>.json</code> file.</p>
+<p>Your work is saved in your browser, and each show can be saved as a file on your computer.</p>
 <h2>Install it</h2>
 <p>PixelPlanner can be installed as an app, so it opens in its own window with its own icon and works without internet:</p>
 <ul><li><strong>Chrome or Edge (Windows, Mac, Android):</strong> click the install icon at the right end of the address bar, or open the browser's menu and choose <strong>Install PixelPlanner</strong> (on Android: <strong>Add to Home screen</strong> or <strong>Install app</strong>).</li><li><strong>Safari on iPhone or iPad:</strong> tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>.</li><li><strong>Safari on Mac:</strong> choose <strong>File → Add to Dock</strong>.</li></ul>
 <p>Once it has been opened with internet at least once, PixelPlanner, its fonts and its Excel and PowerPoint exports work offline. When you're online it picks up the latest version by itself. Your work is saved in the browser the same way as on the website.</p>
+<h2>Shows: New, Open and Save</h2>
+<p>A show is everything you've built: every layout, the Preset Guide's presets and its pictures. The <strong>New</strong>, <strong>Open</strong> and <strong>Save</strong> buttons at the top work with show files on your computer (<code>.json</code> files).</p>
+<ul><li><strong>Save</strong> (Ctrl+S): the first time, PixelPlanner asks you to choose a folder for your shows. In the window that opens, pick a folder, or click <strong>New Folder</strong> to make one (for example "PixelPlanner Shows" in Documents). You only do this once. The show is saved there, named after the show name at the top. After that, <strong>Save</strong> saves over the same file. A dot on the Save button means the show has changes that aren't saved to a file yet.</li><li><strong>Open</strong> (Ctrl+O): lists the shows in your shows folder, newest first. Click one to open it, or use <strong>Browse…</strong> to open a show from anywhere else.</li><li><strong>New</strong>: starts a blank show. If the open show has unsaved changes, it offers to save it first.</li><li><strong>Options → Save show as…</strong> (Ctrl+Shift+S) saves a copy under a new name or in another folder, and that copy becomes the open show. <strong>Options → Shows folder…</strong> changes the folder. <strong>Options → Open a .json file…</strong> opens any saved show file.</li><li>After a reload or restart, the browser may ask once for your OK to use the shows folder again: choose <strong>Allow</strong> (or <strong>Edit files</strong>).</li><li>Choosing a folder works in Chrome and Edge on a computer. In Safari, Firefox, on phones and tablets, and when PixelPlanner is opened inside another page, <strong>Save</strong> downloads the show to your Downloads folder instead, and <strong>Open</strong> asks you to pick the file.</li><li>Your work is also kept in the browser as you go, so closing the page doesn't lose it, but only a saved show file is safe from clearing the browser or <strong>Reset app</strong>.</li></ul>
 <h2>What it does</h2>
 <h3>Screen Builder</h3>
 <ul><li>Add LED walls (by cabinet, columns and rows) and projection screens or displays (by size or diagonal).</li><li><strong>LED wall cutouts</strong>: remove cabinets in a wall's <strong>Cutouts</strong> map (or right-click a cabinet). They become holes, as if the cabinets weren't there: a screen placed behind the wall (lower in the Screens list) shows through them on the layout, in every export and in the Preset Guide, and PiPs in the hole count on the screen behind. Overlaps leave out the holes in either wall: only the strips where the screen behind tucks under remaining cabinets count, each measured across its narrow side, with one label per pair of screens.</li><li><strong>Curved and reshaped projection screens</strong>: in a screen's <strong>Shape</strong> section, bow each end out (+) or in (−) by typing an amount or using its slider (from fully in to fully out: half the end's length, so ±7.5 ft on a 15 ft high screen), and move any corner by an exact amount. Or turn on <strong>Corner handles</strong> (also in the screen's right-click menu) and drag the corners on the layout, to the nearest inch. The width, height and pixels you type are the flat face; PixelPlanner works out the projector raster (the upright box around the shape, at the face's pixel density) and uses it for the canvas and every export, with the part off the screen face shaded.</li><li><strong>Pixel density matching</strong>: resizes every screen's content so one pixel covers the same physical area as on a reference screen, then lays all screens out on one content canvas.</li><li>Arrange screens on a to-scale layout with snapping, spacing, row alignment, a ground line, rulers and a measure tool. Dragging near the canvas centre snaps to it and shows a centre line.</li><li>Objects in front of the screens: lecterns, stages, ADA ramps (with handrails), custom rectangles, shapes you draw point by point, and a 6 ft person for scale. Option to keep objects centred on the canvas as screens change.</li><li>Notes, multiple layouts per guide, undo and redo.</li><li><strong>Options → Clear layout…</strong> (or right-click the layout or its tab) removes every screen, object and note from the open layout after you confirm, so you can build it again from the first screen. A layout can have no screens.</li><li>Units in feet, feet and inches, inches or meters.</li></ul>
 <h3>Preset Guide</h3>
-<ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the guide's <code>.json</code>, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export…</strong> lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary: a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels.</li></ul>
+<ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export…</strong> lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary: a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels.</li></ul>
 <h3>Exports</h3>
 <ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack, PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. Every section's text is filled in for you and can be edited; text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. The guide warns you about sizes H.264 can't handle.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
 <h2>Using it</h2>
-<ol><li>You start with a blank layout. The first time, a welcome box offers to load an example layout instead (it's also in <strong>Options → Load example</strong>): an LED wall standing on its ground support on the ground line, with a projection screen each side. Add your screens on the left.</li><li>Arrange them on the layout, then switch to <strong>Preset Guide</strong> to plan PiPs.</li><li>Use the <strong>Export</strong> tab under the layout for files, and <strong>Options → Save .json</strong> to keep your work.</li></ol>
+<ol><li>You start with a blank layout. The first time, a welcome box offers to load an example layout instead (it's also in <strong>Options → Load example</strong>): an LED wall standing on its ground support on the ground line, with a projection screen each side. Add your screens on the left.</li><li>Arrange them on the layout, then switch to <strong>Preset Guide</strong> to plan PiPs.</li><li>Use the <strong>Export</strong> tab under the layout for files, and <strong>Save</strong> at the top to keep your show as a file on your computer.</li></ol>
 <p>Hover over (or tap) a circled <strong>i</strong> to see what a section does. Press <strong>?</strong> (or <strong>Options → Keyboard shortcuts</strong>) for every shortcut, and use <strong>Options → Layout text size</strong> to make the labels on both layouts smaller or larger.</p>
 <p><strong>Options → Reset app</strong> clears everything PixelPlanner has saved in this browser and starts again with a blank layout and the welcome box.</p>
 <!-- README:END -->
@@ -2723,6 +2744,8 @@ svg.addEventListener('dblclick',e=>{
 
 /* ---------- keyboard ---------- */
 window.addEventListener('keydown',e=>{
+  // Ctrl+S, Ctrl+Shift+S and Ctrl+O save and open the show, which the main page does.
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&/^[so]$/i.test(e.key)&&!(e.shiftKey&&/o/i.test(e.key))){e.preventDefault(); try{parent.postMessage({type:'pp-show-key',k:e.key.toLowerCase(),shift:e.shiftKey},'*');}catch(err){} return;}
   const tg=e.target.tagName; if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT') return;
   if((e.ctrlKey||e.metaKey)&&(e.key==='z'||e.key==='Z')){e.preventDefault();e.shiftKey?redo():undo();return;}
   if((e.ctrlKey||e.metaKey)&&(e.key==='y'||e.key==='Y')){e.preventDefault();redo();return;}
@@ -4363,9 +4386,9 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 <div id="resetDlg" class="cdlg-back" hidden>
   <div class="cdlg" role="alertdialog" aria-modal="true" aria-labelledby="rdlgTitle" aria-describedby="rdlgText">
     <h3 id="rdlgTitle">Reset PixelPlanner?</h3>
-    <p id="rdlgText">This erases everything PixelPlanner has saved in this browser: every layout, screen, object and note, all presets and PiPs in the Preset Guide, and your settings. The app then reloads as if opened for the first time. This can't be undone, so save a .json first if you want to keep your work.</p>
+    <p id="rdlgText">This erases everything PixelPlanner has saved in this browser: every layout, screen, object and note, all presets and PiPs in the Preset Guide, and your settings. The app then reloads as if opened for the first time. This can't be undone, so save your show first if you want to keep your work.</p>
     <div class="cdlg-actions">
-      <button class="btn" type="button" id="rdlgSaveFirst">Save .json first</button>
+      <button class="btn" type="button" id="rdlgSaveFirst">Save show first</button>
       <span style="flex:1"></span>
       <button class="btn" type="button" id="rdlgCancel">Cancel</button>
       <button class="btn danger arm" type="button" id="rdlgOk">Reset everything</button>
@@ -4383,6 +4406,28 @@ picTx('readonly',st=>st.getAll()).then(list=>{
     </div>
   </div>
 </div>
+<div id="askDlg" class="cdlg-back" hidden>
+  <div class="cdlg" role="alertdialog" aria-modal="true" aria-labelledby="askTitle" aria-describedby="askText">
+    <h3 id="askTitle"></h3>
+    <p id="askText"></p>
+    <div class="cdlg-actions" id="askActions"></div>
+  </div>
+</div>
+<div id="openShowDlg" class="cdlg-back" hidden>
+  <div class="cdlg" role="dialog" aria-modal="true" aria-labelledby="osTitle">
+    <h3 id="osTitle">Open a show</h3>
+    <p id="osWarn" class="warn" hidden></p>
+    <p id="osWhere"></p>
+    <ul class="shows-list" id="osList"></ul>
+    <div class="cdlg-actions">
+      <button class="btn" type="button" id="osFolder">Shows folder…</button>
+      <button class="btn" type="button" id="osSaveFirst" hidden>Save first</button>
+      <span style="flex:1"></span>
+      <button class="btn" type="button" id="osCancel">Cancel</button>
+      <button class="btn primary" type="button" id="osBrowse">Browse…</button>
+    </div>
+  </div>
+</div>
 <div id="welcomeDlg" class="cdlg-back" hidden>
   <div class="cdlg" role="dialog" aria-modal="true" aria-labelledby="wlcTitle" aria-describedby="wlcText">
     <h3 id="wlcTitle">Welcome to PixelPlanner</h3>
@@ -4397,9 +4442,9 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 <div id="confirmDlg" class="cdlg-back" hidden>
   <div class="cdlg" role="alertdialog" aria-modal="true" aria-labelledby="cdlgTitle" aria-describedby="cdlgText">
     <h3 id="cdlgTitle">Replace your layout with the example?</h3>
-    <p id="cdlgText">Loading the example replaces every screen, gap, label and setting in this guide. This can't be undone. Save a .json first if you want to keep your current layout.</p>
+    <p id="cdlgText">Loading the example replaces every screen, gap, label and setting in this guide. This can't be undone. Save your show first if you want to keep your current layout.</p>
     <div class="cdlg-actions">
-      <button class="btn" type="button" id="cdlgSaveFirst">Save .json first</button>
+      <button class="btn" type="button" id="cdlgSaveFirst">Save show first</button>
       <span style="flex:1"></span>
       <button class="btn" type="button" id="cdlgCancel">Cancel</button>
       <button class="btn danger arm" type="button" id="cdlgOk">Load example</button>
@@ -4411,8 +4456,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.11.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.11';
+// (pixelplanner-v4.12.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.12';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -4919,6 +4964,7 @@ function save(){
   // Typing in a box is grouped into one undo step; anything else (drags, buttons, menus) is its own step.
   const typing = performance.now() - lastTyped < 50; // this save comes from a keystroke in a text box
   clearTimeout(hist.t); hist.t = setTimeout(histCommit, typing ? 600 : 0);
+  showMarkSoon();
 }
 
 /* ---------- undo / redo ---------- */
@@ -7605,12 +7651,13 @@ const KEYS = {
     ['R', 'Rulers on or off'], ['M', 'Measure tool on or off'], ['F', 'Full screen layout on or off'], ['+ / −', 'Zoom in or out'], ['0', 'Fit the view'],
     ['Arrow keys', 'Nudge the selected screen, object or note 1 in (1 cm in meters)'], ['Shift + arrow keys', 'Nudge 1 ft (10 cm in meters)'],
     ['Delete', 'Delete what is selected'], ['Ctrl + C / Ctrl + V', 'Copy and paste screens or objects'], ['Ctrl + Z', 'Undo'], ['Ctrl + Shift + Z or Ctrl + Y', 'Redo'],
+    ['Ctrl + S', 'Save the show'], ['Ctrl + Shift + S', 'Save the show as a new file'], ['Ctrl + O', 'Open a show'],
     ['Shift-click or Ctrl-click', 'Add to the selection, or take out'], ['Shift-drag on the background', 'Select everything in a box'], ['Shift while dragging', 'Keep the movement straight'],
     ['Double-click', 'Edit a screen, object or note'], ['Enter / Backspace / Esc', 'While drawing a shape: finish it, remove the last corner, cancel'], ['Esc', 'Close the menu or editor, stop measuring, clear the selection, leave full screen'], ['?', 'This list']]],
   presets: ['Preset Guide layout', [
     ['M', 'Ruler on or off'], ['F', 'Full screen layout on or off'], ['+ / −', 'Zoom in or out'], ['0', 'Fit the canvas'], ['Page Down / Page Up', 'Next or previous preset'],
     ['Arrow keys', 'Nudge the selected PiP, screen or ruler 1 px'], ['Shift + arrow keys', 'Nudge 10 px'], ['Delete', 'Delete what is selected'],
-    ['Ctrl + C / Ctrl + V', 'Copy and paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Shift + Z or Ctrl + Y', 'Redo'],
+    ['Ctrl + C / Ctrl + V', 'Copy and paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Shift + Z or Ctrl + Y', 'Redo'], ['Ctrl + S / Ctrl + O', 'Save or open the show'],
     ['Shift-click or Ctrl-click', 'Pick several PiPs, to move, line up, space out or match them'], ['Ctrl while dragging', 'Place freely, without snapping'], ['Shift while drawing a ruler', 'Keep the ruler straight'],
     ['Double-click', 'Rename a PiP or screen'], ['Right-click or press and hold', 'Menu: create PiPs and quick layouts, layer order, lock'], ['Esc', 'Stop measuring, clear the selection, leave full screen'], ['?', 'This list']]],
 };
@@ -7900,18 +7947,228 @@ function guideFileJSON(pics){
     contentCanvas: contentCanvasJSON(S.cur), layoutCanvases: S.layouts.map(l => contentCanvasJSON(l.id))}, S, pgState ? {presetGuide: pgState} : {},
     pics && pics.length ? {presetGuideImages: pics} : {}), null, 2);
 }
-$('#btnSaveJson').addEventListener('click', async () => { const j = guideFileJSON(PICS.clean(await PICS.all())); offer(slug(S.name) + '.json', j, () => copyText(j, 'Saving is unavailable here, so the JSON was copied instead')); });
-$('#btnImport').addEventListener('click', () => $('#fileIn').click());
+// Opens a guide (or a standalone Preset Guide Builder file) that has been read from a file. Returns false if it isn't one.
+async function loadGuide(raw, fname){
+  // A project saved by the standalone Preset Guide Builder: its presets come into the Preset Guide tab.
+  if (raw && Array.isArray(raw.presets) && raw.presets.length && Array.isArray(raw.screens) && !raw.layouts && !raw.match){
+    pgSetState(raw); setSection('presets'); toast('Opened the presets from ' + fname); return true;
+  }
+  const n = sanitize(raw); if (!n) return false; S = n; view = null; refreshAll();
+  const pics = PICS.clean(raw.presetGuideImages); await PICS.replace(pics); pgSetState(raw.presetGuide, pics); /* the guide's own pictures replace the library */ if (document.body.classList.contains('tab-presets')) pgPost({type: 'pp-screens', canvases: pgCanvases(), name: S.name}); if (!wlc.hidden) closeWelcome(); /* an opened guide answers the welcome box */
+  save(); histReset(); toast('Opened ' + fname); return true;
+}
+$('#btnImport').addEventListener('click', () => { setOpt(false); $('#fileIn').click(); });
 $('#fileIn').addEventListener('change', async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-  try { const raw = JSON.parse(await f.text());
-    // A project saved by the standalone Preset Guide Builder: its presets come into the Preset Guide tab.
-    if (raw && Array.isArray(raw.presets) && raw.presets.length && Array.isArray(raw.screens) && !raw.layouts && !raw.match){
-      pgSetState(raw); setSection('presets'); toast('Opened the presets from ' + f.name); return;
-    }
-    const n = sanitize(raw); if (!n) throw 0; S = n; view = null; refreshAll();
-    const pics = PICS.clean(raw.presetGuideImages); await PICS.replace(pics); pgSetState(raw.presetGuide, pics); /* the guide's own pictures replace the library */ if (document.body.classList.contains('tab-presets')) pgPost({type: 'pp-screens', canvases: pgCanvases(), name: S.name}); if (!wlc.hidden) closeWelcome(); /* an opened guide answers the welcome box */ toast('Opened ' + f.name); }
+  try { if (!await loadGuide(JSON.parse(await f.text()), f.name)) throw 0; showSet(null, f.name); }
   catch(err){ toast('That file is not a guide saved from this tool.'); }
+});
+function histReset(){ clearTimeout(hist.t); hist.past = []; hist.future = []; hist.cur = histSnap(); histButtons(); } // a new or opened show starts its own undo history
+
+/* ---------- show files (New, Open, Save) ---------- */
+// A show is the whole guide (every layout, the Preset Guide and its pictures) in one .json file. Where the browser allows
+// it (Chrome and Edge on a computer), shows are kept in a folder the user picks once, and Save writes straight back to the
+// show's own file. Elsewhere (Safari, Firefox, phones, the claude.ai viewer) Save downloads the file and Open picks one.
+const FSA = typeof window.showDirectoryPicker === 'function' && typeof window.showSaveFilePicker === 'function' && window.top === window.self;
+const SHOW = {dir: null, file: null, fileName: null, saved: null};
+const SHOW_TYPES = [{description: 'PixelPlanner show', accept: {'application/json': ['.json']}}];
+// The folder and the open show's file are kept in IndexedDB: browsers can store these handles there, but not in localStorage.
+const SHOWDB = {
+  db(){ if (this.p) return this.p; return this.p = new Promise(res => { try { const r = indexedDB.open('pixelplanner-shows', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('h'); r.onsuccess = () => res(r.result); r.onerror = r.onblocked = () => res(null); } catch (e) { res(null); } }); },
+  async get(k){ const db = await this.db(); if (!db) return null; return new Promise(res => { try { const q = db.transaction('h').objectStore('h').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch (e) { res(null); } }); },
+  async put(k, v){ const db = await this.db(); if (!db || window.__ppResetting) return; try { const t = db.transaction('h', 'readwrite'); v ? t.objectStore('h').put(v, k) : t.objectStore('h').delete(k); } catch (e) {} },
+};
+// What the show looks like now, as a short fingerprint, to tell whether it has changes that aren't saved to a file.
+function showPrint(){
+  const t = JSON.stringify(Object.assign({}, S, {sel: undefined})) + '|' + JSON.stringify(pgState || null);
+  let h = 2166136261; for (let i = 0; i < t.length; i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36) + t.length.toString(36);
+}
+const showDirty = () => SHOW.saved !== showPrint();
+function showMark(){
+  const b = $('#btnSaveShow'); if (!b) return;
+  const d = showDirty(), where = SHOW.fileName || '';
+  b.classList.toggle('dirty', d);
+  b.title = (d ? 'Save show: it has changes that aren\'t saved to a file yet' : 'Save show: everything is saved') + (where ? ' (' + where + ')' : '') + ' (Ctrl+S)';
+}
+function showMarkSoon(){ clearTimeout(showMarkSoon.t); showMarkSoon.t = setTimeout(showMark, 400); } // hoisted, as save() calls it before this runs
+// The show now matches this file (just saved or opened, or a new show with no file yet).
+function showSet(file, name){
+  SHOW.file = file || null; SHOW.fileName = name || null; SHOW.saved = showPrint();
+  store('pp-show', JSON.stringify({fileName: SHOW.fileName, saved: SHOW.saved})); SHOWDB.put('file', SHOW.file); showMark();
+}
+(async () => { // after a reload: the same folder, file and saved state as before
+  await 0; // runs once the whole script has started, as the fingerprint needs the Preset Guide's state
+  try { const v = JSON.parse(store('pp-show') || 'null'); if (v){ SHOW.fileName = v.fileName || null; SHOW.saved = v.saved || null; } } catch (e) {}
+  if (SHOW.saved === null) SHOW.saved = showPrint(); // first time with show files: what's open counts as saved
+  if (FSA){ SHOW.dir = await SHOWDB.get('dir'); SHOW.file = await SHOWDB.get('file'); }
+  showMark();
+})();
+const showFileName = () => (String(S.name || '').replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 80) || 'Untitled show') + '.json';
+// Asks the browser for permission to use a saved folder or file again (after a reload it asks once).
+async function showAllowed(h){
+  if (!h) return false;
+  try { if (await h.queryPermission({mode: 'readwrite'}) === 'granted') return true; return await h.requestPermission({mode: 'readwrite'}) === 'granted'; }
+  catch (e) { return false; }
+}
+// A small question box. Resolves with the value of the button clicked, or null for Cancel or Esc.
+function askShow(title, text, buttons){
+  return new Promise(res => {
+    const d = $('#askDlg'), acts = $('#askActions'), back = document.activeElement;
+    $('#askTitle').textContent = title; $('#askText').textContent = text; acts.innerHTML = '';
+    const done = v => { d.hidden = true; d.onkeydown = null; if (back && back.focus) back.focus({preventScroll: true}); res(v); };
+    for (const b of buttons){
+      if (b === '|'){ const sp = document.createElement('span'); sp.style.flex = '1'; acts.appendChild(sp); continue; }
+      const el = document.createElement('button'); el.type = 'button'; el.className = 'btn' + (b.cls ? ' ' + b.cls : ''); el.textContent = b.label;
+      el.onclick = () => done(b.value); acts.appendChild(el);
+    }
+    d.onkeydown = e => { if (e.key === 'Escape'){ e.stopPropagation(); done(null); } };
+    d.onclick = e => { if (e.target === d) done(null); };
+    d.hidden = false; (acts.querySelector('.primary, .danger') || acts.querySelector('button')).focus({preventScroll: true});
+  });
+}
+// Choose (or make) the shows folder. The browser's folder window has a New Folder button for making one.
+async function pickShowsDir(){
+  try {
+    const opts = {id: 'pp-shows', mode: 'readwrite'}; if (SHOW.dir) opts.startIn = SHOW.dir; else opts.startIn = 'documents';
+    const d = await window.showDirectoryPicker(opts);
+    SHOW.dir = d; SHOWDB.put('dir', d); toast('Shows will be saved in the ' + d.name + ' folder'); showMark(); return d;
+  } catch (e) {
+    if (e && e.name === 'AbortError') return null;
+    toast('That folder can\'t be used. Make a new folder, for example in Documents, and choose it.'); return null;
+  }
+}
+// The first save asks where shows should go, once.
+async function needShowsDir(){
+  if (SHOW.dir && await showAllowed(SHOW.dir)) return SHOW.dir;
+  const v = await askShow(SHOW.dir ? 'Use your shows folder again?' : 'Choose a folder for your shows',
+    SHOW.dir ? `PixelPlanner needs your OK to save in the ${SHOW.dir.name} folder again. Choose it in the next window, or pick another folder.`
+      : 'PixelPlanner saves each show as a file in a folder on this computer. In the next window, pick a folder, or click New Folder to make one (for example "PixelPlanner Shows"). You only need to do this once.',
+    [{label: 'Just download it', value: 'dl'}, '|', {label: 'Cancel', value: null}, {label: 'Choose folder…', value: 'pick', cls: 'primary'}]);
+  if (v === 'dl') return 'dl';
+  return v === 'pick' ? pickShowsDir() : null;
+}
+async function writeShow(h){
+  const j = guideFileJSON(PICS.clean(await PICS.all())), w = await h.createWritable();
+  await w.write(new Blob([j], {type: 'application/json'})); await w.close();
+}
+async function downloadShow(){
+  const name = showFileName(), j = guideFileJSON(PICS.clean(await PICS.all()));
+  await offer(name, j, () => copyText(j, 'Saving is unavailable here, so the JSON was copied instead'));
+  showSet(null, name);
+}
+let showBusy = false; // one save or open at a time, so a double click doesn't open two windows
+async function saveShow(){
+  if (showBusy) return; showBusy = true;
+  try {
+    histCommit();
+    if (!FSA) return await downloadShow();
+    // The show already has a file: save over it.
+    if (SHOW.file && await showAllowed(SHOW.file)){
+      try { await writeShow(SHOW.file); showSet(SHOW.file, SHOW.file.name); toast('Saved ' + SHOW.file.name); return; }
+      catch (e) { /* the file was moved or deleted: save it as new below */ }
+    }
+    const dir = await needShowsDir(); if (!dir) return;
+    if (dir === 'dl') return await downloadShow();
+    const name = showFileName();
+    let exists = false; try { await dir.getFileHandle(name); exists = true; } catch (e) {}
+    if (exists){
+      const v = await askShow('Replace ' + name + '?', `The ${dir.name} folder already has a show called ${name}. Replace it with this show, or save this one under another name.`,
+        [{label: 'Save as…', value: 'as'}, '|', {label: 'Cancel', value: null}, {label: 'Replace', value: 'rep', cls: 'danger'}]);
+      if (v === 'as'){ showBusy = false; return saveShowAs(); }
+      if (v !== 'rep') return;
+    }
+    const h = await dir.getFileHandle(name, {create: true});
+    await writeShow(h); showSet(h, name); toast(`Saved ${name} in the ${dir.name} folder`);
+  } catch (e) { toast('The show couldn\'t be saved there. Try Save show as… in Options.'); }
+  finally { showBusy = false; }
+}
+async function saveShowAs(){
+  if (showBusy) return; showBusy = true;
+  try {
+    histCommit();
+    if (!FSA) return await downloadShow();
+    let h; try { h = await window.showSaveFilePicker({suggestedName: showFileName(), startIn: SHOW.file || SHOW.dir || 'documents', types: SHOW_TYPES}); }
+    catch (e) { if (!(e && e.name === 'AbortError')) toast('The save window couldn\'t open here.'); return; }
+    await writeShow(h); showSet(h, h.name); toast('Saved ' + h.name);
+  } catch (e) { toast('The show couldn\'t be saved there.'); }
+  finally { showBusy = false; }
+}
+async function openShowFile(h){
+  try {
+    const f = await h.getFile();
+    if (!await loadGuide(JSON.parse(await f.text()), f.name)) throw 0;
+    showSet(h, f.name); return true;
+  } catch (e) { toast('That file is not a show saved from PixelPlanner.'); return false; }
+}
+// Open: a list of the shows in the shows folder, newest first, and Browse… for any other file.
+const osDlg = $('#openShowDlg');
+let osReturn = null;
+const closeOpenShow = () => { osDlg.hidden = true; if (osReturn && osReturn.focus) osReturn.focus({preventScroll: true}); };
+async function openShow(){
+  if (!FSA){ $('#fileIn').click(); return; }
+  osReturn = document.activeElement;
+  const dirty = showDirty();
+  $('#osWarn').hidden = $('#osSaveFirst').hidden = !dirty;
+  $('#osWarn').textContent = dirty ? `${S.name || 'The open show'} has changes that aren't saved to a file. Opening another show replaces it.` : '';
+  const list = $('#osList'); list.innerHTML = '';
+  osDlg.hidden = false; $('#osBrowse').focus({preventScroll: true});
+  if (!SHOW.dir){ $('#osWhere').textContent = 'No shows folder is set yet. Choose one with Shows folder…, or use Browse… to open a show from anywhere.'; return; }
+  $('#osWhere').innerHTML = `Shows in <span class="folder">${esc(SHOW.dir.name)}</span>`;
+  if (!await showAllowed(SHOW.dir)){ $('#osWhere').textContent = `PixelPlanner needs your OK to look in the ${SHOW.dir.name} folder. Choose Shows folder… to pick it again.`; return; }
+  const rows = [];
+  try { for await (const h of SHOW.dir.values()) if (h.kind === 'file' && /\.json$/i.test(h.name)){ try { const f = await h.getFile(); rows.push({h, t: f.lastModified}); } catch (e) {} } } catch (e) {}
+  rows.sort((a, b) => b.t - a.t);
+  if (!rows.length){ list.innerHTML = '<li class="hint">No shows in this folder yet.</li>'; return; }
+  for (const r of rows){
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button';
+    const cur = SHOW.file && r.h.name === SHOW.file.name;
+    b.innerHTML = `<span class="${cur ? 'cur' : ''}">${esc(r.h.name.replace(/\.json$/i, ''))}${cur ? ' (open now)' : ''}</span><span class="when">${esc(new Date(r.t).toLocaleString([], {dateStyle: 'medium', timeStyle: 'short'}))}</span>`;
+    b.onclick = async () => { if (await openShowFile(r.h)) closeOpenShow(); };
+    li.appendChild(b); list.appendChild(li);
+  }
+}
+$('#osCancel').addEventListener('click', closeOpenShow);
+osDlg.addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); closeOpenShow(); } });
+osDlg.addEventListener('click', e => { if (e.target === osDlg) closeOpenShow(); });
+$('#osFolder').addEventListener('click', async () => { if (await pickShowsDir()) openShow(); });
+$('#osSaveFirst').addEventListener('click', async () => { osDlg.hidden = true; await saveShow(); openShow(); });
+$('#osBrowse').addEventListener('click', async () => {
+  let h; try { [h] = await window.showOpenFilePicker({startIn: SHOW.dir || 'documents', types: SHOW_TYPES}); }
+  catch (e) { if (!(e && e.name === 'AbortError')){ osDlg.hidden = true; $('#fileIn').click(); } return; }
+  if (await openShowFile(h)) closeOpenShow();
+});
+// New: a blank show with nothing in it, after asking if the open one has unsaved changes.
+async function newShow(){
+  if (showDirty()){
+    const v = await askShow('Start a new show?', `${S.name || 'The open show'} has changes that aren't saved to a file. Save it first, or they'll be lost (the new show replaces it in this browser).`,
+      [{label: 'Save first', value: 'save'}, '|', {label: 'Cancel', value: null}, {label: 'Don\'t save', value: 'go', cls: 'danger'}]);
+    if (!v) return;
+    if (v === 'save'){ await saveShow(); if (showDirty()) return; } // the save didn't happen, so keep the show
+  }
+  closeEditor(); closeCtx(); multi.clear(); selObj = null; cornerEd = null; meas = null;
+  freshStart(); firstOpen = false; S.name = 'Untitled show'; view = null;
+  await PICS.replace([]); pgSetState(null, []);
+  if (document.body.classList.contains('tab-presets')) pgPost({type: 'pp-screens', canvases: pgCanvases(), name: S.name});
+  refreshAll(); save(); histReset(); showSet(null, null);
+  const n = $('#pname'); n.focus(); n.select(); toast('New show. Type its name at the top, then add your first screen.');
+}
+$('#btnNewShow').addEventListener('click', newShow);
+$('#btnOpenShow').addEventListener('click', openShow);
+$('#btnSaveShow').addEventListener('click', saveShow);
+$('#btnSaveJson').addEventListener('click', () => { setOpt(false); saveShowAs(); });
+$('#btnShowsDir').addEventListener('click', async () => {
+  setOpt(false);
+  if (!FSA){ toast('This browser saves shows to your Downloads folder. Use Chrome or Edge on a computer to choose a folder.'); return; }
+  pickShowsDir();
+});
+function showKey(k, shift){ if (k === 's') shift ? saveShowAs() : saveShow(); else if (k === 'o') openShow(); }
+document.addEventListener('keydown', e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const k = e.key.toLowerCase(); if (k !== 's' && k !== 'o') return;
+  if (k === 'o' && e.shiftKey) return;
+  e.preventDefault(); showKey(k, e.shiftKey);
 });
 // Loading the example wipes the current guide, so ask first (the viewer blocks the browser's own confirm()).
 const cdlg = $('#confirmDlg');
@@ -7921,14 +8178,14 @@ function closeConfirm(){ cdlg.hidden = true; if (cdlgReturn && cdlgReturn.focus)
 $('#btnExample').addEventListener('click', openConfirm);
 $('#cdlgCancel').addEventListener('click', closeConfirm);
 $('#cdlgOk').addEventListener('click', () => { closeConfirm(); exampleOnGround(); view = null; refreshAll(); save(); toast('Example loaded'); });
-$('#cdlgSaveFirst').addEventListener('click', () => $('#btnSaveJson').click());
+$('#cdlgSaveFirst').addEventListener('click', saveShow);
 // Reset app: erase everything this app keeps in the browser (its storage, and any cached files it made), then reload.
 const rdlg = $('#resetDlg');
 $('#btnResetApp').addEventListener('click', () => { cdlgReturn = document.activeElement; rdlg.hidden = false; $('#rdlgCancel').focus({preventScroll:true}); });
 const closeReset = () => { rdlg.hidden = true; if (cdlgReturn && cdlgReturn.focus) cdlgReturn.focus({preventScroll:true}); };
 $('#rdlgCancel').addEventListener('click', closeReset);
 rdlg.addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); closeReset(); } });
-$('#rdlgSaveFirst').addEventListener('click', () => $('#btnSaveJson').click());
+$('#rdlgSaveFirst').addEventListener('click', saveShow);
 $('#rdlgOk').addEventListener('click', async () => {
   window.__ppResetting = true; clearTimeout(saveT); clearTimeout(hist.t);
   const ours = k => /^(mcg-|pp-|msg\.|presetguide)/.test(k);
@@ -7937,6 +8194,7 @@ $('#rdlgOk').addEventListener('click', async () => {
   }
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); } catch (e) {}
   try { await PICS.tx('readwrite', st => st.clear()); PICS.mem = []; indexedDB.deleteDatabase('pixelplanner-pictures'); } catch (e) {} // the picture library
+  try { indexedDB.deleteDatabase('pixelplanner-shows'); } catch (e) {} // the shows folder and open show's file
   rdlg.hidden = true; toast('PixelPlanner was reset. Reloading…');
   setTimeout(() => { try { location.reload(); } catch (e) {} }, 400);
   // If this view can't reload itself, start fresh in place.
@@ -10251,7 +10509,7 @@ document.addEventListener('keydown', e => {
 // this page to save its Excel and PowerPoint files.
 const PG_KEY = 'pp-presetguide-v3';
 let pgState = (() => { try { const v = JSON.parse(store(PG_KEY) || 'null'); return v && typeof v === 'object' ? v : null; } catch (e) { return null; } })();
-let pgFrame = null, pgSummary = null;
+let pgFrame = null, pgSummary = null, pgSettle = 0; // pgSettle: until when the Preset Guide's reports are its start-up tidying
 const pgWaiters = [];
 // The Preset Guide's latest summary of screens and layers, brought up to date with the Screen Builder first.
 // Starts the Preset Guide in the background if it hasn't been opened yet. Gives up after a few seconds.
@@ -10266,7 +10524,7 @@ const pgCanvases = () => S.layouts.map(l => contentCanvasJSON(l.id));
 const pgTheme = () => document.documentElement.getAttribute('data-theme') || '';
 function pgPost(msg){ if (pgFrame && pgFrame.contentWindow) pgFrame.contentWindow.postMessage(msg, '*'); }
 function pgSetState(st, images){ // a guide was opened: its presets (or none) and pictures replace the current ones
-  pgState = st && typeof st === 'object' ? st : null;
+  pgState = st && typeof st === 'object' ? st : null; pgSettle = performance.now() + 2500;
   store(PG_KEY, JSON.stringify(pgState));
   pgPost(Object.assign({type: 'pp-pg-load', state: pgState}, images ? {images} : {}));
 }
@@ -10275,7 +10533,7 @@ function pgBuild(){
   const head = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
     + '<style>body{margin:0}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>'
     + '<script>window.__PP_INIT=' + init + '<\/script>';
-  pgFrame = document.createElement('iframe');
+  pgFrame = document.createElement('iframe'); pgSettle = performance.now() + 8000;
   pgFrame.title = 'Preset Guide';
   pgFrame.srcdoc = head + $('#pgSrc').innerHTML + '</body></html>';
   $('#pgWrap').appendChild(pgFrame);
@@ -10290,7 +10548,12 @@ window.addEventListener('message', e => {
   if (m.type === 'pp-refresh'){ pgPost({type: 'pp-screens', canvases: pgCanvases(), name: S.name, force: true}); return; }
   if (m.type === 'pp-pg-images'){ PICS.mem = PICS.clean(m.images); return; }
   if (m.type === 'pp-keys'){ openKeys(); return; }
-  if (m.type === 'pp-pg-state'){ pgState = m.state; store(PG_KEY, JSON.stringify(pgState)); if (m.summary){ pgSummary = m.summary; const w = pgWaiters.splice(0); w.forEach(f => f()); } }
+  if (m.type === 'pp-show-key'){ showKey(m.k, !!m.shift); return; }
+  if (m.type === 'pp-pg-state'){
+    // Just after the Preset Guide starts or loads presets, it reports them back tidied up. That isn't a change by the
+    // user, so a show that was saved stays saved.
+    const settle = performance.now() < pgSettle && !showDirty();
+    pgState = m.state; store(PG_KEY, JSON.stringify(pgState)); if (settle) showSet(SHOW.file, SHOW.fileName); else showMarkSoon(); if (m.summary){ pgSummary = m.summary; const w = pgWaiters.splice(0); w.forEach(f => f()); } }
   else if (m.type === 'pp-save' && typeof m.filename === 'string'){
     const d = m.data, mime = /\.xlsx$/i.test(m.filename) ? 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' : /\.pptx$/i.test(m.filename) ? 'application/vnd.openxmlformats-officedocument.presentationml.presentation' : /\.png$/i.test(m.filename) ? 'image/png' : /\.pdf$/i.test(m.filename) ? 'application/pdf' : 'application/octet-stream';
     offer(m.filename, typeof d === 'string' ? d : new Blob([d], {type: mime}));
