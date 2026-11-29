@@ -3,7 +3,7 @@
 //   If the network is down or too slow, the saved copy is used.
 // - Fonts, icons and the export libraries (ExcelJS, PptxGenJS) are kept after their first download and reused.
 // Bump VERSION with every release (it matches APP_VERSION in index.html): the new version replaces the old saved copy.
-const VERSION = '4.15';
+const VERSION = '4.16';
 const CACHE = 'pixelplanner-' + VERSION;
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
@@ -34,8 +34,25 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || !/^https?:/.test(req.url)) return;
   if (req.mode === 'navigate') { e.respondWith(page(req)); return; }
+  // The shared BOHtools buttons (bohtools.com/shared/) change with the BOHtools site, not with PixelPlanner, so they
+  // always come from the network; the saved copy is only for opening PixelPlanner without internet.
+  if (new URL(req.url).pathname.startsWith('/shared/')) { e.respondWith(fresh(req)); return; }
   e.respondWith(saved(req));
 });
+
+// Network first, falling back to the saved copy when there's no connection.
+async function fresh(req){
+  const c = await caches.open(CACHE);
+  try {
+    const r = await fetch(req);
+    if (r.ok) c.put(req, r.clone()).catch(() => {});
+    return r;
+  } catch (err) {
+    const hit = await c.match(req, {ignoreVary: true});
+    if (hit) return hit;
+    throw err;
+  }
+}
 
 // The app page: network first (with a time limit), falling back to the saved copy.
 async function page(req){
