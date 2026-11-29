@@ -3,28 +3,28 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: edit-suite workspace. On wide windows the app fills the window: a settings sidebar on the left that scrolls on its own,
    the dark layout stage filling the rest, the edit panel docked beside the canvas, and a tabbed tray (spec sheet, exports) under it.
    Narrower windows stack the same parts and the page scrolls. */
 :root{
-  --bg:#ECEFF3; --panel:#FFFFFF; --ink:#141920; --muted:#5A6473; --line:#D3D9E1; --field:#F6F8FA;
-  --accent:#0A6C97; --accent-ink:#FFFFFF; --accent-soft:#DCEEF6; --danger:#B3261E;
-  --stage:#161A20; --stage-grid:#232932; --stage-ink:#EEF1F5; --stage-muted:#8E98A6; --stage-gap:#FFC34D; --stage-canvas:#9AA3AF; --stage-obj:#C9B48F; --stage-gnd:#7FD18B;
-  --f-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
-  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
-  --r:6px;
+  /* Colours and fonts: the same as Video Wiring and every BOHtools tool (dark unless Light is chosen; teal accent; IBM Plex).
+     Exports and drawings keep their own fonts (Barlow, JetBrains Mono), so what clients receive doesn't change. */
+  --bg:#12161F; --panel:#191E2A; --ink:#E7EAF0; --muted:#A3ABBD; --line:#2C3446; --field:#11151E;
+  --accent:#2DD4BF; --accent-ink:#062A26; --accent-soft:rgba(45,212,191,.14); --danger:#F87171;
+  --stage:#0A0C0F; --stage-grid:#181D24; --stage-ink:#EEF1F5; --stage-muted:#8E98A6; --stage-gap:#FFC34D; --stage-canvas:#9AA3AF; --stage-obj:#C9B48F; --stage-gnd:#7FD18B;
+  --f-display:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  --r:8px;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0E1115; --panel:#161A20; --ink:#E5E9EE; --muted:#8C96A4; --line:#29303A; --field:#1C2128;
-  --accent:#4DB8E4; --accent-ink:#06222F; --accent-soft:#163242; --danger:#F2867E;
-  --stage:#0A0C0F; --stage-grid:#181D24; --stage-ink:#EEF1F5; --stage-muted:#8E98A6; --stage-gap:#FFC34D; --stage-canvas:#9AA3AF; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0E1115; --panel:#161A20; --ink:#E5E9EE; --muted:#8C96A4; --line:#29303A; --field:#1C2128;
-  --accent:#4DB8E4; --accent-ink:#06222F; --accent-soft:#163242; --danger:#F2867E;
-  --stage:#0A0C0F; --stage-grid:#181D24; --stage-ink:#EEF1F5; --stage-muted:#8E98A6; --stage-gap:#FFC34D; --stage-canvas:#9AA3AF; color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#F8FAFC; --panel:#FFFFFF; --ink:#0F172A; --muted:#475569; --line:#D9DEE7; --field:#FFFFFF;
+  --accent:#0D9488; --accent-ink:#FFFFFF; --accent-soft:rgba(13,148,136,.12); --danger:#DC2626;
+  --stage:#161A20; --stage-grid:#232932;
+  color-scheme:light}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -950,23 +950,22 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <!-- The Preset Guide tab: its own page, run in an iframe so its styles and code stay separate from the Screen Builder. -->
 <template id="pgSrc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: top bar, then three columns (presets + screens | stage | inspector); stacks on narrow widths. */
 :root{
-  --bg:#eceff3; --panel:#ffffff; --panel-2:#f4f6f9; --ink:#12161d; --muted:#5d6878; --line:#d5dbe4;
-  --accent:#0b7f5a; --accent-ink:#ffffff; --danger:#c7352f; --warn:#a85d00; --focus:#1a6ef0;
+  /* the same colours and fonts as the rest of Pixel Planner (and Video Wiring) */
+  --bg:#12161F; --panel:#191E2A; --panel-2:#212736; --ink:#E7EAF0; --muted:#A3ABBD; --line:#2C3446;
+  --accent:#2DD4BF; --accent-ink:#062A26; --danger:#F87171; --warn:#FBBF24; --focus:#2DD4BF;
   --stage:#0d1015; --screen:#1a212d; --screen-line:#5b6a84; --stage-ink:#eef2f8; --stage-mute:#8d9ab0; --axis:#e8b13a;
-  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  --f-body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --f-display:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#12151b; --panel:#1b2029; --panel-2:#222833; --ink:#e9edf4; --muted:#9aa5b6; --line:#323a48;
-  --accent:#34c38f; --accent-ink:#06261b; --danger:#ff7a72; --warn:#f0b44c; --focus:#6aa3ff; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#12151b; --panel:#1b2029; --panel-2:#222833; --ink:#e9edf4; --muted:#9aa5b6; --line:#323a48;
-  --accent:#34c38f; --accent-ink:#06261b; --danger:#ff7a72; --warn:#f0b44c; --focus:#6aa3ff; color-scheme:dark}
+:root[data-theme="light"]{
+  --bg:#F8FAFC; --panel:#FFFFFF; --panel-2:#F1F5F9; --ink:#0F172A; --muted:#475569; --line:#D9DEE7;
+  --accent:#0D9488; --accent-ink:#FFFFFF; --danger:#DC2626; --warn:#B45309; --focus:#0D9488; color-scheme:light}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.4;
@@ -1016,7 +1015,7 @@ h2{font-family:var(--f-display);font-size:15px;font-weight:600;letter-spacing:.0
 .hint{color:var(--muted);font-size:12px;margin:0}
 .expfmt{display:grid;gap:6px;margin:4px 0 6px}
 .expfmt .fmt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-.expfmt .fmt:has(input:checked){border-color:var(--focus,#4db8e4);background:rgba(77,184,228,.08)}
+.expfmt .fmt:has(input:checked){border-color:var(--focus);background:color-mix(in srgb,var(--focus) 10%,transparent)}
 .expfmt .fmt input{margin-top:3px}
 .expfmt .fmt span{display:flex;flex-direction:column;gap:1px}
 .expfmt .fmt b{color:var(--ink);font-weight:600}
@@ -4456,8 +4455,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.17.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.17';
+// (pixelplanner-v4.18.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.18';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -10570,7 +10569,7 @@ function pgFreshSummary(){
   });
 }
 const pgCanvases = () => S.layouts.map(l => contentCanvasJSON(l.id));
-const pgTheme = () => document.documentElement.getAttribute('data-theme') || '';
+const pgTheme = () => document.documentElement.getAttribute('data-theme') || 'dark';
 function pgPost(msg){ if (pgFrame && pgFrame.contentWindow) pgFrame.contentWindow.postMessage(msg, '*'); }
 function pgSetState(st, images){ // a guide was opened: its presets (or none) and pictures replace the current ones
   pgState = st && typeof st === 'object' ? st : null; pgSettle = performance.now() + 2500;
