@@ -18,9 +18,11 @@
   --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --r:8px;
+  --bar-line:#000; --hover:#212736; --seg:#0B0E15; --on:#2A3142;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
+  --bar-line:#E2E8F0; --hover:#F1F5F9; --seg:#EEF2F6; --on:#FFFFFF;
   --bg:#F8FAFC; --panel:#FFFFFF; --ink:#0F172A; --muted:#475569; --line:#D9DEE7; --field:#FFFFFF;
   --accent:#0D9488; --accent-ink:#FFFFFF; --accent-soft:rgba(13,148,136,.12); --danger:#DC2626;
   --stage:#161A20; --stage-grid:#232932;
@@ -33,6 +35,53 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+/* Top bar: the same order, sizes and look as Video Wiring's (13px text, 15px icons, transparent buttons). */
+header.top.bt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:none;font-size:13px;line-height:1.3;
+  margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px))) 14px calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  padding:7px max(12px,env(safe-area-inset-right,0px)) 7px max(12px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--bar-line)}
+.bt-brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.02em;margin-right:4px;white-space:nowrap}
+.bt-brand img{width:22px;height:22px;border-radius:5px;display:block}
+.bt-brand .appver{font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.02em;margin-left:0;opacity:1}
+#pname.bt-name{font:600 13px var(--f-body);width:170px;min-width:0;border:1px solid transparent;border-radius:7px;padding:5px 8px;background:transparent;color:var(--ink)}
+#pname.bt-name:hover{border-color:var(--line)}
+#pname.bt-name:focus{border-color:var(--accent);outline:none}
+.bt-group{display:flex;gap:2px;align-items:center}
+.bt-grow{flex:1 1 0;min-width:0}
+.bt-bar .btn.sb,.bt-bar .sbtn,.bt-icon{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:transparent;border:1px solid transparent;color:var(--muted);padding:5px 8px;border-radius:7px;font-size:13px;cursor:pointer;text-decoration:none}
+.bt-bar .btn.sb:hover,.bt-bar .sbtn:hover:not(:disabled),.bt-icon:hover{background:var(--hover);color:var(--ink)}
+.bt-bar .sbtn:disabled{opacity:.4;cursor:default}
+.bt-bar .ic{width:15px;height:15px;flex:none}
+.bt-bar .btn.sb.dirty::after{position:absolute;top:4px;right:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bt-bar .seg{background:var(--seg);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px;overflow:visible}
+.bt-bar .seg button{border-radius:7px;padding:5px 10px;font-size:13px;font-weight:500;color:var(--muted)}
+.bt-bar .seg button:hover{color:var(--ink)}
+.bt-bar .seg button[aria-pressed="true"]{background:var(--on);color:var(--accent)}
+.bt-export{display:inline-flex;align-items:center;gap:6px;background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);font-weight:600;font-size:13px;padding:5px 10px;border-radius:7px;cursor:pointer}
+.bt-export:hover{filter:brightness(1.08)}
+.bt-end{margin-left:2px}
+/* Older page-wide button rules come later in this file, so the bar's own buttons restate what they need. */
+header.top.bt-bar{width:auto}
+.bt-bar .btn.bt-export{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);min-height:0}
+.bt-bar .sbtn:disabled,.bt-bar .sbtn{border-color:transparent;background:transparent;min-height:0}
+.bt-bar .sbtn:hover:not(:disabled){background:var(--hover)}
+.bt-break,.bt-break2{display:none}
+/* A little narrower: drop the version number and narrow the name so it still fits on one row. */
+@media (max-width:1180px){.bt-brand .appver{display:none} #pname.bt-name{width:130px}}
+/* Tablets and phones: two planned rows instead of whatever spills over.
+   Row 1 is who and where (logo, name, account, options, help); row 2 is the working buttons. */
+@media (max-width:1099px){
+  .bt-brand{order:1} #pname.bt-name{order:2;flex:1 1 120px;width:auto;max-width:260px}
+  .bt-end{order:3;margin-left:auto}
+  .bt-break{display:block;order:4;flex-basis:100%;height:0}
+  .showbar{order:5} .bt-bar .builder-only.bt-group{order:6} #units{order:7}
+  .bt-grow{order:8} .bt-bar .apptabs{order:9} .bt-bar .bt-export{order:10}
+}
+/* Phones: the view switcher and Export share a third row of their own, so Export never ends up alone. */
+@media (max-width:600px){
+  .bt-grow{display:none} .bt-break2{display:block;order:8;flex-basis:100%;height:0}
+  .bt-bar .bt-export{margin-left:auto}
+}
 
 header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;padding-block:20px 16px;max-width:1500px;margin:0 auto}
 .brand{display:flex;flex-direction:column;gap:2px;flex:1 1 320px;min-width:0}
@@ -532,25 +581,34 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
   window.addEventListener('scroll', hide, true); window.addEventListener('resize', hide);
 })();
 </script>
-<header class="top">
-  <div class="brand">
-    <span class="eyebrow">PixelPlanner <span id="appVer" class="appver"></span></span>
-    <input id="pname" aria-label="Guide name" value="Lobby media wall">
+<header class="top bt-bar">
+  <!-- The same top bar as Video Wiring and every BOHtools tool: name, show, New/Open/Save, Undo/Redo, the tool's own
+       controls, its views, Export, then Account / Options / Help. -->
+  <div class="bt-brand"><img src="icons/favicon-32.png" width="22" height="22" alt="">PixelPlanner <span id="appVer" class="appver"></span></div>
+  <input id="pname" class="bt-name" title="Show name" aria-label="Guide name" value="Lobby media wall">
+  <div class="bt-group showbar" role="group" aria-label="Show file">
+    <button class="btn sb" id="btnNewShow" type="button" title="New show"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z M14 3v5h5"/></svg><span class="sr">New</span></button>
+    <button class="btn sb" id="btnOpenShow" type="button" title="Open a show (Ctrl+O)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="sr">Open</span></button>
+    <button class="btn sb" id="btnSaveShow" type="button" title="Save show (Ctrl+S)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z M8 3v5h7V3 M7 21v-7h10v7"/></svg><span class="sr">Save</span></button>
   </div>
+  <div class="bt-group builder-only" role="group" aria-label="Undo">
+    <button class="sbtn" type="button" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5 M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+    <button class="sbtn" type="button" id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 14l5-5-5-5 M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+  </div>
+  <div class="seg builder-only" role="group" aria-label="Physical units" id="units">
+      <button type="button" data-u="ft">ft</button><button type="button" data-u="ftin" title="Feet and inches, like 6' 6&quot;">ft-in</button><button type="button" data-u="in">in</button><button type="button" data-u="m">m</button>
+    </div>
+  <span class="bt-grow"></span>
+  <span class="bt-break" aria-hidden="true"></span>
+  <span class="bt-break2" aria-hidden="true"></span>
   <div class="seg apptabs" role="tablist" aria-label="Section">
     <button type="button" role="tab" id="tabBuilder" aria-selected="true" aria-pressed="true" aria-controls="side">Screen Builder</button><button type="button" role="tab" id="tabPresets" aria-selected="false" aria-pressed="false" aria-controls="pgWrap">Preset Guide</button>
   </div>
-  <div class="hdr-tools">
-    <div class="showbar" role="group" aria-label="Show file">
-      <button class="btn sb" id="btnNewShow" type="button" title="New show: start a blank show"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15h6"/></svg><span>New</span></button>
-      <button class="btn sb" id="btnOpenShow" type="button" title="Open show: open a show saved on this computer (Ctrl+O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v1"/><path d="M3 7v11a2 2 0 0 0 2 2h12.5a2 2 0 0 0 1.9-1.4L22 12H7.5a2 2 0 0 0-1.9 1.4L3 20"/></svg><span>Open</span></button>
-      <button class="btn sb" id="btnSaveShow" type="button" title="Save show to this computer (Ctrl+S)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg><span>Save</span></button>
-    </div>
-    <div class="seg builder-only" role="group" aria-label="Physical units" id="units">
-      <button type="button" data-u="ft">ft</button><button type="button" data-u="ftin" title="Feet and inches, like 6' 6&quot;">ft-in</button><button type="button" data-u="in">in</button><button type="button" data-u="m">m</button>
-    </div>
+  <button class="btn bt-export" id="btnTopExport" type="button" title="Export: canvas, PDF, PowerPoint, PSD, SVG, EDID and more"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16"/></svg>Export</button>
+  <div class="bt-group bt-end">
+    <a class="bt-icon" id="btnAccount" href="/account/" title="Your BOHtools account" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg><span class="sr">Account</span></a>
     <div class="optwrap">
-      <button class="btn ghost" id="btnOptions" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="optMenu">Options <span aria-hidden="true">▾</span></button>
+      <button class="bt-icon" id="btnOptions" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="optMenu" title="Options"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="sr">Options</span></button>
       <div class="optmenu" id="optMenu" role="group" aria-label="Options" hidden>
         <button class="optitem" id="btnSaveJson" type="button" title="Save a copy of the show under a new name or in another folder">Save show as… <kbd style="margin-left:auto">Ctrl+Shift+S</kbd></button>
         <button class="optitem" id="btnImport" type="button" title="Open any PixelPlanner .json file, from any folder">Open a .json file…</button>
@@ -575,8 +633,9 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
         <button class="optitem" id="btnKeys" type="button" aria-haspopup="dialog">Keyboard shortcuts <kbd style="margin-left:auto">?</kbd></button>
       </div>
     </div>
-    <input type="file" id="fileIn" accept=".json,application/json" hidden>
+    <button class="bt-icon" id="btnHelp" type="button" title="Help (?)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6 M12 17h.01"/></svg><span class="sr">Help</span></button>
   </div>
+  <input type="file" id="fileIn" accept=".json,application/json" hidden>
 </header>
 
 <main class="work builder-only" id="builderMain">
@@ -647,8 +706,6 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
         <div class="tools">
           <div class="tgrp" role="group" aria-label="Edit">
             <span class="tlbl" aria-hidden="true">Edit</span>
-            <button class="sbtn" type="button" id="undoBtn" title="Undo (Ctrl+Z)" aria-label="Undo" disabled><span class="tl">↶ Undo</span><span class="ts">↶</span></button>
-            <button class="sbtn" type="button" id="redoBtn" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" disabled><span class="tl">↷ Redo</span><span class="ts">↷</span></button>
             <button class="sbtn" type="button" id="noteBtn" title="Add a text note to the layout. Drag it to move; double-click to edit.">+ Note</button>
             <button class="sbtn" type="button" id="measBtn" aria-pressed="false" title="Measure between any two points. Drag on the layout; ends snap to screen and object edges. Hold Shift for straight lines. (M)">Measure</button>
           </div>
@@ -4312,6 +4369,7 @@ window.addEventListener('message',e=>{
   }else if(m.type==='pp-textsize'){ TS=+m.v||1; renderStage();
   }else if(m.type==='pp-shown'){ if(!sFit||!contentVisible()) fitCanvas(); else renderStage(); }
   else if(m.type==='pp-theme') setTheme(m.theme);
+  else if(m.type==='pp-export'){ const b=document.getElementById('btnExport'); if(b) b.click(); }
 });
 setTheme(PP.init.theme);
 window.__pg={get state(){return S;},buildWorkbook,buildModel,buildPptx,parseScreens,pipRows,applyBuilder};
@@ -4455,8 +4513,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.18.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.18';
+// (pixelplanner-v4.19.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.19';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -8170,6 +8228,12 @@ async function newShow(){
   const n = $('#pname'); n.focus(); n.select(); toast('New show. Type its name at the top, then add your first screen.');
 }
 $('#btnNewShow').addEventListener('click', newShow);
+// Top bar: Help opens the Help & README window; Export opens the Export panel (or the Preset Guide's Export window).
+$('#btnHelp').addEventListener('click', () => $('#btnReadme').click());
+$('#btnTopExport').addEventListener('click', () => {
+  if (document.body.classList.contains('tab-presets')){ pgPost({type: 'pp-export'}); return; }
+  $('#tabExp').click(); $('#dock').scrollIntoView({block: 'nearest', behavior: 'smooth'});
+});
 $('#btnOpenShow').addEventListener('click', openShow);
 $('#btnSaveShow').addEventListener('click', saveShow);
 $('#btnSaveJson').addEventListener('click', () => { setOpt(false); saveShowAs(); });
@@ -8214,6 +8278,7 @@ document.addEventListener('keydown', e => {
     // The same show options as the other BOHtools tools: the Open window has "Open a file from the computer…" and
     // "Shows folder…", so Options keeps only Save show as….
     for (const id of ['btnImport', 'btnShowsDir']){ const b = $('#' + id); if (b) b.hidden = true; }
+    const acct = $('#btnAccount'); acct.href = '/account/?return=' + encodeURIComponent(location.pathname); acct.hidden = false;
   } catch (e) { SHARED = null; }
 })();
 // Loading the example wipes the current guide, so ask first (the viewer blocks the browser's own confirm()).
