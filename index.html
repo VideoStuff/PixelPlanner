@@ -130,6 +130,30 @@ dialog.opt-dlg::backdrop{background:rgba(5,8,14,.6);-webkit-backdrop-filter:blur
 .opt-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
 .opt-done{background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);font:600 13px var(--f-body);letter-spacing:0;padding:6px 18px;border-radius:7px;cursor:pointer;min-height:0}
 .opt-done:hover{filter:brightness(1.08)}
+/* Help window: Video Wiring's "How to use" layout. A quick start, then a searchable reference of topics that open and close. */
+dialog.help-dlg{width:min(720px,calc(100vw - 24px))}
+.help-ver{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
+.help-body{color:color-mix(in srgb,var(--ink) 80%,var(--panel))}
+.help-body h4{margin:18px 0 6px;color:var(--accent);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.help-body b,.help-body strong{color:var(--ink)}
+.help-body kbd{font:600 11px var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;color:var(--ink);background:var(--field);white-space:nowrap}
+.help-body code{font:12px var(--f-mono)}
+.help-body a{color:var(--accent)}
+.help-intro{background:var(--field);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:16px;font-size:12.5px}
+.help-intro p{margin:0}.help-intro p+p{margin-top:6px}
+.help-quick{margin:0;padding-left:20px;line-height:1.6}
+.help-quick li{margin-bottom:4px}
+.help-search{display:block;width:100%;margin:4px 0 10px;font:13px var(--f-body);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:7px;padding:7px 10px;min-height:0}
+.help-search:focus{outline:none;border-color:var(--accent)}
+.help-none{margin:10px 0;color:var(--muted)}
+.help-sec{border-top:1px solid var(--line);padding:2px 0;margin:0}
+.help-sec > summary{cursor:pointer;padding:8px 2px;color:var(--accent);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;list-style:none}
+.help-sec > summary::-webkit-details-marker{display:none}
+.help-sec > summary::before{content:"▸";display:inline-block;width:14px;transition:transform .12s}
+.help-sec[open] > summary::before{transform:rotate(90deg)}
+.help-sec ul{margin:0 0 10px;padding-left:18px;line-height:1.6}
+.help-sec p{margin:0 0 8px;line-height:1.6}
+.help-sec li{margin-bottom:3px}
 @media (max-width:520px){.opt-row:has(> .choice){flex-wrap:wrap}.opt-row:has(> .choice) > .opt-text{flex-basis:100%}}
 
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
@@ -830,13 +854,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
     </section>
   </div>
 </main>
-<div id="keys" class="tp-back" hidden>
-  <div class="tp-box rd-box" role="dialog" aria-modal="true" aria-labelledby="keysTitle">
-    <div class="ov-head"><h3 id="keysTitle">Keyboard shortcuts</h3><button class="btn primary" type="button" id="keysClose">Close</button></div>
-    <div class="rd-body keys-body" id="keysBody" tabindex="0"></div>
-  </div>
-</div>
-
+<!-- The README copy (kept matching README.md). It is never shown by itself: the Help window is built from it. -->
 <div id="readme" class="tp-back" hidden>
   <div class="tp-box rd-box" role="dialog" aria-modal="true" aria-labelledby="readmeTitle">
     <div class="ov-head">
@@ -868,7 +886,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack, PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. Every section's text is filled in for you and can be edited; text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. The guide warns you about sizes H.264 can't handle.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
 <h2>Using it</h2>
 <ol><li>You start with a blank layout. The first time, a welcome box offers to load an example layout instead (it's also in <strong>Options → Load example</strong>): an LED wall standing on its ground support on the ground line, with a projection screen each side. Add your screens on the left.</li><li>Arrange them on the layout, then switch to <strong>Preset Guide</strong> to plan PiPs.</li><li>Use the <strong>Export</strong> tab under the layout for files, and <strong>Save</strong> at the top to keep your show as a file on your computer.</li></ol>
-<p>Hover over (or tap) a circled <strong>i</strong> to see what a section does. Press <strong>?</strong> for every shortcut. The gear (<strong>Options</strong>) in the top bar holds the settings: <strong>Theme</strong> (Dark, the default; Light; or System, which follows your computer), <strong>Layout text size</strong> to make the labels on both layouts smaller or larger, and the Screen Builder's <strong>Layout view</strong> switches (ground line, all dimensions, rulers, lock objects to canvas center).</p>
+<p>Hover over (or tap) a circled <strong>i</strong> to see what a section does. The <strong>?</strong> at the top right opens Help: a quick start and a searchable reference made from this README. Press the <strong>?</strong> key for the keyboard shortcuts. The gear (<strong>Options</strong>) in the top bar holds the settings: <strong>Theme</strong> (Dark, the default; Light; or System, which follows your computer), <strong>Layout text size</strong> to make the labels on both layouts smaller or larger, and the Screen Builder's <strong>Layout view</strong> switches (ground line, all dimensions, rulers, lock objects to canvas center).</p>
 <p><strong>Options → Reset app</strong> clears everything PixelPlanner has saved in this browser and starts again with a blank layout and the welcome box.</p>
 <!-- README:END -->
     </div>
@@ -1002,6 +1020,19 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
   </div>
 </div>
 <!-- The Preset Guide tab: its own page, run in an iframe so its styles and code stay separate from the Screen Builder. -->
+<dialog class="opt-dlg help-dlg" id="helpDlg" aria-labelledby="helpTitle">
+  <div class="opt-head"><strong id="helpTitle">How to use <span class="help-ver">PixelPlanner v<span id="helpVer"></span></span></strong><button class="opt-x" type="button" data-helpclose aria-label="Close">✕</button></div>
+  <div class="opt-body help-body">
+    <div class="help-intro" id="helpIntro"></div>
+    <h4>Quick start</h4>
+    <ol class="help-quick" id="helpQuick"></ol>
+    <h4>Reference</h4>
+    <input class="help-search" id="helpSearch" type="search" placeholder="Search the help: e.g. cutouts, PiP, ruler, export, shortcuts…" aria-label="Search the help">
+    <div class="help-none" id="helpNone" hidden></div>
+    <div id="helpTopics"></div>
+    <p class="opt-note">This help is PixelPlanner's README, which is also <a href="https://github.com/VideoStuff/PixelPlanner#readme" target="_blank" rel="noopener">on GitHub</a>.</p>
+  </div>
+</dialog>
 <dialog class="opt-dlg" id="optDlg" aria-labelledby="optTitle">
   <div class="opt-head"><strong id="optTitle">Options</strong><button class="opt-x" type="button" data-optclose aria-label="Close">✕</button></div>
   <div class="opt-body">
@@ -1033,10 +1064,6 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
   </div>
   <div class="opt-foot"><button class="opt-done" type="button" data-optclose>Done</button></div>
 </dialog>
-<div hidden>
-<button class="optitem" id="btnReadme" type="button" aria-haspopup="dialog" title="What PixelPlanner does and how to use it">Help &amp; README</button>
-<button class="optitem" id="btnKeys" type="button" aria-haspopup="dialog">Keyboard shortcuts <kbd style="margin-left:auto">?</kbd></button>
-</div>
 <template id="pgSrc">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -4545,8 +4572,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.20.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.20';
+// (pixelplanner-v4.21.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.21';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -7765,23 +7792,58 @@ const KEYS = {
     ['Shift-click or Ctrl-click', 'Pick several PiPs, to move, line up, space out or match them'], ['Ctrl while dragging', 'Place freely, without snapping'], ['Shift while drawing a ruler', 'Keep the ruler straight'],
     ['Double-click', 'Rename a PiP or screen'], ['Right-click or press and hold', 'Menu: create PiPs and quick layouts, layer order, lock'], ['Esc', 'Stop measuring, clear the selection, leave full screen'], ['?', 'This list']]],
 };
-function openKeys(){
-  const first = document.body.classList.contains('tab-presets') ? 'presets' : 'builder', order = first === 'presets' ? ['presets', 'builder'] : ['builder', 'presets'];
-  const k = t => t.split(/( \/ | or |, | \+ )/).map(x => / \/ | or |, | \+ /.test(x) ? esc(x) : `<kbd>${esc(x)}</kbd>`).join('');
-  $('#keysBody').innerHTML = order.map(id => `<h2>${KEYS[id][0]}</h2><table>${KEYS[id][1].map(([a, b]) => `<tr><td>${/^(Arrow|Shift-|Shift while|Shift-drag|Double|Right|Ctrl while|Enter \/)/.test(a) ? esc(a) : k(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table>`).join('') + '<p class="hint">On a Mac, use Cmd for Ctrl.</p>';
-  $('#keys').hidden = false; $('#keysClose').focus({preventScroll: true});
+function helpSearch(box, list, none){
+  const t = box.value.trim().toLowerCase(); let any = false;
+  list.querySelectorAll('details.help-sec').forEach(d => {
+    const topic = !!t && d.querySelector('summary').textContent.toLowerCase().includes(t); let n = 0;
+    d.querySelectorAll('li, p').forEach(el => { const show = !t || topic || el.textContent.toLowerCase().includes(t); el.style.display = show ? '' : 'none'; if (show) n++; });
+    d.style.display = n ? '' : 'none'; d.open = !!t && n > 0; if (n) any = true;
+  });
+  none.hidden = !(t && !any); if (!none.hidden) none.textContent = 'Nothing matches \u201c' + box.value.trim() + '\u201d.';
 }
-$('#btnKeys').addEventListener('click', openKeys);
-$('#keysClose').addEventListener('click', () => { $('#keys').hidden = true; });
-$('#keys').addEventListener('click', e => { if (e.target.id === 'keys') $('#keys').hidden = true; });
-$('#keys').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); $('#keys').hidden = true; } });
-document.addEventListener('keydown', e => { if (e.key === '?' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.isContentEditable){ e.preventDefault(); openKeys(); } });
-/* Help & README: a copy of the GitHub README, built into the app */
-function setReadme(open){ $('#readme').hidden = !open; if (open) $('#readmeClose').focus({preventScroll: true}); else optBtn.focus({preventScroll: true}); }
-$('#btnReadme').addEventListener('click', () => setReadme(true));
-$('#readmeClose').addEventListener('click', () => setReadme(false));
-$('#readme').addEventListener('click', e => { if (e.target.id === 'readme') setReadme(false); });
-$('#readme').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); setReadme(false); } });
+/* Help window (the ? in the top bar, or the ? key): Video Wiring's layout, built from the README copy above, so the help
+   and README.md never disagree. "Using it" becomes the quick start; every other section becomes a topic, plus the
+   keyboard shortcuts (from KEYS) and the account topic every BOHtools tool shares. */
+const helpDlg = $('#helpDlg');
+let helpBuilt = false;
+function buildHelp(){
+  const src = $('#readme .rd-body'), topics = [], intro = [];
+  let cur = null, quickDone = false;
+  for (const el of src.children){
+    const tag = el.tagName;
+    if (tag === 'H1') continue;
+    if (tag === 'H2' || tag === 'H3'){ cur = {title: el.textContent, id: el.textContent.toLowerCase().replace(/[^a-z]+/g, '-'), nodes: []}; topics.push(cur); continue; }
+    if (!cur){ intro.push(el.outerHTML); continue; }
+    if (cur.title === 'Using it' && tag === 'OL' && !quickDone){ $('#helpQuick').innerHTML = el.innerHTML; quickDone = true; continue; }
+    cur.nodes.push(el.outerHTML);
+  }
+  $('#helpIntro').innerHTML = intro.join('');
+  const sec = (id, title, html) => `<details class="help-sec" data-topic="${id}"><summary>${esc(title)}</summary>${html}</details>`;
+  const k = t => t.split(/( \/ | or |, | \+ )/).map(x => / \/ | or |, | \+ /.test(x) ? esc(x) : `<kbd>${esc(x)}</kbd>`).join('');
+  const keys = id => '<ul>' + KEYS[id][1].map(([a, b]) => `<li>${/^(Arrow|Shift-|Shift while|Shift-drag|Double|Right|Ctrl while|Enter \/)/.test(a) ? '<b>' + esc(a) + '</b>' : k(a)} · ${esc(b)}</li>`).join('') + '</ul>';
+  const by = t => topics.find(x => x.title === t);
+  const order = ['Shows: New, Open and Save', 'Screen Builder', 'Preset Guide', 'Exports'];
+  let html = order.filter(by).map(t => sec(by(t).id, t, by(t).nodes.join(''))).join('');
+  const using = by('Using it'); if (using && using.nodes.length) html += sec('tips', 'Tips and settings', using.nodes.join(''));
+  html += sec('keys-builder', 'Keyboard shortcuts: Screen Builder', keys('builder')) + sec('keys-presets', 'Keyboard shortcuts: Preset Guide', keys('presets'));
+  html += topics.filter(t => t.nodes.length && !order.includes(t.title) && t.title !== 'Using it').map(t => sec(t.id, t.title, t.nodes.join(''))).join('');
+  html += "<details class=\"help-sec\" data-topic=\"account\"><summary>Your BOHtools account</summary><ul>\n<li><b>One account for every BOHtools tool.</b> On bohtools.com, the person icon at the top opens your account page. Sign in with Google or an email and password.</li>\n<li><b>New accounts wait for approval.</b> Until then the tools work as usual and save shows on this computer.</li>\n<li><b>Once approved,</b> <b>Save</b> puts the show in your account and <b>Open</b> lists your shows, on any computer you sign in on. Your shows are private: nobody else can open them.</li>\n<li><b>Not signed in, or away from bohtools.com:</b> Save asks for a shows folder on this computer the first time (Chrome or Edge on a computer), or downloads the show file in other browsers. Open lists the shows in that folder, or opens a file you pick.</li>\n<li><b>The same New, Open and Save</b> windows are in every BOHtools tool. A dot on the Save button means there are changes that aren't saved yet.</li>\n</ul></details>";
+  $('#helpTopics').innerHTML = html;
+  helpBuilt = true;
+}
+function openHelp(topic){
+  if (!helpBuilt) buildHelp();
+  $('#helpVer').textContent = APP_VERSION;
+  const box = $('#helpSearch'); box.value = ''; helpSearch(box, $('#helpTopics'), $('#helpNone'));
+  if (!helpDlg.open) helpDlg.showModal();
+  const d = topic && helpDlg.querySelector(`[data-topic="${topic}"]`);
+  if (d){ d.open = true; d.scrollIntoView({block: 'start'}); } else helpDlg.querySelector('.help-body').scrollTop = 0;
+}
+// the ? key (and the Preset Guide, which passes it on) opens the shortcuts for the view you're in
+const openKeys = () => openHelp(document.body.classList.contains('tab-presets') ? 'keys-presets' : 'keys-builder');
+$('#helpSearch').addEventListener('input', e => helpSearch(e.target, $('#helpTopics'), $('#helpNone')));
+helpDlg.addEventListener('click', e => { if (e.target === helpDlg || e.target.closest('[data-helpclose]')) helpDlg.close(); });
+document.addEventListener('keydown', e => { if (e.key === '?' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && !e.target.isContentEditable && !helpDlg.open){ e.preventDefault(); openKeys(); } });
 $('#measBtn').addEventListener('click', () => { setMeasure(!measureOn); svg.focus({preventScroll:true}); });
 // Line the screens up in a row (left to right, in their current order), aligned along their top edges,
 // centres or bottom edges. Gaps you've already set are kept; screens that overlap get the default Spacing.
@@ -8276,7 +8338,7 @@ async function newShow(){
 }
 $('#btnNewShow').addEventListener('click', newShow);
 // Top bar: Help opens the Help & README window; Export opens the Export panel (or the Preset Guide's Export window).
-$('#btnHelp').addEventListener('click', () => $('#btnReadme').click());
+$('#btnHelp').addEventListener('click', () => openHelp());
 $('#btnTopExport').addEventListener('click', () => {
   if (document.body.classList.contains('tab-presets')){ pgPost({type: 'pp-export'}); return; }
   $('#tabExp').click(); $('#dock').scrollIntoView({block: 'nearest', behavior: 'smooth'});

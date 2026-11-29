@@ -71,7 +71,7 @@ A show is everything you've built: every layout, the Preset Guide's presets and 
 3. Arrange them on the layout, then switch to **Preset Guide** to plan PiPs.
 4. Use the **Export** tab under the layout for files, and **Save** at the top to keep your show as a file on your computer.
 
-Hover over (or tap) a circled **i** to see what a section does. Press **?** for every shortcut. The gear (**Options**) in the top bar holds the settings: **Theme** (Dark, the default; Light; or System, which follows your computer), **Layout text size** to make the labels on both layouts smaller or larger, and the Screen Builder's **Layout view** switches (ground line, all dimensions, rulers, lock objects to canvas center).
+Hover over (or tap) a circled **i** to see what a section does. The **?** at the top right opens Help: a quick start and a searchable reference made from this README. Press the **?** key for the keyboard shortcuts. The gear (**Options**) in the top bar holds the settings: **Theme** (Dark, the default; Light; or System, which follows your computer), **Layout text size** to make the labels on both layouts smaller or larger, and the Screen Builder's **Layout view** switches (ground line, all dimensions, rulers, lock objects to canvas center).
 
 **Options → Reset app** clears everything PixelPlanner has saved in this browser and starts again with a blank layout and the welcome box.
 
