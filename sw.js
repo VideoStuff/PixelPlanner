@@ -3,13 +3,14 @@
 //   If the network is down or too slow, the saved copy is used.
 // - Fonts, icons and the export libraries (ExcelJS, PptxGenJS) are kept after their first download and reused.
 // Bump VERSION with every release (it matches APP_VERSION in index.html): the new version replaces the old saved copy.
-const VERSION = '4.27';
+const VERSION = '4.28';
 const CACHE = 'pixelplanner-' + VERSION;
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 // Loaded on demand by the exports; saved up front so they also work offline.
+// The same addresses the app tries first (cdnjs), so an export without internet finds them straight away.
 const LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js',
-  'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
+  'https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js'];
 // The only other websites whose files are kept for offline use: fonts and the export libraries. Everything else from
 // other websites (above all the BOHtools account: sign-in, the account record, saved shows) is left completely alone,
 // so it always comes fresh from the network. Keeping those answers would show an old list of shows forever.

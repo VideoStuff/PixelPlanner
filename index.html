@@ -1504,7 +1504,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
   </div>
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<!-- ExcelJS is loaded only when an Excel file is made (ensureLib), not every time the guide opens -->
 <script>
 (function(){
 'use strict';
@@ -4043,7 +4043,8 @@ function ensureLib(globalName,urls){
     libLoads[globalName]=null; return false;
   })();
 }
-const PPTX_URLS=['https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js'];
+/* cdnjs first, like every library here (and the addresses sw.js saves for offline use); the others only if it fails */
+const PPTX_URLS=['https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js','https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js','https://unpkg.com/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
 const EXCELJS_URLS=['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js','https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js','https://unpkg.com/exceljs@4.4.0/dist/exceljs.min.js'];
 /* ---------- PowerPoint: one slide per preset, every screen drawn with its measurements ---------- */
 function ratioText(w,h){
@@ -4596,8 +4597,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.27.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.27';
+// (pixelplanner-v4.28.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.28';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
