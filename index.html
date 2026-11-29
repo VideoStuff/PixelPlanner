@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#050B1F"><link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PixelPlanner"></head><body>
 <title>PixelPlanner v4</title>
-<script>try{var t=localStorage.getItem('pp-theme');if(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<script>try{var t=null;try{t=JSON.parse(localStorage.getItem('bohtools:theme'))}catch(e){}if(t!=='dark'&&t!=='light'&&t!=='system')t=localStorage.getItem('pp-theme');if(t==='light'||(t==='system'&&matchMedia('(prefers-color-scheme: light)').matches))document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,22 +10,24 @@
    the dark layout stage filling the rest, the edit panel docked beside the canvas, and a tabbed tray (spec sheet, exports) under it.
    Narrower windows stack the same parts and the page scrolls. */
 :root{
-  /* Colours and fonts: the same as Video Wiring and every BOHtools tool (dark unless Light is chosen; teal accent; IBM Plex).
+  /* Colours and fonts: the same as Video Wiring and every BOHtools tool (dark unless Light is chosen; palette "Monochrome Pro": white or near-black accent; IBM Plex).
      Exports and drawings keep their own fonts (Barlow, JetBrains Mono), so what clients receive doesn't change. */
-  --bg:#12161F; --panel:#191E2A; --ink:#E7EAF0; --muted:#A3ABBD; --line:#2C3446; --field:#11151E;
-  --accent:#2DD4BF; --accent-ink:#062A26; --accent-soft:rgba(45,212,191,.14); --danger:#F87171;
+  --bg:#111111; --panel:#1A1A1A; --ink:#EDEDED; --muted:#A3A3A3; --line:#333333; --field:#0F0F0F;
+  --accent:#F5F5F5; --accent-ink:#111111; --accent-soft:rgba(255,255,255,.08); --danger:#F87171;
+  /* selections drawn on the stage keep a color of their own (the stage stays dark in both themes) */
+  --stage-accent:#2DD4BF;
   --stage:#0A0C0F; --stage-grid:#181D24; --stage-ink:#EEF1F5; --stage-muted:#8E98A6; --stage-gap:#FFC34D; --stage-canvas:#9AA3AF; --stage-obj:#C9B48F; --stage-gnd:#7FD18B;
   --f-display:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",Arial,sans-serif;
   --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
   --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
   --r:8px;
-  --bar-line:#000; --hover:#212736; --seg:#0B0E15; --on:#2A3142;
+  --bar-line:#000; --hover:#232323; --seg:#0A0A0A; --on:#2C2C2C;
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bar-line:#E2E8F0; --hover:#F1F5F9; --seg:#EEF2F6; --on:#FFFFFF;
-  --bg:#F8FAFC; --panel:#FFFFFF; --ink:#0F172A; --muted:#475569; --line:#D9DEE7; --field:#FFFFFF;
-  --accent:#0D9488; --accent-ink:#FFFFFF; --accent-soft:rgba(13,148,136,.12); --danger:#DC2626;
+  --bar-line:#E5E5E5; --hover:#F0F0F0; --seg:#F0F0F0; --on:#FFFFFF;
+  --bg:#FAFAFA; --panel:#FFFFFF; --ink:#111111; --muted:#555555; --line:#DDDDDD; --field:#FFFFFF;
+  --accent:#171717; --accent-ink:#FFFFFF; --accent-soft:rgba(0,0,0,.06); --danger:#DC2626;
   --stage:#161A20; --stage-grid:#232932;
   color-scheme:light}
 
@@ -96,8 +98,8 @@ header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;paddin
 /* Options window: the same layout as Video Wiring's (sections, one setting per row with a short hint, Done at the bottom). */
 dialog.opt-dlg{border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);padding:0;width:min(580px,calc(100vw - 24px));max-width:none;max-height:calc(100vh - 40px);box-shadow:0 30px 80px rgba(0,0,0,.55);font:13px/1.4 var(--f-body)}
 dialog.opt-dlg[open]{display:flex;flex-direction:column}
-dialog.opt-dlg::backdrop{background:rgba(5,8,14,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
-:root[data-theme="light"] dialog.opt-dlg::backdrop{background:rgba(15,23,42,.35)}
+dialog.opt-dlg::backdrop{background:rgba(8, 8, 8,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+:root[data-theme="light"] dialog.opt-dlg::backdrop{background:rgba(23, 23, 23,.35)}
 .opt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:15px}
 .opt-x{border:0;background:transparent;color:var(--muted);padding:3px 8px;border-radius:6px;cursor:pointer;font:14px var(--f-body);min-height:0}
 .opt-x:hover{background:var(--hover);color:var(--ink)}
@@ -462,7 +464,7 @@ td.acc{color:var(--accent)}
 .exp{display:grid;gap:12px;padding-top:10px}
 .checks{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
 .checks label{display:flex;gap:6px;align-items:center;cursor:pointer}
-.cdlg-back{position:fixed;inset:0;z-index:70;background:rgba(5,7,10,.6);display:flex;align-items:center;justify-content:center;
+.cdlg-back{position:fixed;inset:0;z-index:70;background:rgba(7, 7, 7,.6);display:flex;align-items:center;justify-content:center;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .cdlg{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:18px;width:min(460px,100%);box-shadow:0 12px 40px rgba(0,0,0,.4);display:grid;gap:10px}
 .cdlg h3{margin:0;font-family:var(--f-display);font-size:20px;text-wrap:balance}
@@ -481,7 +483,7 @@ td.acc{color:var(--accent)}
 .cdlg .warn{color:var(--danger)}
 .cdlg .folder{font:600 13px var(--f-mono);color:var(--ink);word-break:break-all}
 /* Test pattern pop-up */
-.tp-back{position:fixed;inset:0;z-index:55;background:rgba(5,7,10,.72);display:flex;align-items:center;justify-content:center;
+.tp-back{position:fixed;inset:0;z-index:55;background:rgba(7, 7, 7,.72);display:flex;align-items:center;justify-content:center;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .tp-box{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;width:min(1180px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden}
 .tp-body{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:16px;padding:14px;overflow:auto;min-height:0}
@@ -554,7 +556,7 @@ td.acc{color:var(--accent)}
 .exp-actions .f{flex:1 1 160px}
 
 /* Preview overlay */
-#ov{position:fixed;inset:0;background:rgba(5,7,10,.72);display:flex;align-items:center;justify-content:center;z-index:58;
+#ov{position:fixed;inset:0;background:rgba(7, 7, 7,.72);display:flex;align-items:center;justify-content:center;z-index:58;
   padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .ov-box{background:var(--panel);border-radius:10px;max-width:min(1100px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
 .ov-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
@@ -898,7 +900,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack, PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. Every section's text is filled in for you and can be edited; text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. The guide warns you about sizes H.264 can't handle.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
 <h2>Using it</h2>
 <ol><li>You start with a blank layout. The first time, a welcome box offers to load an example layout instead (it's also in <strong>Options → Load example</strong>): an LED wall standing on its ground support on the ground line, with a projection screen each side. Add your screens on the left.</li><li>Arrange them on the layout, then switch to <strong>Preset Guide</strong> to plan PiPs.</li><li>Use the <strong>Export</strong> tab under the layout for files, and <strong>Save</strong> at the top to keep your show as a file on your computer.</li></ol>
-<p>Hover over (or tap) a circled <strong>i</strong> to see what a section does. The <strong>?</strong> at the top right opens Help: a quick start and a searchable reference made from this README. Press the <strong>?</strong> key for the keyboard shortcuts. The gear (<strong>Options</strong>) in the top bar holds the settings: <strong>Theme</strong> (Dark, the default; Light; or System, which follows your computer), <strong>Layout text size</strong> to make the labels on both layouts smaller or larger, and the Screen Builder's <strong>Layout view</strong> switches (ground line, all dimensions, rulers, lock objects to canvas center).</p>
+<p>Hover over (or tap) a circled <strong>i</strong> to see what a section does. The <strong>?</strong> at the top right opens Help: a quick start and a searchable reference made from this README. Press the <strong>?</strong> key for the keyboard shortcuts. The gear (<strong>Options</strong>) in the top bar holds the settings: <strong>Theme</strong> (Dark, the default; Light; or System, which follows your computer; on bohtools.com it's one setting for the whole site, shared with the homepage and the other tools), <strong>Layout text size</strong> to make the labels on both layouts smaller or larger, and the Screen Builder's <strong>Layout view</strong> switches (ground line, all dimensions, rulers, lock objects to canvas center).</p>
 <p><strong>Options → Reset app</strong> clears everything PixelPlanner has saved in this browser and starts again with a blank layout and the welcome box.</p>
 <!-- README:END -->
     </div>
@@ -1049,7 +1051,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
   <div class="opt-head"><strong id="optTitle">Options</strong><button class="opt-x" type="button" data-optclose aria-label="Close">✕</button></div>
   <div class="opt-body">
     <div class="opt-sec"><div class="opt-title">Appearance</div>
-      <div class="opt-row"><div class="opt-text"><b>Theme</b><span>Top bar, panels and windows. System follows your computer.</span></div><div class="choice" role="radiogroup" aria-label="Theme" id="themeChoice"><button type="button" role="radio" data-themev="dark">Dark</button><button type="button" role="radio" data-themev="light">Light</button><button type="button" role="radio" data-themev="system">System</button></div></div>
+      <div class="opt-row"><div class="opt-text"><b>Theme</b><span>Top bar, panels and windows. System follows your computer. On bohtools.com this changes every BOHtools tool.</span></div><div class="choice" role="radiogroup" aria-label="Theme" id="themeChoice"><button type="button" role="radio" data-themev="dark">Dark</button><button type="button" role="radio" data-themev="light">Light</button><button type="button" role="radio" data-themev="system">System</button></div></div>
       <div class="opt-row"><div class="opt-text"><b>Layout text size</b><span>Labels on the Screen Builder and Preset Guide layouts</span></div><div class="choice seg-ts" role="group" aria-label="Layout text size"><button type="button" data-ts="0.75" title="Small">S</button><button type="button" data-ts="1" title="Normal">M</button><button type="button" data-ts="1.3" title="Large">L</button><button type="button" data-ts="1.6" title="Extra large">XL</button></div></div>
     </div>
     <div class="opt-sec builder-only"><div class="opt-title">Layout view</div>
@@ -1083,8 +1085,8 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 /* Layout: top bar, then three columns (presets + screens | stage | inspector); stacks on narrow widths. */
 :root{
   /* the same colours and fonts as the rest of Pixel Planner (and Video Wiring) */
-  --bg:#12161F; --panel:#191E2A; --panel-2:#212736; --ink:#E7EAF0; --muted:#A3ABBD; --line:#2C3446;
-  --accent:#2DD4BF; --accent-ink:#062A26; --danger:#F87171; --warn:#FBBF24; --focus:#2DD4BF;
+  --bg:#111111; --panel:#1A1A1A; --panel-2:#232323; --ink:#EDEDED; --muted:#A3A3A3; --line:#333333;
+  --accent:#F5F5F5; --accent-ink:#111111; --danger:#F87171; --warn:#FBBF24; --focus:#F5F5F5;
   --stage:#0d1015; --screen:#1a212d; --screen-line:#5b6a84; --stage-ink:#eef2f8; --stage-mute:#8d9ab0; --axis:#e8b13a;
   --f-display:"IBM Plex Sans Condensed","IBM Plex Sans","Arial Narrow",system-ui,sans-serif;
   --f-body:"IBM Plex Sans","Segoe UI",system-ui,-apple-system,sans-serif;
@@ -1092,8 +1094,8 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
   color-scheme:dark;
 }
 :root[data-theme="light"]{
-  --bg:#F8FAFC; --panel:#FFFFFF; --panel-2:#F1F5F9; --ink:#0F172A; --muted:#475569; --line:#D9DEE7;
-  --accent:#0D9488; --accent-ink:#FFFFFF; --danger:#DC2626; --warn:#B45309; --focus:#0D9488; color-scheme:light}
+  --bg:#FAFAFA; --panel:#FFFFFF; --panel-2:#F0F0F0; --ink:#111111; --muted:#555555; --line:#DDDDDD;
+  --accent:#171717; --accent-ink:#FFFFFF; --danger:#DC2626; --warn:#B45309; --focus:#171717; color-scheme:light}
 
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:14px;line-height:1.4;
@@ -1151,7 +1153,7 @@ h2{font-family:var(--f-display);font-size:15px;font-weight:600;letter-spacing:.0
 .info{display:inline-grid;place-items:center;flex:none;width:16px;height:16px;padding:0;margin:0 0 0 6px;border:1.5px solid currentColor;border-radius:50%;background:none;
   color:var(--muted);font:italic 700 10.5px/1 Georgia,"Times New Roman",serif;letter-spacing:0;text-transform:none;cursor:help;vertical-align:middle;opacity:.85;min-height:0}
 .info:hover,.info:focus-visible,.info.on{color:var(--focus,#4db8e4);opacity:1}
-#tipPop{position:fixed;z-index:200;max-width:min(320px,calc(100vw - 24px));background:#0b0e12;color:#eef1f5;border:1px solid #2b3340;font:500 12.5px/1.45 var(--f-body,system-ui);letter-spacing:0;text-transform:none;
+#tipPop{position:fixed;z-index:200;max-width:min(320px,calc(100vw - 24px));background:#0E0E0E;color:#F1F1F1;border:1px solid #333333;font:500 12.5px/1.45 var(--f-body,system-ui);letter-spacing:0;text-transform:none;
   padding:8px 11px;border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none}
 #tipPop b{color:#fff}
 label.lbl{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -1166,10 +1168,10 @@ label.lbl{font-size:12px;color:var(--muted);display:flex;flex-direction:column;g
 .stage-scroll{background:var(--stage);border:1px solid var(--line);border-radius:8px;overflow:auto;height:68vh;min-height:260px}
 .stage-inner{position:relative;margin:0}
 .stage-inner svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
-#editSugs{position:absolute;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:380px;padding:6px;background:rgba(10,12,16,.94);border:1px solid #2b3340;border-radius:6px;transform:translateX(-50%);box-shadow:0 6px 18px rgba(0,0,0,.35)}
+#editSugs{position:absolute;z-index:4;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:380px;padding:6px;background:rgba(12, 12, 12,.94);border:1px solid #333333;border-radius:6px;transform:translateX(-50%);box-shadow:0 6px 18px rgba(0,0,0,.35)}
 #editSugs[hidden]{display:none}
-#editSugs button{font:600 14px var(--f-display);color:#fff;background:#232a35;border:1px solid #3a4452;border-radius:4px;padding:3px 10px;cursor:pointer}
-#editSugs button:hover,#editSugs button.on{background:var(--focus);border-color:var(--focus);color:#0b0e12}
+#editSugs button{font:600 14px var(--f-display);color:#fff;background:#2A2A2A;border:1px solid #434343;border-radius:4px;padding:3px 10px;cursor:pointer}
+#editSugs button:hover,#editSugs button.on{background:var(--focus);border-color:var(--focus);color:var(--accent-ink)}
 #editor{position:absolute;display:none;text-align:center;font-family:var(--f-display);font-weight:600;background:rgba(10,12,16,.92);color:#fff;border:2px solid var(--focus);border-radius:4px;padding:0 6px;min-width:120px;z-index:3}
 .scr{fill:var(--screen);stroke:var(--screen-line);stroke-width:2;vector-effect:non-scaling-stroke}
 .scr.custom{stroke-dasharray:6 4;fill:#15281f}
@@ -1207,7 +1209,7 @@ h2 .lockbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-co
 .ov-edge{fill:none;stroke:var(--axis);stroke-width:2;stroke-dasharray:7 5;vector-effect:non-scaling-stroke}
 .ov-front{fill:none;stroke:var(--stage-ink);stroke-opacity:.8;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .cv-hatch line{stroke:#ff6b6b;stroke-opacity:.5;stroke-width:1.5;vector-effect:non-scaling-stroke}
-.cv-edge{fill:rgba(13,16,21,.82);stroke:none}
+.cv-edge{fill:rgba(16, 16, 16,.82);stroke:none}
 .cv-outline{fill:none;stroke:#ff6b6b;stroke-width:2;stroke-dasharray:4 4;vector-effect:non-scaling-stroke}
 .ov-lead{stroke:var(--axis);stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke}
 .ov-lead.cv{stroke:#ff6b6b}
@@ -1239,9 +1241,9 @@ h2 .lockbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-co
 .rul-leg{stroke:#5ef0c8;stroke-opacity:.5;stroke-width:1;stroke-dasharray:4 3;vector-effect:non-scaling-stroke;pointer-events:none;fill:none}
 .rul-hit{stroke:#000;stroke-opacity:0;stroke-width:16;vector-effect:non-scaling-stroke;fill:none;cursor:move}
 .rul-end{fill:#5ef0c8;stroke:#111;stroke-width:1;vector-effect:non-scaling-stroke}
-.rul-lab{fill:#0d1015;fill-opacity:.9;stroke:#5ef0c8;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
-.rul-t{fill:#eef2f8;font-family:var(--f-mono);font-weight:600;pointer-events:none}
-.rul-t2{fill:#a9b4c6;font-family:var(--f-mono);pointer-events:none}
+.rul-lab{fill:#101010;fill-opacity:.9;stroke:#5ef0c8;stroke-width:1;vector-effect:non-scaling-stroke;pointer-events:none}
+.rul-t{fill:#F2F2F2;font-family:var(--f-mono);font-weight:600;pointer-events:none}
+.rul-t2{fill:#B3B3B3;font-family:var(--f-mono);pointer-events:none}
 .msel{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:7 4;vector-effect:non-scaling-stroke;pointer-events:none}
 .grp-row{gap:6px;flex-wrap:wrap}
 .pip-t{fill:#fff;font-family:var(--f-display);font-weight:600;text-anchor:middle;dominant-baseline:central;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:4px;stroke-linejoin:round}
@@ -1256,7 +1258,7 @@ h2 .lockbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-co
 .loupe::before{left:50%;top:calc(50% - 26px);width:1px;height:52px;margin-left:-.5px}
 .loupe::after{top:50%;left:calc(50% - 26px);height:1px;width:52px;margin-top:-.5px}
 .loupe .lp-dot{position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;border:1.5px solid #5ef0c8;box-sizing:border-box;z-index:1}
-.loupe .lp-t{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 10.5px var(--f-mono);color:#eef2f8;text-shadow:0 1px 2px #000;z-index:1}
+.loupe .lp-t{position:absolute;left:0;right:0;bottom:12px;text-align:center;font:600 10.5px var(--f-mono);color:#F2F2F2;text-shadow:0 1px 2px #000;z-index:1}
 /* Ruler: a reticle with an open centre, so you can see exactly what the point lands on. Its hotspot is the centre dot.
    It wins over the move and resize cursors of PiPs and screens, since in ruler mode every click places a ruler end. */
 #svg.ruler-cursor,#svg.ruler-cursor *,.rul-grab{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cg stroke='%23000' stroke-opacity='.7' stroke-width='3'%3E%3Ccircle cx='16' cy='16' r='7'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8'/%3E%3C/g%3E%3Cg stroke='%23fff' stroke-width='1.3'%3E%3Ccircle cx='16' cy='16' r='7'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='1.6' fill='%235ef0c8' stroke='%23000' stroke-width='.7'/%3E%3C/svg%3E") 16 16,crosshair!important}
@@ -1272,10 +1274,10 @@ table.t td{padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:to
 .pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}
 .pic{position:relative;display:grid;gap:4px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;min-width:0}
 .pic:hover,.pic:focus-visible{border-color:var(--focus)}
-.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:repeating-conic-gradient(#2a3140 0 25%,#222833 0 50%) 0 0/12px 12px;border-radius:3px;pointer-events:none}
+.pic img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:repeating-conic-gradient(#313131 0 25%,#282828 0 50%) 0 0/12px 12px;border-radius:3px;pointer-events:none}
 .pic-nm{font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pic-use{font-size:11px;color:var(--muted)}
-.pic-x{position:absolute;top:2px;right:2px;border:0;border-radius:4px;background:rgba(10,12,16,.75);color:#fff;font-size:12px;line-height:1;padding:3px 6px;cursor:pointer}
+.pic-x{position:absolute;top:2px;right:2px;border:0;border-radius:4px;background:rgba(12, 12, 12,.75);color:#fff;font-size:12px;line-height:1;padding:3px 6px;cursor:pointer}
 .pic-x.arm{background:#c4352c}
 #picPanel.drop-ok,.stage-scroll.file-ok{outline:2px dashed var(--focus);outline-offset:-4px}
 .pic-ghost{position:fixed;z-index:70;pointer-events:none;width:120px;border-radius:4px;opacity:.85;box-shadow:0 6px 18px rgba(0,0,0,.35)}
@@ -4584,8 +4586,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.23.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.23';
+// (pixelplanner-v4.25.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.25';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -6502,7 +6504,7 @@ function renderStage(){
         <text x="${s.x + d.w / 2}" y="${s.y + d.h / 2 - fs2 * 0.3}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--stage-ink)" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif">${esc(label)}</text>
         <text x="${s.x + d.w / 2}" y="${s.y + d.h / 2 + fs2 * 1.6}" text-anchor="middle" font-size="${fs2}" fill="${s.color}" font-family="JetBrains Mono, monospace">Enter size in its card</text>
       </g>`;
-      if (multi.has(s.id)) onTop += `<rect x="${s.x - u * .7}" y="${s.y - u * .7}" width="${d.w + u * 1.4}" height="${d.h + u * 1.4}" fill="none" stroke="var(--accent)" stroke-width="${u * .12}" stroke-dasharray="${u * .8} ${u * .5}" pointer-events="none"/>`;
+      if (multi.has(s.id)) onTop += `<rect x="${s.x - u * .7}" y="${s.y - u * .7}" width="${d.w + u * 1.4}" height="${d.h + u * 1.4}" fill="none" stroke="var(--stage-accent)" stroke-width="${u * .12}" stroke-dasharray="${u * .8} ${u * .5}" pointer-events="none"/>`;
       if (s.locked) onTop += lockSVG(s.x + d.w - ut * 1.3, s.y - ut * 2.4, ut * 0.11);
       continue;
     }
@@ -6575,7 +6577,7 @@ function renderStage(){
     out += `<g class="scr" data-sid="${s.id}">${supportSVG(s, d, u)}
       ${body}${seams}${holes}
       <g pointer-events="none">${t}</g></g>`; // labels let clicks through, so a screen behind a wall's cutout can be picked
-    if (sel || multi.has(s.id)) onTop += `<rect x="${s.x - u * .7}" y="${s.y - u * .7}" width="${d.w + u * 1.4}" height="${d.h + u * 1.4}" fill="none" stroke="${sel ? 'var(--stage-ink)' : 'var(--accent)'}" stroke-width="${u * .12}" stroke-dasharray="${u * .8} ${u * .5}" pointer-events="none"/>`;
+    if (sel || multi.has(s.id)) onTop += `<rect x="${s.x - u * .7}" y="${s.y - u * .7}" width="${d.w + u * 1.4}" height="${d.h + u * 1.4}" fill="none" stroke="${sel ? 'var(--stage-ink)' : 'var(--stage-accent)'}" stroke-width="${u * .12}" stroke-dasharray="${u * .8} ${u * .5}" pointer-events="none"/>`;
     if (s.locked) onTop += lockSVG(s.x + d.w - ut * 1.3, s.y - ut * 2.4, ut * 0.11);
     if (sel || S.allDims) onTop += dimLines(s, d, c, ut, u);
     if (cornerEd === s.id) onTop += cornerHandles(s, ut, u);
@@ -6597,7 +6599,7 @@ function renderStage(){
     if (centerGuide.y !== null) out += `<line x1="${vx}" y1="${centerGuide.y}" x2="${vx + vw}" y2="${centerGuide.y}" ${cg}/><text x="${vx + u * .8}" y="${centerGuide.y - u * .5}" font-size="${ut * 1.1}" fill="#ff3d8b" font-family="JetBrains Mono, monospace" pointer-events="none">canvas middle</text>`;
   }
   if (marq){ const x = Math.min(marq.x0, marq.x1), y = Math.min(marq.y0, marq.y1);
-    out += `<rect x="${x}" y="${y}" width="${Math.abs(marq.x1 - marq.x0)}" height="${Math.abs(marq.y1 - marq.y0)}" fill="var(--accent)" fill-opacity=".12" stroke="var(--accent)" stroke-width="${u * .1}" stroke-dasharray="${u * .6} ${u * .4}" pointer-events="none"/>`; }
+    out += `<rect x="${x}" y="${y}" width="${Math.abs(marq.x1 - marq.x0)}" height="${Math.abs(marq.y1 - marq.y0)}" fill="var(--stage-accent)" fill-opacity=".12" stroke="var(--stage-accent)" stroke-width="${u * .1}" stroke-dasharray="${u * .6} ${u * .4}" pointer-events="none"/>`; }
   if (meas) out += measureSVG();
   if (shapeDraw) out += shapeDrawSVG(u);
   if (S.rulers) out += rulersSVG(vx, vy, vw, vh);
@@ -6621,7 +6623,7 @@ function objSVG(o, u, ut){
   if (o.shape === 'person') return `<g class="obj" data-oid="${o.id}"><title>${esc(label)} · ${esc(fmtLen(o.h))} tall</title>
     <polygon points="${pts}" fill="${oc}" fill-opacity="${sel ? .85 : 1}" stroke="var(--stage-ink)" stroke-opacity="${sel ? .9 : .45}" stroke-width="${u * (sel ? .2 : .1)}" stroke-linejoin="round"/>
     <polygon points="${PERSON_SHIRT.map(([fx, fy]) => (o.x + fx * o.w) + ',' + (o.y + fy * o.h)).join(' ')}" fill="#E9ECEF"/><polygon points="${PERSON_TIE.map(([fx, fy]) => (o.x + fx * o.w) + ',' + (o.y + fy * o.h)).join(' ')}" fill="${oc}"/>
-    ${sel ? `<rect x="${o.x - u * .7}" y="${o.y - u * .7}" width="${o.w + u * 1.4}" height="${o.h + u * 1.4}" fill="none" stroke="${o.id === selObj ? 'var(--stage-ink)' : 'var(--accent)'}" stroke-width="${u * .12}" stroke-dasharray="${u * .8} ${u * .6}"/>` : ''}
+    ${sel ? `<rect x="${o.x - u * .7}" y="${o.y - u * .7}" width="${o.w + u * 1.4}" height="${o.h + u * 1.4}" fill="none" stroke="${o.id === selObj ? 'var(--stage-ink)' : 'var(--stage-accent)'}" stroke-width="${u * .12}" stroke-dasharray="${u * .8} ${u * .6}"/>` : ''}
     ${o.locked ? lockSVG(o.x + o.w - ut * 1.3, o.y - ut * 2.4, ut * 0.11) : ''}</g>`;
   return `<g class="obj" data-oid="${o.id}">
     <clipPath id="oclip-${o.id}"><polygon points="${pts}"/></clipPath>
@@ -6629,7 +6631,7 @@ function objSVG(o, u, ut){
     <g stroke="${oc}" stroke-opacity=".28" stroke-width="${u * .06}" clip-path="url(#oclip-${o.id})">${hatch}</g>
     <polygon points="${pts}" fill="none" stroke="${oc}" stroke-width="${u * (sel ? .32 : .18)}" stroke-linejoin="round"/>
     ${hasRail(o) ? (r => `<g stroke="${oc}" stroke-linecap="round"><g stroke-width="${u * .14}">${r.posts.map(([a, b]) => `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`).join('')}</g><line stroke-width="${u * .22}" x1="${r.rail[0][0]}" y1="${r.rail[0][1]}" x2="${r.rail[1][0]}" y2="${r.rail[1][1]}"/></g>`)(rampRail(o)) : ''}
-    ${sel ? `<rect x="${o.x - u * .7}" y="${o.y - u * .7}" width="${o.w + u * 1.4}" height="${o.h + u * 1.4}" fill="none" stroke="${o.id === selObj ? 'var(--stage-ink)' : 'var(--accent)'}" stroke-width="${u * .12}" stroke-dasharray="${u * .8} ${u * .5}" pointer-events="none"/>` : ''}
+    ${sel ? `<rect x="${o.x - u * .7}" y="${o.y - u * .7}" width="${o.w + u * 1.4}" height="${o.h + u * 1.4}" fill="none" stroke="${o.id === selObj ? 'var(--stage-ink)' : 'var(--stage-accent)'}" stroke-width="${u * .12}" stroke-dasharray="${u * .8} ${u * .5}" pointer-events="none"/>` : ''}
     ${o.locked ? lockSVG(o.x + o.w - ut * 1.3, o.y - ut * 2.4, ut * 0.11) : ''}
     ${fs > u * 0.6 ? `<text x="${cx}" y="${cy + fs * 0.35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--stage-ink)" font-family="Barlow Semi Condensed, Arial Narrow, sans-serif" paint-order="stroke" stroke="var(--stage)" stroke-width="${fs * 0.18}">${esc(label)}</text>` : ''}
     ${two ? `<text x="${cx}" y="${cy + fs * 0.35 + fs2 * 1.6}" text-anchor="middle" font-size="${fs2}" fill="${oc}" font-family="JetBrains Mono, monospace" paint-order="stroke" stroke="var(--stage)" stroke-width="${fs2 * 0.2}">${esc(size)}</text>` : ''}
@@ -6812,7 +6814,7 @@ function rulersSVG(vx, vy, vw, vh){
   let t = `<g pointer-events="none" font-family="JetBrains Mono, monospace" font-size="${fs}">`;
   // Selected items show as a band on each ruler.
   let bands = '';
-  for (const it of groupItems()){ const d = wh(it); bands += `<rect x="${it.x}" y="${vy}" width="${d.w}" height="${T}" fill="var(--accent)" fill-opacity=".28"/><rect x="${vx}" y="${it.y}" width="${T}" height="${d.h}" fill="var(--accent)" fill-opacity=".28"/>`; }
+  for (const it of groupItems()){ const d = wh(it); bands += `<rect x="${it.x}" y="${vy}" width="${d.w}" height="${T}" fill="var(--stage-accent)" fill-opacity=".28"/><rect x="${vx}" y="${it.y}" width="${T}" height="${d.h}" fill="var(--stage-accent)" fill-opacity=".28"/>`; }
   t += `<rect x="${vx}" y="${vy}" width="${vw}" height="${T}" fill="var(--stage)" fill-opacity=".94"/><rect x="${vx}" y="${vy}" width="${T}" height="${vh}" fill="var(--stage)" fill-opacity=".94"/>${bands}`;
   let ticks = '', labels = '';
   for (let x = Math.ceil((vx - o.x) / minor) * minor + o.x; x < vx + vw; x += minor){
@@ -6867,7 +6869,7 @@ function shapeDrawSVG(u){
   let o = '<g pointer-events="none">';
   if (all.length > 1) o += `<polyline points="${all.map(p => p.x + ',' + p.y).join(' ')}" fill="${P.length > 2 ? 'var(--stage-obj)' : 'none'}" fill-opacity=".15" stroke="var(--stage-obj)" stroke-width="${2 * k}"/>`;
   if (cur && P.length > 1) o += `<line x1="${cur.x}" y1="${cur.y}" x2="${P[0].x}" y2="${P[0].y}" stroke="var(--stage-obj)" stroke-width="${1.2 * k}" stroke-dasharray="${5 * k} ${4 * k}"/>`;
-  P.forEach((p, i) => { o += `<circle cx="${p.x}" cy="${p.y}" r="${(i === 0 && P.length > 2 ? 7 : 4) * k}" fill="${i === 0 ? 'var(--accent)' : 'var(--stage-ink)'}" stroke="var(--stage)" stroke-width="${1.5 * k}"/>`; });
+  P.forEach((p, i) => { o += `<circle cx="${p.x}" cy="${p.y}" r="${(i === 0 && P.length > 2 ? 7 : 4) * k}" fill="${i === 0 ? 'var(--stage-accent)' : 'var(--stage-ink)'}" stroke="var(--stage)" stroke-width="${1.5 * k}"/>`; });
   return o + '</g>';
 }
 $('#shapeDone').addEventListener('click', finishShape);
@@ -7782,15 +7784,17 @@ function setOpt(open){
 optBtn.addEventListener('click', () => setOpt(true));
 optDlg.addEventListener('click', e => { if (e.target === optDlg || e.target.closest('[data-optclose]')) setOpt(false); });
 optDlg.addEventListener('click', e => { if (e.target.closest('.opt-act')) setOpt(false); }, true);
-/* Theme: Dark (the default, as in Video Wiring), Light, or System (follows the computer). */
-const themePref = () => { let v = null; try { v = localStorage.getItem('pp-theme'); } catch (e) {} return ['dark', 'light', 'system'].includes(v) ? v : 'dark'; };
+/* Theme: Dark (the default, as in Video Wiring), Light, or System (follows the computer). On bohtools.com it is one setting
+   for the whole site (bohtools:theme), shared with the homepage and every tool; pp-theme keeps it anywhere else. */
+const themePref = () => { let v = null; try { v = JSON.parse(localStorage.getItem('bohtools:theme')); } catch (e) {} if (!['dark', 'light', 'system'].includes(v)) { try { v = localStorage.getItem('pp-theme'); } catch (e) {} } return ['dark', 'light', 'system'].includes(v) ? v : 'dark'; };
 function applyTheme(){
   const p = themePref(), light = p === 'light' || (p === 'system' && matchMedia('(prefers-color-scheme: light)').matches);
   if (light) document.documentElement.setAttribute('data-theme', 'light'); else document.documentElement.setAttribute('data-theme', 'dark');
   paintTheme();
 }
 function paintTheme(){ const p = themePref(); document.querySelectorAll('[data-themev]').forEach(b => b.setAttribute('aria-checked', b.dataset.themev === p)); }
-$('#themeChoice').addEventListener('click', e => { const b = e.target.closest('[data-themev]'); if (!b) return; try { localStorage.setItem('pp-theme', b.dataset.themev); } catch (e) {} applyTheme(); });
+$('#themeChoice').addEventListener('click', e => { const b = e.target.closest('[data-themev]'); if (!b) return; try { localStorage.setItem('pp-theme', b.dataset.themev); localStorage.setItem('bohtools:theme', JSON.stringify(b.dataset.themev)); } catch (e) {} applyTheme(); });
+addEventListener('storage', e => { if (e.key === 'bohtools:theme') applyTheme(); }); // changed in another BOHtools tab
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => { if (themePref() === 'system') applyTheme(); });
 applyTheme();
 /* Layout text size: one setting for the labels on both layouts (Screen Builder and Preset Guide). */
