@@ -130,6 +130,16 @@ dialog.opt-dlg::backdrop{background:rgba(5,8,14,.6);-webkit-backdrop-filter:blur
 .opt-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line)}
 .opt-done{background:var(--accent);border:1px solid var(--accent);color:var(--accent-ink);font:600 13px var(--f-body);letter-spacing:0;padding:6px 18px;border-radius:7px;cursor:pointer;min-height:0}
 .opt-done:hover{filter:brightness(1.08)}
+/* Account button (as in Video Wiring): "Sign in", or a dot for the account's state and the person's name */
+.bt-acct .acct-lbl{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bt-acct .acct-lbl:empty{display:none}
+.acct-dot{width:8px;height:8px;border-radius:50%;flex:none;background:#FBBF24}
+.acct-dot.ok{background:#34D399}
+.acct-dot.bad{background:#F87171}
+.acct-dot[hidden]{display:none}
+@media (max-width:600px){.bt-acct .acct-lbl{display:none}}
+/* Pixel Planner's bar is the fullest: between 1100 and 1360 px it has no room for a name on its one row (it is still in the tooltip) */
+@media (min-width:1100px) and (max-width:1359px){.bt-acct .acct-lbl{display:none}}
 /* Help window: Video Wiring's "How to use" layout. A quick start, then a searchable reference of topics that open and close. */
 dialog.help-dlg{width:min(720px,calc(100vw - 24px))}
 .help-ver{font-weight:500;font-size:12px;color:var(--muted);margin-left:6px}
@@ -652,7 +662,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
   </div>
   <button class="btn bt-export" id="btnTopExport" type="button" title="Export: canvas, PDF, PowerPoint, PSD, SVG, EDID and more"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z M4 10h16 M4 15h16 M10 4v16"/></svg>Export</button>
   <div class="bt-group bt-end">
-    <a class="bt-icon" id="btnAccount" href="/account/" title="Your BOHtools account" hidden><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg><span class="sr">Account</span></a>
+    <a class="bt-icon bt-acct" id="btnAccount" href="/account/" title="Your BOHtools account" hidden><span class="acct-dot" hidden></span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21a8 8 0 0 1 16 0"/></svg><span class="acct-lbl"></span></a>
     <button class="bt-icon" id="btnOptions" type="button" aria-haspopup="dialog" title="Options"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="sr">Options</span></button>
     <button class="bt-icon" id="btnHelp" type="button" title="Help (?)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6 M12 17h.01"/></svg><span class="sr">Help</span></button>
   </div>
@@ -4572,8 +4582,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.21.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.21';
+// (pixelplanner-v4.22.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.22';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -7747,6 +7757,19 @@ $('#objCenterBtn').addEventListener('click', e => {
   toast(S.objCenter ? 'Objects now stay centred with the canvas.' : 'Objects no longer follow the canvas centre.');
 });
 
+/* Account button: "Sign in", or the signed-in person with a dot (green approved, amber waiting or offline, red blocked) */
+function paintAccount(btn, p){
+  if (p) btn._p = p; p = btn._p || {state: 'loading'};
+  const dot = btn.querySelector('.acct-dot'), lbl = btn.querySelector('.acct-lbl'), off = navigator.onLine === false;
+  if (p.state === 'signed-in'){
+    const who = p.name || p.email || 'Your account', mail = p.email || who;
+    const st = off ? 'warn' : p.status === 'approved' ? 'ok' : p.status === 'blocked' ? 'bad' : p.status === 'pending' ? 'warn' : '';
+    lbl.textContent = who; dot.className = 'acct-dot ' + st; dot.hidden = !st;
+    btn.title = off ? mail + ': offline, so shows save on this computer until the connection is back'
+      : p.status === 'pending' ? mail + ': waiting for approval' : p.status === 'blocked' ? mail + ': account blocked' : 'Signed in as ' + mail;
+  } else if (p.state === 'signed-out'){ lbl.textContent = 'Sign in'; dot.hidden = true; btn.title = 'Sign in to keep your shows in your BOHtools account'; }
+  else { lbl.textContent = ''; dot.hidden = true; btn.title = 'Checking your BOHtools account…'; }
+}
 /* Options window (the gear in the top bar), laid out like Video Wiring's. Buttons that start something of their own
    (a file picker, a question, the reset window) close it first, so nothing ends up hidden behind it. */
 const optDlg = $('#optDlg'), optBtn = $('#btnOptions');
@@ -8386,6 +8409,7 @@ document.addEventListener('keydown', e => {
     });
     { const r = $('#btnImport').closest('.opt-row'); if (r) r.hidden = true; } // the Open window has "Open a file from the computer…"
     const acct = $('#btnAccount'); acct.href = '/account/?return=' + encodeURIComponent(location.pathname); acct.hidden = false;
+    if (SHARED.watchAccount){ SHARED.watchAccount(p => paintAccount(acct, p)); addEventListener('online', () => paintAccount(acct)); addEventListener('offline', () => paintAccount(acct)); }
   } catch (e) { SHARED = null; }
 })();
 // Loading the example wipes the current guide, so ask first (the viewer blocks the browser's own confirm()).
