@@ -42,6 +42,12 @@ button,input,select{font:inherit;color:inherit}
 header.top.bt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;max-width:none;font-size:13px;line-height:1.3;
   margin:0 calc(-1 * max(16px,env(safe-area-inset-right,0px))) 14px calc(-1 * max(16px,env(safe-area-inset-left,0px)));
   padding:7px max(12px,env(safe-area-inset-right,0px)) 7px max(12px,env(safe-area-inset-left,0px));background:var(--bg);border-bottom:1px solid var(--bar-line)}
+/* BOHtools home button (on bohtools.com only): the BOHtools prism before the app's own logo and name, then a divider */
+.bt-home{display:inline-flex;align-items:center;justify-content:center;padding:3px;margin-left:-3px;border-radius:7px;flex:none}
+.bt-home img{width:22px;height:22px;display:block}
+.bt-home:hover{background:var(--hover)}
+.bt-home[hidden],.bt-sep[hidden]{display:none}
+.bt-sep{width:1px;height:18px;background:var(--line);flex:none;margin:0 4px 0 2px}
 .bt-brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:.02em;margin-right:4px;white-space:nowrap}
 .bt-brand img{width:22px;height:22px;border-radius:5px;display:block}
 .bt-brand .appver{font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.02em;margin-left:0;opacity:1}
@@ -82,10 +88,13 @@ header.top.bt-bar{width:auto}
 }
 /* Phones: the view switcher and Export share a third row of their own, so Export never ends up alone. */
 @media (max-width:600px){
+  #pname.bt-name{flex-basis:60px}
   .bt-bar .btn.sb,.bt-bar .sbtn{padding-inline:6px}
   .bt-grow{display:none} .bt-break2{display:block;order:8;flex-basis:100%;height:0}
   .bt-bar .bt-export{margin-left:auto}
 }
+/* the smallest phones: the BOHtools icon and the name are enough, so Pixel Planner's own small logo steps aside */
+@media (max-width:380px){.bt-home:not([hidden]) ~ .bt-brand img{display:none}}
 
 header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 20px;padding-block:20px 16px;max-width:1500px;margin:0 auto}
 .brand{display:flex;flex-direction:column;gap:2px;flex:1 1 320px;min-width:0}
@@ -643,6 +652,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <header class="top bt-bar">
   <!-- The same top bar as Video Wiring and every BOHtools tool: name, show, New/Open/Save, Undo/Redo, the tool's own
        controls, its views, Export, then Account / Options / Help. -->
+  <a class="bt-home" id="btnHome" href="/" title="BOHtools home" hidden><img src="/bohtools-logo.png" width="22" height="22" alt="BOHtools home"></a><span class="bt-sep" id="homeSep" hidden></span>
   <div class="bt-brand"><img src="icons/favicon-32.png" width="22" height="22" alt="">PixelPlanner <span id="appVer" class="appver"></span></div>
   <input id="pname" class="bt-name" title="Show name" aria-label="Guide name" value="Lobby media wall">
   <div class="bt-group showbar" role="group" aria-label="Show file">
@@ -4586,8 +4596,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.26.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.26';
+// (pixelplanner-v4.27.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.27';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -8416,6 +8426,7 @@ document.addEventListener('keydown', e => {
     });
     { const r = $('#btnImport').closest('.opt-row'); if (r) r.hidden = true; } // the Open window has "Open a file from the computer…"
     const acct = $('#btnAccount'); acct.href = '/account/?return=' + encodeURIComponent(location.pathname); acct.hidden = false;
+    $('#btnHome').hidden = false; $('#homeSep').hidden = false; // the way back to the BOHtools homepage
     if (SHARED.watchAccount){ SHARED.watchAccount(p => paintAccount(acct, p)); addEventListener('online', () => paintAccount(acct)); addEventListener('offline', () => paintAccount(acct)); }
   } catch (e) { SHARED = null; }
 })();
