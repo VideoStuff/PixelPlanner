@@ -26,7 +26,7 @@ A show is everything you've built: every layout, the Preset Guide's presets and 
 - **Save** (Ctrl+S): the first time, PixelPlanner asks you to choose a folder for your shows. In the window that opens, pick a folder, or click **New Folder** to make one (for example "PixelPlanner Shows" in Documents). You only do this once. The show is saved there, named after the show name at the top. After that, **Save** saves over the same file. A dot on the Save button means the show has changes that aren't saved to a file yet.
 - **Open** (Ctrl+O): lists the shows in your shows folder, newest first. Click one to open it, or use **Browse…** to open a show from anywhere else.
 - **New**: starts a blank show. If the open show has unsaved changes, it offers to save it first.
-- **Options → Save show as…** (Ctrl+Shift+S) saves a copy under a new name or in another folder, and that copy becomes the open show. **Options → Shows folder…** changes the folder. **Options → Open a .json file…** opens any saved show file.
+- **Options → Save show as…** (Ctrl+Shift+S) saves a copy under a new name or in another folder, and that copy becomes the open show. **Options → Shows folder → Choose folder…** changes the folder. **Options → Open a .json file…** opens any saved show file.
 - After a reload or restart, the browser may ask once for your OK to use the shows folder again: choose **Allow** (or **Edit files**).
 - Choosing a folder works in Chrome and Edge on a computer. In Safari, Firefox, on phones and tablets, and when PixelPlanner is opened inside another page, **Save** downloads the show to your Downloads folder instead, and **Open** asks you to pick the file.
 - Your work is also kept in the browser as you go, so closing the page doesn't lose it, but only a saved show file is safe from clearing the browser or **Reset app**.
@@ -71,7 +71,7 @@ A show is everything you've built: every layout, the Preset Guide's presets and 
 3. Arrange them on the layout, then switch to **Preset Guide** to plan PiPs.
 4. Use the **Export** tab under the layout for files, and **Save** at the top to keep your show as a file on your computer.
 
-Hover over (or tap) a circled **i** to see what a section does. Press **?** (or **Options → Keyboard shortcuts**) for every shortcut, and use **Options → Layout text size** to make the labels on both layouts smaller or larger.
+Hover over (or tap) a circled **i** to see what a section does. Press **?** for every shortcut. The gear (**Options**) in the top bar holds the settings: **Theme** (Dark, the default; Light; or System, which follows your computer), **Layout text size** to make the labels on both layouts smaller or larger, and the Screen Builder's **Layout view** switches (ground line, all dimensions, rulers, lock objects to canvas center).
 
 **Options → Reset app** clears everything PixelPlanner has saved in this browser and starts again with a blank layout and the welcome box.
 
