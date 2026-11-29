@@ -3,13 +3,17 @@
 //   If the network is down or too slow, the saved copy is used.
 // - Fonts, icons and the export libraries (ExcelJS, PptxGenJS) are kept after their first download and reused.
 // Bump VERSION with every release (it matches APP_VERSION in index.html): the new version replaces the old saved copy.
-const VERSION = '4.16';
+const VERSION = '4.17';
 const CACHE = 'pixelplanner-' + VERSION;
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 // Loaded on demand by the exports; saved up front so they also work offline.
 const LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js',
   'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js'];
+// The only other websites whose files are kept for offline use: fonts and the export libraries. Everything else from
+// other websites (above all the BOHtools account: sign-in, the account record, saved shows) is left completely alone,
+// so it always comes fresh from the network. Keeping those answers would show an old list of shows forever.
+const OFFLINE_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net', 'unpkg.com'];
 // How long to wait for the network before opening the saved copy of the page.
 const PAGE_TIMEOUT = 4000;
 
@@ -33,10 +37,12 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || !/^https?:/.test(req.url)) return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin && !OFFLINE_HOSTS.includes(url.hostname)) return;
   if (req.mode === 'navigate') { e.respondWith(page(req)); return; }
   // The shared BOHtools buttons (bohtools.com/shared/) change with the BOHtools site, not with PixelPlanner, so they
   // always come from the network; the saved copy is only for opening PixelPlanner without internet.
-  if (new URL(req.url).pathname.startsWith('/shared/')) { e.respondWith(fresh(req)); return; }
+  if (url.origin === self.location.origin && url.pathname.startsWith('/shared/')) { e.respondWith(fresh(req)); return; }
   e.respondWith(saved(req));
 });
 
