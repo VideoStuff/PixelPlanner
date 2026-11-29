@@ -22,6 +22,7 @@ PixelPlanner is a single-page web app for planning multiscreen video layouts at 
   - `icons/`: app icons cut from the owner's logo (a pixel trail flowing into a screen with color bars on dark navy, `#050B1F`)
 
   If you add or change an outside library or font, add it to `LIBS` in `sw.js` so it works offline.
+- **Fonts:** on bohtools.com (and its preview) the shared BOHtools fonts (`/shared/fonts/fonts.css`, built by the BOHtools repo's `tools/fonts.mjs`), anywhere else Google Fonts. A small script at the top of the page's `<head>` and of the Preset Guide (`#pgSrc`) chooses, and falls back to Google if the shared fonts don't load. A font or weight the app starts using must be added to both Google Fonts addresses and to `tools/fonts.mjs` in BOHtools.
 - **`README.md`** is the user-facing documentation, shown on GitHub.
 - **Live site:** https://videostuff.github.io/PixelPlanner/, served by GitHub Pages from the `main` branch. Anything merged into `main` goes live, so don't push to `main` unless the owner asks.
 

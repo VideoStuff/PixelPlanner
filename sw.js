@@ -3,7 +3,7 @@
 //   If the network is down or too slow, the saved copy is used.
 // - Fonts, icons and the export libraries (ExcelJS, PptxGenJS) are kept after their first download and reused.
 // Bump VERSION with every release (it matches APP_VERSION in index.html): the new version replaces the old saved copy.
-const VERSION = '4.28';
+const VERSION = '4.29';
 const CACHE = 'pixelplanner-' + VERSION;
 const CORE = ['./', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
@@ -43,7 +43,9 @@ self.addEventListener('fetch', e => {
   if (req.mode === 'navigate') { e.respondWith(page(req)); return; }
   // The shared BOHtools buttons (bohtools.com/shared/) change with the BOHtools site, not with PixelPlanner, so they
   // always come from the network; the saved copy is only for opening PixelPlanner without internet.
-  if (url.origin === self.location.origin && url.pathname.startsWith('/shared/')) { e.respondWith(fresh(req)); return; }
+  // (Except the shared font files, /shared/fonts/…/*.woff2: they never change, so they're kept like the rest.)
+  const fontFile = url.pathname.startsWith('/shared/fonts/') && url.pathname.endsWith('.woff2');
+  if (url.origin === self.location.origin && url.pathname.startsWith('/shared/') && !fontFile) { e.respondWith(fresh(req)); return; }
   e.respondWith(saved(req));
 });
 
