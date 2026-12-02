@@ -77,4 +77,4 @@ Hover over (or tap) a circled **i** to see what a section does. The **?** at the
 
 ## Hosting
 
-The repository serves the app with GitHub Pages (Settings → Pages → deploy from branch `main`, folder `/ (root)`). The app is `index.html`. Next to it, `manifest.webmanifest`, `sw.js` and the `icons` folder make it installable and let it work offline. To run it elsewhere, put these files on any web server, or open `index.html` directly (it works, but can't be installed that way).
+The repository serves the app with GitHub Pages (Settings → Pages → deploy from branch `live`, folder `/ (root)`). The app is `index.html`. Next to it, `manifest.webmanifest`, `sw.js` and the `icons` folder make it installable and let it work offline. To run it elsewhere, put these files on any web server, or open `index.html` directly (it works, but can't be installed that way).
