@@ -908,7 +908,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <h3>Screen Builder</h3>
 <ul><li>Add LED walls (by cabinet, columns and rows) and projection screens or displays (by size or diagonal).</li><li><strong>LED wall cutouts</strong>: remove cabinets in a wall's <strong>Cutouts</strong> map (or right-click a cabinet). They become holes, as if the cabinets weren't there: a screen placed behind the wall (lower in the Screens list) shows through them on the layout, in every export and in the Preset Guide, and PiPs in the hole count on the screen behind. Overlaps leave out the holes in either wall: only the strips where the screen behind tucks under remaining cabinets count, each measured across its narrow side, with one label per pair of screens.</li><li><strong>Curved and reshaped projection screens</strong>: in a screen's <strong>Shape</strong> section, bow each end out (+) or in (−) by typing an amount or using its slider (from fully in to fully out: half the end's length, so ±7.5 ft on a 15 ft high screen), and move any corner by an exact amount. Or turn on <strong>Corner handles</strong> (also in the screen's right-click menu) and drag the corners on the layout, to the nearest inch. The width, height and pixels you type are the flat face; PixelPlanner works out the projector raster (the upright box around the shape, at the face's pixel density) and uses it for the canvas and every export, with the part off the screen face shaded.</li><li><strong>Pixel density matching</strong>: resizes every screen's content so one pixel covers the same physical area as on a reference screen, then lays all screens out on one content canvas.</li><li>Arrange screens on a to-scale layout with snapping, spacing, row alignment, a ground line, rulers and a measure tool. Dragging near the canvas centre snaps to it and shows a centre line.</li><li>Objects in front of the screens: lecterns, stages, ADA ramps (with handrails), custom rectangles, shapes you draw point by point, and a 6 ft person for scale. Option to keep objects centred on the canvas as screens change.</li><li>Notes, multiple layouts per guide, undo and redo.</li><li><strong>Options → Clear layout…</strong> (or right-click the layout or its tab) removes every screen, object and note from the open layout after you confirm, so you can build it again from the first screen. A layout can have no screens.</li><li>Units in feet, feet and inches, inches or meters.</li></ul>
 <h3>Preset Guide</h3>
-<ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Preset groups</strong>: put presets in named groups, such as <em>Keynote presets</em> or <em>Dinner presets</em>. <strong>+ Group</strong> makes a group with the selected preset in it; type its name. Drag presets into or out of a group (or right-click a preset and choose <strong>Move to…</strong> or <strong>Take out of…</strong>), drag a group's header to move the whole group, click its arrow to hide or show its presets, double-click its name to rename it, and click <strong>×</strong> to remove the group (its presets stay). <strong>+ New</strong> and <strong>Duplicate</strong> add to the group of the preset you're on. Groups show in the Excel export (a Group column) and in PowerPoint, where the Export window lets you add a title slide for each group, the group's name after each preset's name, or both.</li>
+<ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li><strong>Fill a screen</strong>: hold <strong>Shift</strong> while you drag a PiP (on the layout or from the PiP library) and it fills the screen under the pointer, whatever its shape; let go to keep it. Or right-click a PiP and choose <strong>Fill screen</strong>. The PiP stays on the same layer.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Preset groups</strong>: put presets in named groups, such as <em>Keynote presets</em> or <em>Dinner presets</em>. <strong>+ Group</strong> makes a group with the selected preset in it; type its name. Drag presets into or out of a group (or right-click a preset and choose <strong>Move to…</strong> or <strong>Take out of…</strong>), drag a group's header to move the whole group, click its arrow to hide or show its presets, double-click its name to rename it, and click <strong>×</strong> to remove the group (its presets stay). <strong>+ New</strong> and <strong>Duplicate</strong> add to the group of the preset you're on. Groups show in the Excel export (a Group column) and in PowerPoint, where the Export window lets you add a title slide for each group, the group's name after each preset's name, or both.</li>
 <li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export…</strong> lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary: a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels. On the PowerPoint slides, a long PiP list spreads over up to three columns, and the layout picture gets a little shorter when it needs the room, so the text always stays on the slide.</li></ul>
 <h3>Exports</h3>
 <ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack, PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. Every section's text is filled in for you and can be edited; text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. The guide warns you about sizes H.264 can't handle.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
@@ -2689,14 +2689,12 @@ svg.addEventListener('pointerdown',e=>{
   if(kind==='handle'){
     const o=selRect(); drag={type:'resize',h:t.dataset.h,start:p,orig:{x:o.x,y:o.y,w:o.w,h:o.h},proxy:selMirror()?{x:o.x,y:o.y,w:o.w,h:o.h}:null}; return;
   }
-  if(kind==='pip'&&(e.shiftKey||e.ctrlKey||e.metaKey)){
-    /* Shift- or Ctrl/Cmd-click: add this PiP to the selection, or take it out */
-    const id=t.dataset.id; if(!multi.size&&sel&&sel.kind==='pip') multi.add(sel.id);
-    if(multi.has(id)){multi.delete(id); const last=[...multi].pop(); sel=last?{kind:'pip',id:last}:null;}
-    else{multi.add(id); sel={kind:'pip',id};}
-    if(multi.size<2) multi.clear();
-    lockVB=null; renderAll(); return;
+  if(kind==='pip'&&e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!pipById(t.dataset.id)?.locked){
+    /* Shift on a PiP: a click adds it to the selection (or takes it out), as Ctrl-click does; a drag moves this one PiP
+       and fills the screen under the pointer with it. Which one it is shows once the pointer moves, or doesn't. */
+    drag={type:'shiftpip',id:t.dataset.id,mirror:t.dataset.mirror==='1',start:p,sx:e.clientX,sy:e.clientY}; return;
   }
+  if(kind==='pip'&&(e.shiftKey||e.ctrlKey||e.metaKey)){ togglePick(t.dataset.id); return; }
   if(!(kind==='pip'&&multi.has(t.dataset.id))) multi.clear();   /* a plain click on anything else starts a new selection */
   if(kind==='pip'||kind==='screen'||kind==='object'){
     const id=t.dataset.id, now=performance.now(), isMir=kind==='pip'&&t.dataset.mirror==='1';
@@ -2731,6 +2729,13 @@ svg.addEventListener('pointerdown',e=>{
 window.addEventListener('pointermove',e=>{
   if(!drag) return;
   if(drag.type==='pan'){const sc=$('scroll'), dx=e.clientX-drag.cx, dy=e.clientY-drag.cy; if(Math.hypot(dx,dy)>6) drag.moved=true; sc.scrollLeft=drag.sl-dx; sc.scrollTop=drag.st-dy; return;}
+  if(drag.type==='shiftpip'){   /* Shift-press on a PiP has moved: from here on it is a drag of that one PiP */
+    if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<5) return;
+    const d=drag, q=pipById(d.id); if(!q){drag=null; return;}
+    multi.clear(); sel=d.mirror?{kind:'pip',id:d.id,mirror:true}:{kind:'pip',id:d.id};
+    const o=d.mirror?mirrorRect(q):q;
+    drag={type:'move',start:d.start,sx:d.sx,sy:d.sy,orig:{x:o.x,y:o.y,w:o.w,h:o.h},movable:true,live:true,followers:[],rfol:[],proxy:d.mirror?{x:o.x,y:o.y,w:o.w,h:o.h}:null};
+  }
   snapBypass=e.ctrlKey||e.metaKey; snapGuides=[];
   const p=toSvg(e), dx=p.x-drag.start.x, dy=p.y-drag.start.y, T=thr(), L=snapList();
   if(drag.type==='draw'){
@@ -2764,11 +2769,18 @@ window.addEventListener('pointermove',e=>{
     if(!drag.movable) return;
     /* a tap is not a drag: nothing moves (or snaps) until the pointer has travelled a few pixels */
     if(!drag.live){ if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<5) return; drag.live=true; }
-    let x=drag.orig.x+dx,y=drag.orig.y+dy;
-    if(snapNow()){x=snapEdges(x,[0,t.w/2,t.w],L.xs,T,'x');y=snapEdges(y,[0,t.h/2,t.h],L.ys,T,'y');}
-    if(sel.kind!=='screen'){x=Math.max(curVB.x,Math.min(curVB.x+curVB.w-t.w,x));y=Math.max(curVB.y,Math.min(curVB.y+curVB.h-t.h,y));}
-    t.x=round(x);t.y=round(y);
-    if(sel.kind==='pip'&&!drag.proxy) replaceHint=(findReplaceTarget(t,t.id)||{}).id||null;
+    /* Shift held while dragging one PiP over a screen: it fills that screen (shown live, made final on release) */
+    const fs=sel.kind==='pip'&&e.shiftKey&&!(drag.followers&&drag.followers.length)?screenAtPt(p):null;
+    drag.fillTo=fs?fs.id:null;
+    if(fs){ t.x=fs.x;t.y=fs.y;t.w=fs.w;t.h=fs.h; replaceHint=null; }
+    else{
+      if(sel.kind==='pip'){t.w=drag.orig.w;t.h=drag.orig.h;}   /* back to its own size after leaving a screen */
+      let x=drag.orig.x+dx,y=drag.orig.y+dy;
+      if(snapNow()){x=snapEdges(x,[0,t.w/2,t.w],L.xs,T,'x');y=snapEdges(y,[0,t.h/2,t.h],L.ys,T,'y');}
+      if(sel.kind!=='screen'){x=Math.max(curVB.x,Math.min(curVB.x+curVB.w-t.w,x));y=Math.max(curVB.y,Math.min(curVB.y+curVB.h-t.h,y));}
+      t.x=round(x);t.y=round(y);
+      if(sel.kind==='pip'&&!drag.proxy) replaceHint=(findReplaceTarget(t,t.id)||{}).id||null;
+    }
     if(drag.followers&&drag.followers.length) for(const f of drag.followers){f.q.x=f.x+(t.x-drag.orig.x);f.q.y=f.y+(t.y-drag.orig.y);}
     if(drag.rfol) for(const f of drag.rfol){const ox=t.x-drag.orig.x, oy=t.y-drag.orig.y; f.r.x1=f.o.x1+ox; f.r.x2=f.o.x2+ox; f.r.y1=f.o.y1+oy; f.r.y2=f.o.y2+oy;}
   }else if(drag.type==='resize'){
@@ -2799,6 +2811,8 @@ window.addEventListener('pointermove',e=>{
 window.addEventListener('pointerup',()=>{
   if(!drag) return;
   const d=drag; drag=null; replaceHint=null; snapBypass=false; snapGuides=[];
+  if(d.type==='shiftpip'){ togglePick(d.id); return; }   /* Shift-click without a drag: the selection */
+  if(d.type==='move'&&d.fillTo&&sel&&sel.kind==='pip'){ lockVB=null; fillScreen(sel.id,d.fillTo,!!d.proxy); return; }
   if(d.type==='pan'){ /* a double-tap on the empty background fits the whole canvas */
     if(d.bg&&!d.moved){const now=performance.now(); if(now-bgTapAt<380){bgTapAt=0; fitCanvas();} else bgTapAt=now;}
     return;
@@ -2990,6 +3004,27 @@ window.addEventListener('keydown',e=>{
   const st=e.shiftKey?10:1, k={ArrowLeft:[-st,0],ArrowRight:[st,0],ArrowUp:[0,-st],ArrowDown:[0,st]}[e.key];
   if(k){e.preventDefault();const r=selRect();applyRect({x:r.x+k[0],y:r.y+k[1],w:r.w,h:r.h});renderAll();touch();}
 });
+/* Shift- or Ctrl/Cmd-click: add this PiP to the selection, or take it out */
+function togglePick(id){
+  if(!multi.size&&sel&&sel.kind==='pip') multi.add(sel.id);
+  if(multi.has(id)){multi.delete(id); const last=[...multi].pop(); sel=last?{kind:'pip',id:last}:null;}
+  else{multi.add(id); sel={kind:'pip',id};}
+  if(multi.size<2) multi.clear();
+  lockVB=null; renderAll();
+}
+/* Fill a screen with a PiP: it takes the screen's whole raster, and its aspect ratio becomes the screen's.
+   Its layer stays where it is. Through a mirror copy (via), the copy fills the screen and the original follows. */
+const screenAtPt=pt=>S.screens.slice().reverse().find(s=>inScreen(s,pt.x,pt.y))||null;
+function fillRect(p,s,via){
+  const r={x:s.x,y:s.y,w:s.w,h:s.h};
+  if(via){const o=reflect(r,p.mirror,mirrorCentre(p)); p.x=o.x;p.y=o.y;p.w=o.w;p.h=o.h;} else Object.assign(p,r);
+  p.ar=s.w/s.h;
+}
+function fillScreen(id,sid,via){
+  const p=pipById(id), s=scrById(sid); if(!p||!s||p.locked) return;
+  fillRect(p,s,via); sel={kind:'pip',id,...(via?{mirror:true}:{})}; multi.clear(); renderAll(); touch();
+  say(`${pname(p,preset().pips.indexOf(p))} fills ${sname(s)}.`,'ok');
+}
 function deleteGroup(){
   const P=preset(), n=P.pips.filter(q=>multi.has(q.id)&&!q.locked).length;
   P.pips=P.pips.filter(q=>!(multi.has(q.id)&&!q.locked)); multi.clear(); sel=null; renderAll(); touch(); say(`Deleted ${n} PiP${n===1?'':'s'}.`,'ok');
@@ -3504,7 +3539,7 @@ function renderLibrary(){
   $('libCount').textContent=libEntries.length||'';
   $('library').innerHTML=libEntries.length?libEntries.map((e,i)=>{
     const sw=Math.min(64,Math.max(12,Math.round(20*e.ratio))), n=e.presets.size;
-    return `<div class="lib-item" role="listitem" tabindex="0" data-lib="${i}" title="Drag onto the layout. Used in ${n} preset${n===1?'':'s'}.">
+    return `<div class="lib-item" role="listitem" tabindex="0" data-lib="${i}" title="Drag onto the layout (hold Shift to fill a screen). Used in ${n} preset${n===1?'':'s'}.">
       <span class="lib-sw" style="width:${sw}px;background:${e.color}99;border-color:${e.color};"></span>
       <span class="lib-nm">${esc(e.name)}</span><span class="lib-ar">${ratioLabel(e.ratio)}</span></div>`;
   }).join(''):'<p class="hint" style="margin:0">No named PiPs yet. Double-click a PiP and type a name, and it appears here, ready to drag into any preset.</p>';
@@ -3525,7 +3560,7 @@ function addFromLibrary(e,pt,rect){
   const dropped=!!pt;
   if(!pt){const s=wallScreens()[0]||S.screens[0]; pt=s?{x:s.x+s.w/2,y:s.y+s.h/2}:{x:960,y:540};}
   const r=rect||libRect(e,pt);
-  const p={id:uid(),text:e.name,x:r.x,y:r.y,w:r.w,h:r.h,ar:e.ratio,shape:e.shape,color:e.color,mirror:'none'};
+  const p={id:uid(),text:e.name,x:r.x,y:r.y,w:r.w,h:r.h,ar:rect?rect.w/rect.h:e.ratio,shape:e.shape,color:e.color,mirror:'none'};
   if(e.lockAR===false) p.lockAR=false;
   if(e.img&&IMGS.has(e.img)){p.img=e.img; p.fit=e.fit||'fill';}
   commitEdit(); preset().pips.push(p); sel={kind:'pip',id:p.id}; tool='select'; renderAll(); touch();
@@ -3554,7 +3589,9 @@ $('library').addEventListener('pointerdown',e=>{
     snapBypass=ev.ctrlKey||ev.metaKey;
     const over=overStage(ev); scroll.classList.toggle('drop-ok',over);
     curVB=computeVB();
-    const pt=over?toSvg(ev):null; snapRect=pt?libSnap(entry,pt):null;
+    /* Shift: the PiP fills the screen under the pointer, whatever its shape (without Shift only a matching shape snaps) */
+    const pt=over?toSvg(ev):null, fs=pt&&ev.shiftKey?screenAtPt(pt):null;
+    snapRect=fs?{x:fs.x,y:fs.y,w:fs.w,h:fs.h}:pt?libSnap(entry,pt):null;
     if(snapRect){
       /* snapped: the ghost sits exactly over the screen it will fill */
       const sr=svg.getBoundingClientRect(), k=sr.width/curVB.w;
@@ -3678,6 +3715,9 @@ svg.addEventListener('contextmenu',e=>{
   if(rulers().length>1||(rulers().length&&kind!=='ruler'&&kind!=='rend')) items.push(['Delete all rulers in this preset',()=>deleteRuler(null),'danger']);
   if(kind==='pip'){
     sel={kind:'pip',id,...(t.dataset.mirror==='1'?{mirror:true}:{})}; renderAll();
+    /* Fill: the PiP (or the mirror copy you clicked) covers a screen it is on; its layer stays the same */
+    const fq=pipById(id), fv=t.dataset.mirror==='1', fr=fq&&(fv?mirrorRect(fq):fq), fon=fr?screensFor(fr).map(h=>h.s):[];
+    if(fon.length) items.push('-',...fon.map(s=>[fon.length===1?'Fill screen':`Fill ${sname(s)}`,()=>fillScreen(id,s.id,fv),'',!!fq.locked]));
     items.push('-',['Duplicate this PiP',()=>{copySel();pasteClip();}],['Copy this PiP',()=>copySel()],
       ...(()=>{const a=preset().pips,k=a.findIndex(p=>p.id===id),front=k===a.length-1,back=k===0;
         return ['-',['Move forward',()=>moveZ(id,'fwd'),'',front],['Move to front',()=>moveZ(id,'front'),'',front],
@@ -4880,8 +4920,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.32.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.32';
+// (pixelplanner-v4.33.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.33';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -8113,8 +8153,8 @@ const KEYS = {
     ['Alt + Up / Down', 'In the preset list: move a preset (into or out of a group at its edge), or a whole group from its header'],
     ['Arrow keys', 'Nudge the selected PiP, screen or ruler 1 px'], ['Shift + arrow keys', 'Nudge 10 px'], ['Delete', 'Delete what is selected'],
     ['Ctrl + C / Ctrl + V', 'Copy and paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Shift + Z or Ctrl + Y', 'Redo'], ['Ctrl + S / Ctrl + O', 'Save or open the show'],
-    ['Shift-click or Ctrl-click', 'Pick several PiPs, to move, line up, space out or match them'], ['Ctrl while dragging', 'Place freely, without snapping'], ['Shift while drawing a ruler', 'Keep the ruler straight'],
-    ['Double-click', 'Rename a PiP or screen'], ['Right-click or press and hold', 'Menu: create PiPs and quick layouts, layer order, lock'], ['Esc', 'Stop measuring, clear the selection, leave full screen'], ['?', 'This list']]],
+    ['Shift-click or Ctrl-click', 'Pick several PiPs, to move, line up, space out or match them'], ['Shift while dragging a PiP', 'Fill the screen under the pointer'], ['Ctrl while dragging', 'Place freely, without snapping'], ['Shift while drawing a ruler', 'Keep the ruler straight'],
+    ['Double-click', 'Rename a PiP or screen'], ['Right-click or press and hold', 'Menu: create PiPs and quick layouts, fill a screen, layer order, lock'], ['Esc', 'Stop measuring, clear the selection, leave full screen'], ['?', 'This list']]],
 };
 function helpSearch(box, list, none){
   const t = box.value.trim().toLowerCase(); let any = false;
