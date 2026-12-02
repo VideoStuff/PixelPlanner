@@ -908,7 +908,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <h3>Screen Builder</h3>
 <ul><li>Add LED walls (by cabinet, columns and rows) and projection screens or displays (by size or diagonal).</li><li><strong>LED wall cutouts</strong>: remove cabinets in a wall's <strong>Cutouts</strong> map (or right-click a cabinet). They become holes, as if the cabinets weren't there: a screen placed behind the wall (lower in the Screens list) shows through them on the layout, in every export and in the Preset Guide, and PiPs in the hole count on the screen behind. Overlaps leave out the holes in either wall: only the strips where the screen behind tucks under remaining cabinets count, each measured across its narrow side, with one label per pair of screens.</li><li><strong>Curved and reshaped projection screens</strong>: in a screen's <strong>Shape</strong> section, bow each end out (+) or in (−) by typing an amount or using its slider (from fully in to fully out: half the end's length, so ±7.5 ft on a 15 ft high screen), and move any corner by an exact amount. Or turn on <strong>Corner handles</strong> (also in the screen's right-click menu) and drag the corners on the layout, to the nearest inch. The width, height and pixels you type are the flat face; PixelPlanner works out the projector raster (the upright box around the shape, at the face's pixel density) and uses it for the canvas and every export, with the part off the screen face shaded.</li><li><strong>Pixel density matching</strong>: resizes every screen's content so one pixel covers the same physical area as on a reference screen, then lays all screens out on one content canvas.</li><li>Arrange screens on a to-scale layout with snapping, spacing, row alignment, a ground line, rulers and a measure tool. Dragging near the canvas centre snaps to it and shows a centre line.</li><li>Objects in front of the screens: lecterns, stages, ADA ramps (with handrails), custom rectangles, shapes you draw point by point, and a 6 ft person for scale. Option to keep objects centred on the canvas as screens change.</li><li>Notes, multiple layouts per guide, undo and redo.</li><li><strong>Options → Clear layout…</strong> (or right-click the layout or its tab) removes every screen, object and note from the open layout after you confirm, so you can build it again from the first screen. A layout can have no screens.</li><li>Units in feet, feet and inches, inches or meters.</li></ul>
 <h3>Preset Guide</h3>
-<ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export…</strong> lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary: a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels.</li></ul>
+<ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export…</strong> lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary: a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels. On the PowerPoint slides, a long PiP list spreads over up to three columns, and the layout picture gets a little shorter when it needs the room, so the text always stays on the slide.</li></ul>
 <h3>Exports</h3>
 <ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack, PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. Every section's text is filled in for you and can be edited; text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. The guide warns you about sizes H.264 can't handle.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
 <h2>Using it</h2>
@@ -4063,8 +4063,69 @@ async function buildPptx(){
   const pptx=new PptxGenJS(); pptx.layout='LAYOUT_WIDE'; pptx.title=S.name||'Preset guide'; pptx.author='PixelPlanner';
   const NAVY='1F3A4D', INK='14181F', MUTED='5D6878', FONT='Calibri', hex=c=>c.replace('#','').toUpperCase();
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const area={x:0.4,y:1.05,w:12.53,h:4.4};            /* the dark panel the screens are drawn in (inches) */
+  const AREA={x:0.4,y:1.05,w:12.53,h:4.4};            /* the dark panel the screens are drawn in (inches) */
+  /* PowerPoint only shrinks text to fit once someone edits the box, so a long PiP list or long notes would run off the
+     bottom of the slide when the file opens. Instead the text is laid out here: as large as it fits (13 pt down to 8 pt),
+     in up to three columns, and when even that is not enough the drawing panel gives up some of its height.
+     Sizes are estimates for Calibri: a character is about half the font size wide, a line 1.2 times it tall,
+     and a text box keeps about 0.1 in inside each side. */
+  const CHW=0.52, LNH=1.2, GAP=0.25, BOX_H=1.45, MAX_EXTRA=1.8;
+  const perLine=(fs,w)=>Math.max(1,Math.floor((w-0.22)*72/(fs*CHW)));
+  const linesOf=(txt,fs,w)=>{const n=perLine(fs,w); return String(txt).split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/n)),0);};
+  const linesIn=(h,fs)=>Math.max(1,Math.floor((h-0.12)*72/(fs*LNH)));
+  /* Pack the PiP entries, in order, into columns. With force it never fails: what doesn't fit at 8 pt is left off,
+     and the last line says how many more there are. */
+  function packList(entries,width,h,force){
+    for(let fs=13;fs>=8;fs-=0.5) for(let c=1;c<=3;c++){
+      const cw=(width-(c-1)*GAP)/c, cap=linesIn(h,fs), cols=[[]]; let used=0, ok=true;
+      for(const e of entries){
+        const n=linesOf(e.text,fs,cw);
+        if(used+n>cap&&cols[cols.length-1].length){ if(cols.length===c){ok=false;break;} cols.push([]); used=0; }
+        if(n>cap){ok=false;break;}
+        cols[cols.length-1].push(e); used+=n;
+      }
+      if(ok) return {fs,cw,cols,more:0};
+    }
+    if(!force) return null;
+    const fs=8, cw=(width-2*GAP)/3, cap=linesIn(h,fs), cols=[[]]; let used=0, i=0;
+    for(;i<entries.length;i++){
+      const n=Math.min(cap,linesOf(entries[i].text,fs,cw));
+      const room=cols.length===3?cap-1:cap;   /* the last column keeps a line for "…and N more" */
+      if(used+n>room){ if(cols.length===3) break; cols.push([]); used=0; }
+      cols[cols.length-1].push(entries[i]); used+=n;
+    }
+    return {fs,cw,cols,more:entries.length-i};
+  }
+  /* notes too long even at 8 pt: the lines that fit, ending with … (the full notes are in the Excel export) */
+  function cutNotes(txt,w,h){
+    const n=perLine(8,w); let left=linesIn(h,8)-1; const out=[];
+    for(const l of txt.split('\n')){ const k=Math.max(1,Math.ceil(l.length/n)); if(k>left){ if(left>0) out.push(l.slice(0,left*n)); break; } out.push(l); left-=k; }
+    return out.join('\n')+' …';
+  }
+  /* the largest notes size that fits, or null */
+  const notesSize=(txt,w,h)=>{for(let fs=12;fs>=8;fs-=0.5) if(linesOf(txt,fs,w)<=linesIn(h,fs)) return fs; return null;};
   S.presets.forEach((P,k)=>{
+    /* what is on each screen, front PiP first, worked out first because its size sets the size of the drawing panel */
+    const used=usedScreens(P), unused=S.screens.filter(s=>!used.has(s));
+    const entries=[];
+    frontFirst(P).forEach(([p,i])=>{
+      const on=screensFor(p).map(h=>sname(h.s)), m=mirrorRect(p), om=m?screensFor(m).map(h=>sname(h.s)):[];
+      const all=[...new Set([...on,...om])], nm=pname(p,i), rest='  on '+(all.join(', ')||'no screen');
+      entries.push({text:nm+rest,runs:[{text:nm,options:{bold:true,color:INK}},{text:rest,options:{color:MUTED}}]});
+    });
+    if(unused.length){
+      const rest='  '+screenOrder().filter(s=>!used.has(s)).map(sname).join(', ');
+      entries.push({text:'Not used'+rest,runs:[{text:'Not used',options:{bold:true,color:'C7352F'}},{text:rest,options:{color:MUTED}}]});
+    }
+    const notes=(P.notes||'').trim(), listW=notes?7.4:AREA.w;
+    let extra=0, list=null, nfs=12, notesCut=null;
+    for(;;extra=Math.min(MAX_EXTRA,extra+0.15)){
+      const h=BOX_H+extra;
+      list=packList(entries,listW,h,false); nfs=notes?notesSize(notes,4.83,h):12;
+      if(list&&nfs) break;
+      if(extra>=MAX_EXTRA){ if(!list) list=packList(entries,listW,h,true); if(!nfs){ nfs=8; notesCut=cutNotes(notes,4.83,h); } break; }
+    }
+    const area={...AREA,h:AREA.h-extra};
     const sl=pptx.addSlide(); sl.background={color:'FFFFFF'};
     sl.addText([{text:presetNum(P,k),options:{color:'FFFFFF',bold:true,fontSize:20}}],{shape:pptx.ShapeType.roundRect,rectRadius:0.08,x:0.4,y:0.3,w:0.75,h:0.55,fill:{color:NAVY},align:'center',valign:'middle',fontFace:FONT});
     sl.addText(P.name||'Untitled',{x:1.3,y:0.3,w:8.2,h:0.55,fontSize:26,bold:true,color:INK,fontFace:FONT,valign:'middle',fit:'shrink'});
@@ -4120,7 +4181,6 @@ async function buildPptx(){
         fontSize:clamp(Math.min(ob.h*sc*72*0.34,(ob.w*sc*72*0.9)/(Math.max(1,ob.name.length)*0.5)),7,22),align:'center',valign:'middle',fontFace:FONT,margin:2});
     }
     /* screens this preset doesn't use: a NOT USED tag in the middle */
-    const used=usedScreens(P), unused=S.screens.filter(s=>!used.has(s));
     for(const s of unused){
       const bx=X(s.x), by=Y(s.y), bw=s.w*sc, bh=s.h*sc;
       const tw=Math.min(bw*0.8,1.1), th=Math.min(bh*0.3,0.26);
@@ -4147,19 +4207,22 @@ async function buildPptx(){
       sl.addText(lines.map((l,i)=>({text:l,options:{bold:!i,color:i?'A9B4C6':'EEF2F8',fontSize:i?8:10,breakLine:i<lines.length-1}})),
         {x:lx,y:ly,w,h,fill:{color:'0D1015'},line:{color:'5EF0C8',width:0.75},fontFace:'Consolas',margin:3,valign:'middle',wrap:false});
     }
-    /* what is on each screen, front PiP first, then the preset's notes */
-    const rows=[];
-    frontFirst(P).forEach(([p,i])=>{
-      const on=screensFor(p).map(h=>sname(h.s)), m=mirrorRect(p), om=m?screensFor(m).map(h=>sname(h.s)):[];
-      const all=[...new Set([...on,...om])];
-      rows.push({text:pname(p,i),options:{bold:true,color:INK}},{text:'  on '+(all.join(', ')||'no screen'),options:{color:MUTED,breakLine:true}});
+    /* the PiP list (front first) in its columns, then the preset's notes, both below the panel */
+    const top=5.58-extra, bodyY=5.86-extra, bodyH=BOX_H+extra;
+    sl.addText('PiPs (front first)',{x:0.4,y:top,w:listW,h:0.3,fontSize:11,bold:true,color:NAVY,fontFace:FONT});
+    if(!entries.length) sl.addText([{text:'No PiPs in this preset.',options:{color:MUTED}}],{x:0.4,y:bodyY,w:listW,h:bodyH,fontSize:13,valign:'top',fontFace:FONT});
+    else list.cols.forEach((col,c)=>{
+      if(!col.length) return;
+      const runs=[];
+      col.forEach((e,n)=>{ const last=n===col.length-1&&!(c===list.cols.length-1&&list.more);
+        runs.push(e.runs[0],{...e.runs[1],options:{...e.runs[1].options,breakLine:!last}}); });
+      if(c===list.cols.length-1&&list.more) runs.push({text:`…and ${list.more} more (see the Excel export)`,options:{italic:true,color:MUTED}});
+      sl.addText(runs,{x:0.4+c*(list.cw+GAP),y:bodyY,w:list.cw,h:bodyH,fontSize:list.fs,valign:'top',fontFace:FONT});
     });
-    if(unused.length) rows.push({text:'Not used',options:{bold:true,color:'C7352F'}},{text:'  '+screenOrder().filter(s=>!used.has(s)).map(sname).join(', '),options:{color:MUTED,breakLine:true}});
-    const fsList=clamp(13-Math.floor(P.pips.length/5),8,13);
-    sl.addText('PiPs (front first)',{x:0.4,y:5.58,w:7.4,h:0.3,fontSize:11,bold:true,color:NAVY,fontFace:FONT});
-    sl.addText(rows.length?rows:[{text:'No PiPs in this preset.',options:{color:MUTED}}],{x:0.4,y:5.86,w:7.4,h:1.45,fontSize:fsList,valign:'top',fontFace:FONT,fit:'shrink'});
-    sl.addText('Notes',{x:8.1,y:5.58,w:4.83,h:0.3,fontSize:11,bold:true,color:NAVY,fontFace:FONT});
-    sl.addText(P.notes||'',{x:8.1,y:5.86,w:4.83,h:1.45,fontSize:12,color:INK,valign:'top',fontFace:FONT,fit:'shrink'});
+    if(notes){
+      sl.addText('Notes',{x:8.1,y:top,w:4.83,h:0.3,fontSize:11,bold:true,color:NAVY,fontFace:FONT});
+      sl.addText(notesCut||notes,{x:8.1,y:bodyY,w:4.83,h:bodyH,fontSize:nfs,color:INK,valign:'top',fontFace:FONT,fit:'shrink'});
+    }
   });
   /* a closing slide with every screen's measurements in a table */
   const ts=pptx.addSlide(); ts.background={color:'FFFFFF'};
@@ -4604,8 +4667,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.30.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.30';
+// (pixelplanner-v4.31.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.31';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
