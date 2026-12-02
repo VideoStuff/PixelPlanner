@@ -908,7 +908,8 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <h3>Screen Builder</h3>
 <ul><li>Add LED walls (by cabinet, columns and rows) and projection screens or displays (by size or diagonal).</li><li><strong>LED wall cutouts</strong>: remove cabinets in a wall's <strong>Cutouts</strong> map (or right-click a cabinet). They become holes, as if the cabinets weren't there: a screen placed behind the wall (lower in the Screens list) shows through them on the layout, in every export and in the Preset Guide, and PiPs in the hole count on the screen behind. Overlaps leave out the holes in either wall: only the strips where the screen behind tucks under remaining cabinets count, each measured across its narrow side, with one label per pair of screens.</li><li><strong>Curved and reshaped projection screens</strong>: in a screen's <strong>Shape</strong> section, bow each end out (+) or in (−) by typing an amount or using its slider (from fully in to fully out: half the end's length, so ±7.5 ft on a 15 ft high screen), and move any corner by an exact amount. Or turn on <strong>Corner handles</strong> (also in the screen's right-click menu) and drag the corners on the layout, to the nearest inch. The width, height and pixels you type are the flat face; PixelPlanner works out the projector raster (the upright box around the shape, at the face's pixel density) and uses it for the canvas and every export, with the part off the screen face shaded.</li><li><strong>Pixel density matching</strong>: resizes every screen's content so one pixel covers the same physical area as on a reference screen, then lays all screens out on one content canvas.</li><li>Arrange screens on a to-scale layout with snapping, spacing, row alignment, a ground line, rulers and a measure tool. Dragging near the canvas centre snaps to it and shows a centre line.</li><li>Objects in front of the screens: lecterns, stages, ADA ramps (with handrails), custom rectangles, shapes you draw point by point, and a 6 ft person for scale. Option to keep objects centred on the canvas as screens change.</li><li>Notes, multiple layouts per guide, undo and redo.</li><li><strong>Options → Clear layout…</strong> (or right-click the layout or its tab) removes every screen, object and note from the open layout after you confirm, so you can build it again from the first screen. A layout can have no screens.</li><li>Units in feet, feet and inches, inches or meters.</li></ul>
 <h3>Preset Guide</h3>
-<ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export…</strong> lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary: a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels. On the PowerPoint slides, a long PiP list spreads over up to three columns, and the layout picture gets a little shorter when it needs the room, so the text always stays on the slide.</li></ul>
+<ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Preset groups</strong>: put presets in named groups, such as <em>Keynote presets</em> or <em>Dinner presets</em>. <strong>+ Group</strong> makes a group with the selected preset in it; type its name. Drag presets into or out of a group (or right-click a preset and choose <strong>Move to…</strong> or <strong>Take out of…</strong>), drag a group's header to move the whole group, click its arrow to hide or show its presets, double-click its name to rename it, and click <strong>×</strong> to remove the group (its presets stay). <strong>+ New</strong> and <strong>Duplicate</strong> add to the group of the preset you're on. Groups show in the Excel export (a Group column) and in PowerPoint, where the Export window lets you add a title slide for each group, the group's name after each preset's name, or both.</li>
+<li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export…</strong> lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary: a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels. On the PowerPoint slides, a long PiP list spreads over up to three columns, and the layout picture gets a little shorter when it needs the room, so the text always stays on the slide.</li></ul>
 <h3>Exports</h3>
 <ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack, PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. Every section's text is filled in for you and can be edited; text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. The guide warns you about sizes H.264 can't handle.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
 <h2>Using it</h2>
@@ -1214,6 +1215,19 @@ label.lbl{font-size:12px;color:var(--muted);display:flex;flex-direction:column;g
 #presetList .item.dragging{opacity:.45}
 #presetList .item.drop-before{box-shadow:inset 0 2px 0 var(--accent)}
 #presetList .item.drop-after{box-shadow:inset 0 -2px 0 var(--accent)}
+#presetList .item.in-group{margin-left:14px;width:calc(100% - 14px)}
+#presetList .ghead{display:flex;align-items:center;gap:6px;padding:7px 6px 4px;margin-top:5px;border-bottom:1px solid var(--line);font:600 13px var(--f-body);color:var(--muted);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+#presetList .ghead:first-child{margin-top:0}
+#presetList .ghead .gnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+#presetList .ghead .inline-edit{flex:1;min-width:0;padding:2px 6px;font:inherit}
+.prow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#presetList .ghead button{border:0;background:transparent;color:var(--muted);padding:0 4px;font-size:13px;line-height:1;cursor:pointer}
+#presetList .ghead button:hover,#presetList .ghead button:focus-visible{color:var(--ink)}
+#presetList .ghead.dragging{opacity:.45}
+#presetList .ghead.drop-before{box-shadow:inset 0 2px 0 var(--accent)}
+#presetList .ghead.drop-after{box-shadow:inset 0 -2px 0 var(--accent)}
+#presetList .gend{border:1px dashed var(--line);border-radius:6px;padding:6px;text-align:center;font-size:12px;color:var(--muted)}
+#presetList .gend.drop-before,#presetList .gend.drop-after{border-color:var(--accent);color:var(--ink)}
 #preview .grip{width:22px;color:var(--muted);cursor:grab;touch-action:none;text-align:center;padding-inline:4px}
 h2 .lockbtn{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:6px;padding:3px 8px;font:600 11px var(--f-body);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 h2 .lockbtn:hover{border-color:var(--muted);color:var(--ink)}
@@ -1338,9 +1352,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     <section class="panel">
       <h2>Presets <span class="count" id="presetCount"></span></h2>
       <div class="list" id="presetList"></div>
-      <div class="row">
+      <div class="prow">
         <button class="btn sm" id="pNew">+ New</button>
         <button class="btn sm" id="pDup">Duplicate</button>
+        <button class="btn sm" id="pGroup" title="Make a group, such as Keynote presets or Dinner presets, with the selected preset in it. Drag presets into or out of a group, or right-click a preset.">+ Group</button>
         <button class="btn sm danger" id="pDel">Delete</button>
       </div>
       <label class="lbl" for="pName">Preset name
@@ -1445,6 +1460,10 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
     </div>
     <div id="optThumbsRow" style="display:flex;flex-direction:column;gap:4px">
       <div style="display:flex;align-items:center"><label class="chk"><input type="checkbox" id="optThumbs" checked> Screen thumbnails</label><button type="button" class="info" data-tip="Adds a picture of each screen, with its PiPs, to the preset columns on the Presets sheet. The PiP names stay as text under each picture." aria-label="About screen thumbnails">i</button></div>
+    </div>
+    <div id="optGroupsRow" style="display:flex;flex-direction:column;gap:4px" hidden>
+      <div style="display:flex;align-items:center"><label class="chk"><input type="checkbox" id="optGrpTitle" checked> A title slide for each group</label><button type="button" class="info" data-tip="Starts each group of presets with a slide showing the group's name and the presets in it." aria-label="About group title slides">i</button></div>
+      <div style="display:flex;align-items:center"><label class="chk"><input type="checkbox" id="optGrpName" checked> Group name after each preset's name</label><button type="button" class="info" data-tip="Adds the group's name after the preset's name at the top of each slide, for example Walk-in · Keynote presets." aria-label="About the group name on each slide">i</button></div>
     </div>
     <label class="lbl" id="optPageRow" hidden>Page size<select id="optPage" class="field"><option value="letter">Letter (landscape)</option><option value="tabloid">Tabloid 11 × 17 (landscape)</option><option value="a4">A4 (landscape)</option><option value="a3">A3 (landscape)</option></select></label>
     <div style="display:flex;align-items:center"><label class="chk"><input type="checkbox" id="optObjs" checked> Include objects</label><button type="button" class="info" data-tip="Every object from the Screen Builder. Leave it off for clean screens with only the PiPs." aria-label="About including objects">i</button></div>
@@ -1580,6 +1599,27 @@ function pname(p,i){
 }
 /* Preset number: the list position unless the user typed their own (double-click it in the list) */
 const presetNum=(P,i)=>(P.num!==undefined&&String(P.num).trim()!=='')?String(P.num):String(i+1);
+/* Preset groups (Keynote presets, Dinner presets…): S.groups holds each group's id and name, and a preset in a group
+   has that id in P.group. A group's presets always sit together in S.presets, so the list, the preset numbers and
+   every export read them as one run under the group's name. Older saves have no groups: every preset is on its own. */
+const groupOf=P=>(P&&P.group&&Array.isArray(S.groups)&&S.groups.find(g=>g.id===P.group))||null;
+function tidyGroups(){
+  if(!Array.isArray(S.groups)) S.groups=[];
+  S.groups=S.groups.filter(g=>g&&typeof g==='object'&&g.id);
+  const ids=new Set(S.groups.map(g=>g.id));
+  for(const P of S.presets) if(P.group!==undefined&&!ids.has(P.group)) delete P.group;
+  /* each group's presets move up to join its first one; everything else keeps its order */
+  const out=[], done=new Set();
+  for(const P of S.presets){
+    if(!P.group){out.push(P);continue;}
+    if(done.has(P.group)) continue;
+    done.add(P.group); out.push(...S.presets.filter(q=>q.group===P.group));
+  }
+  S.presets=out;
+  /* groups listed in the order they appear, empty ones last */
+  const first=g=>{const i=out.findIndex(P=>P.group===g.id); return i<0?Infinity:i;};
+  S.groups=S.groups.map((g,k)=>[g,first(g),k]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+}
 /* a preset still on its default name keeps 'Preset ' + its number, even when the number changes or presets are removed */
 function syncAutoNames(){S.presets.forEach((P,i)=>{if(P.auto) P.name='Preset '+presetNum(P,i);});}
 const xlNum=v=>/^\d+$/.test(v)?+v:v;
@@ -2019,7 +2059,20 @@ function screensLine(p,r){
 function renderSide(){
   $('presetCount').textContent=S.presets.length;
   syncAutoNames();
-  $('presetList').innerHTML=S.presets.map((p,i)=>`<div class="item ${p.id===S.cur?'active':''}" role="button" tabindex="0" data-preset="${p.id}" title="Drag to change the order. Alt + arrow keys move it too."><span class="pgrip" aria-hidden="true">⠿</span><span class="pnum mono" title="Preset number. Double-click to edit.">${esc(presetNum(p,i))}</span><span class="nm" title="Double-click to rename">${esc(p.name||'Untitled')}</span><span class="count">${p.pips.length} PiP${p.pips.length===1?'':'s'}</span></div>`).join('');
+  tidyGroups();
+  const row=(p,i,inG)=>`<div class="item ${p.id===S.cur?'active':''}${inG?' in-group':''}" role="button" tabindex="0" data-preset="${p.id}" title="Drag to change the order, or into or out of a group. Alt + arrow keys move it too."><span class="pgrip" aria-hidden="true">⠿</span><span class="pnum mono" title="Preset number. Double-click to edit.">${esc(presetNum(p,i))}</span><span class="nm" title="Double-click to rename">${esc(p.name||'Untitled')}</span><span class="count">${p.pips.length} PiP${p.pips.length===1?'':'s'}</span></div>`;
+  const head=g=>{const n=S.presets.filter(p=>p.group===g.id).length, nm=esc(g.name||'Group');
+    return `<div class="ghead" role="button" tabindex="0" data-group="${g.id}" title="A group of presets. Drag it to move the whole group, double-click the name to rename it, or right-click for more."><span class="pgrip" aria-hidden="true">⠿</span><button type="button" class="gtog" aria-expanded="${!g.collapsed}" aria-label="${g.collapsed?'Show':'Hide'} the presets in ${nm}">${g.collapsed?'▸':'▾'}</button><span class="gnm">${nm}</span><span class="count" title="${n} preset${n===1?'':'s'} in this group">${n}</span><button type="button" class="gdel" title="Remove this group. Its presets stay, out of any group." aria-label="Remove the group ${nm}">×</button></div>`;};
+  const html=[]; let lastG=null;
+  S.presets.forEach((p,i)=>{
+    const g=groupOf(p);
+    if(g&&g.id!==lastG) html.push(head(g));
+    lastG=g?g.id:null;
+    if(!(g&&g.collapsed&&p.id!==S.cur)) html.push(row(p,i,!!g));   /* a hidden group still shows the preset you're on */
+  });
+  for(const g of S.groups) if(!S.presets.some(p=>p.group===g.id)) html.push(head(g));   /* empty groups wait at the end */
+  html.push('<div class="gend" hidden>Drop here to take it out of its group</div>');
+  $('presetList').innerHTML=html.join('');
   syncAutoNames();
   $('pName').value=preset().name;
   {const b=baseScreenRes(); $('nsW').placeholder=b.w; $('nsH').placeholder=b.h;}
@@ -3073,36 +3126,159 @@ $('presetList').addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('[data-preset]')){e.preventDefault();commitEdit();S.cur=e.target.dataset.preset;sel=null;renderAll();touch();}
 });
 let lastPC={id:null,part:null,t:0};
-/* drag a preset up or down the list to change the order (Alt + Up/Down does the same from the keyboard) */
+/* Drag a preset up or down the list to change the order, or into or out of a group; drag a group's header to move the
+   whole group. Each half of a row is its own drop spot, so the line between two rows can mean two places: the bottom
+   half of a group's last preset keeps the dragged preset in that group, the top half of the next group's header puts it
+   between the groups, outside both. The bottom half of a header drops at the top of that group. Alt + Up/Down does the
+   same from the keyboard, one step at a time, stepping into and out of groups at their edges. */
 let presetDragAt=0;
-function movePreset(from,to){
-  if(from===to||from<0||to<0||to>=S.presets.length) return;
-  const [P]=S.presets.splice(from,1); S.presets.splice(to,0,P); renderAll(); touch();
-  say(`Moved ${P.name||'the preset'} to position ${to+1}.`,'ok');
+function dropSpot(y,rows){
+  let el=null, low=false;
+  for(const r of rows){const b=r.getBoundingClientRect(); if(y<b.top+b.height/2){el=r;break;} if(y<b.bottom){el=r;low=true;break;}}
+  if(!el){el=rows[rows.length-1]; low=true;}
+  if(el.classList.contains('gend')) return {el,low:false,spot:{end:true}};
+  if(el.dataset.group) return {el,low,spot:low?{group:el.dataset.group,into:true}:{beforeGroup:el.dataset.group}};
+  const P=S.presets.find(q=>q.id===el.dataset.preset);
+  return {el,low,spot:{group:P&&P.group||null,ref:el.dataset.preset,where:low?'after':'before'}};
 }
+/* put preset P at a drop spot: before or after a preset (in its group), at the top of a group, just above a group, or last */
+function placePreset(P,spot){
+  const from=S.presets.indexOf(P), a=S.presets.filter(q=>q!==P); let at=a.length;
+  if(spot.ref===P.id) at=from;
+  else if(spot.ref){const i=a.findIndex(q=>q.id===spot.ref); if(i>=0) at=spot.where==='after'?i+1:i;}
+  else if(spot.into||spot.beforeGroup){const i=a.findIndex(q=>q.group===(spot.into?spot.group:spot.beforeGroup)); if(i>=0) at=i;}
+  if(spot.group) P.group=spot.group; else delete P.group;
+  a.splice(at,0,P); S.presets=a; tidyGroups();
+}
+/* move a whole group: it lands outside any other group, before or after it */
+function placeGroup(gid,spot){
+  const M=S.presets.filter(q=>q.group===gid); if(!M.length) return false;   /* an empty group stays at the end */
+  if(spot.group===gid||spot.beforeGroup===gid) return false;
+  const a=S.presets.filter(q=>q.group!==gid), other=spot.group||spot.beforeGroup; let at=a.length;
+  if(other){
+    const first=a.findIndex(q=>q.group===other), last=a.length-1-[...a].reverse().findIndex(q=>q.group===other);
+    at=(spot.where==='after'&&spot.ref===a[last].id)?last+1:first;
+  }else if(spot.ref){const i=a.findIndex(q=>q.id===spot.ref); if(i>=0) at=spot.where==='after'?i+1:i;}
+  a.splice(at,0,...M); S.presets=a; tidyGroups(); return true;
+}
+const groupName=id=>(S.groups.find(g=>g.id===id)||{}).name||'the group';
 $('presetList').addEventListener('pointerdown',e=>{
-  const row=e.target.closest('[data-preset]'); if(!row||e.button!==0||e.target.tagName==='INPUT') return;
-  const rows=[...$('presetList').querySelectorAll('[data-preset]')], from=rows.indexOf(row), sy=e.clientY;
-  let dragging=false, to=from;
-  const clear=()=>rows.forEach(r=>r.classList.remove('drop-before','drop-after','dragging'));
+  const row=e.target.closest('[data-preset],[data-group]'); if(!row||e.button!==0||e.target.tagName==='INPUT'||e.target.closest('button')) return;
+  const list=$('presetList'), gend=list.querySelector('.gend'), sy=e.clientY, isGroup=!!row.dataset.group;
+  let dragging=false, rows=[], last=null;
+  const clear=()=>list.querySelectorAll('.drop-before,.drop-after,.dragging').forEach(r=>r.classList.remove('drop-before','drop-after','dragging'));
   const move=ev=>{
-    if(!dragging&&Math.abs(ev.clientY-sy)<6) return;
-    dragging=true; clear(); row.classList.add('dragging');
-    let k=rows.length; for(let i=0;i<rows.length;i++){const r=rows[i].getBoundingClientRect(); if(ev.clientY<r.top+r.height/2){k=i;break;}}
-    to=k>from?k-1:k;
-    if(k<rows.length) rows[k].classList.add('drop-before'); else rows[rows.length-1].classList.add('drop-after');
+    if(!dragging){
+      if(Math.abs(ev.clientY-sy)<6) return;
+      dragging=true;
+      /* the drop spot below everything, for taking a preset out of a group that ends the list */
+      const vis=[...list.querySelectorAll('.item,.ghead')], end=vis[vis.length-1];
+      if(gend&&!isGroup&&end&&(end.classList.contains('in-group')||end.dataset.group)) gend.hidden=false;
+      rows=[...list.querySelectorAll('.item,.ghead,.gend:not([hidden])')];
+    }
+    clear(); row.classList.add('dragging');
+    last=dropSpot(ev.clientY,rows); last.el.classList.add(last.low?'drop-after':'drop-before');
   };
   const up=()=>{
     window.removeEventListener('pointermove',move); window.removeEventListener('pointerup',up); window.removeEventListener('pointercancel',up); clear();
-    if(dragging){presetDragAt=performance.now(); movePreset(from,to);}
+    if(gend) gend.hidden=true;
+    if(!dragging||!last) return;
+    presetDragAt=performance.now();
+    if(isGroup){ if(placeGroup(row.dataset.group,last.spot)){renderAll(); touch(); say(`Moved ${groupName(row.dataset.group)}.`,'ok');} return; }
+    const P=S.presets.find(q=>q.id===row.dataset.preset); if(!P) return;
+    const g0=P.group||null; placePreset(P,last.spot); renderAll(); touch();
+    const g1=P.group||null, i=S.presets.indexOf(P);
+    say(g1!==g0?(g1?`Moved ${P.name||'the preset'} into ${groupName(g1)}.`:`Took ${P.name||'the preset'} out of ${groupName(g0)}.`):`Moved ${P.name||'the preset'} to position ${i+1}.`,'ok');
   };
   window.addEventListener('pointermove',move); window.addEventListener('pointerup',up); window.addEventListener('pointercancel',up);
 });
+/* Alt + Up/Down: a preset swaps with its neighbour, or steps out of its group at the group's edge, or into the group
+   it is next to. A group's header moves the whole group past its neighbour (a preset, or a whole group). */
+function stepPreset(P,dir){
+  const a=S.presets, i=a.indexOf(P), nb=a[i+dir];
+  if(P.group&&!(nb&&nb.group===P.group)){ const g=P.group; delete P.group; tidyGroups(); say(`Took ${P.name||'the preset'} out of ${groupName(g)}.`,'ok'); return true; }
+  if(!nb) return false;
+  if(!P.group&&nb.group){ P.group=nb.group; tidyGroups(); say(`Moved ${P.name||'the preset'} into ${groupName(nb.group)}.`,'ok'); return true; }
+  a[i]=nb; a[i+dir]=P; say(`Moved ${P.name||'the preset'} to position ${i+dir+1}.`,'ok'); return true;
+}
+function stepGroup(gid,dir){
+  const a=S.presets, M=a.filter(q=>q.group===gid); if(!M.length) return false;
+  const nb=dir<0?a[a.indexOf(M[0])-1]:a[a.indexOf(M[M.length-1])+1]; if(!nb) return false;
+  if(!nb.group) return placeGroup(gid,{ref:nb.id,where:dir<0?'before':'after'});
+  const O=a.filter(q=>q.group===nb.group);
+  return placeGroup(gid,dir<0?{beforeGroup:nb.group}:{group:nb.group,ref:O[O.length-1].id,where:'after'});
+}
 $('presetList').addEventListener('keydown',e=>{
-  if(!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown')||!e.target.matches('[data-preset]')) return;
-  e.preventDefault(); const id=e.target.dataset.preset, i=S.presets.findIndex(p=>p.id===id);
-  movePreset(i,i+(e.key==='ArrowUp'?-1:1));
+  if(!e.altKey||(e.key!=='ArrowUp'&&e.key!=='ArrowDown')) return;
+  const dir=e.key==='ArrowUp'?-1:1, gh=e.target.closest&&e.target.closest('[data-group]');
+  if(gh&&e.target===gh){
+    e.preventDefault(); const id=gh.dataset.group;
+    if(stepGroup(id,dir)){renderAll(); touch(); const el=document.querySelector(`#presetList [data-group="${id}"]`); if(el) el.focus();}
+    return;
+  }
+  if(!e.target.matches('[data-preset]')) return;
+  e.preventDefault(); const id=e.target.dataset.preset, P=S.presets.find(p=>p.id===id); if(!P) return;
+  if(stepPreset(P,dir)){renderAll(); touch();}
   const el=document.querySelector(`#presetList [data-preset="${id}"]`); if(el) el.focus();
+});
+/* making, naming, hiding and removing groups */
+function newGroup(P){
+  if(!Array.isArray(S.groups)) S.groups=[];
+  let n=S.groups.length+1; while(S.groups.some(g=>g.name==='Group '+n)) n++;
+  const g={id:uid(),name:'Group '+n}; S.groups.push(g);
+  if(P) P.group=g.id;
+  tidyGroups(); renderAll(); touch(); startGroupEdit(g.id);
+  say(P?`${P.name||'The preset'} is in a new group. Type its name, then drag more presets into it.`:'New empty group at the end of the list. Type its name, then drag presets into it.','ok');
+}
+function startGroupEdit(id){
+  const g=S.groups.find(x=>x.id===id), sp=document.querySelector(`#presetList [data-group="${id}"] .gnm`); if(!g||!sp) return;
+  const inp=document.createElement('input'); inp.className='field inline-edit'; inp.maxLength=60; inp.value=g.name||''; inp.setAttribute('aria-label','Group name');
+  sp.replaceWith(inp); inp.focus(); inp.select();
+  let done=false;
+  const finish=ok=>{ if(done) return; done=true; const v=inp.value.trim(); if(ok&&v&&v!==g.name){g.name=v; touch();} renderAll(); };
+  inp.addEventListener('keydown',ev=>{ev.stopPropagation(); if(ev.key==='Enter') finish(true); else if(ev.key==='Escape') finish(false);});
+  inp.addEventListener('pointerdown',ev=>ev.stopPropagation());
+  inp.addEventListener('blur',()=>finish(true));
+}
+function toggleGroup(id){const g=S.groups.find(x=>x.id===id); if(!g) return; if(g.collapsed) delete g.collapsed; else g.collapsed=true; renderAll(); touch();}
+function removeGroup(id){
+  const g=S.groups.find(x=>x.id===id); if(!g) return;
+  S.groups=S.groups.filter(x=>x!==g); for(const P of S.presets) if(P.group===id) delete P.group;
+  tidyGroups(); renderAll(); touch(); say(`Removed the group ${g.name}. Its presets are still here. Undo brings the group back.`,'ok');
+}
+/* move P to the end of group gid (or out of any group, gid null) */
+function presetToGroup(P,gid){
+  if(!gid){ const g=P.group; delete P.group; tidyGroups(); renderAll(); touch(); say(`Took ${P.name||'the preset'} out of ${groupName(g)}.`,'ok'); return; }
+  const M=S.presets.filter(q=>q.group===gid&&q!==P);
+  placePreset(P,M.length?{group:gid,ref:M[M.length-1].id,where:'after'}:{group:gid,into:true});
+  renderAll(); touch(); say(`Moved ${P.name||'the preset'} into ${groupName(gid)}.`,'ok');
+}
+$('pGroup').onclick=()=>{commitEdit(); const P=preset(); newGroup(P&&!P.group?P:null);};
+$('presetList').addEventListener('click',e=>{
+  const h=e.target.closest('[data-group]'); if(!h) return;
+  if(e.target.closest('.gtog')) toggleGroup(h.dataset.group);
+  else if(e.target.closest('.gdel')) removeGroup(h.dataset.group);
+});
+$('presetList').addEventListener('dblclick',e=>{const sp=e.target.closest('.gnm'), h=sp&&sp.closest('[data-group]'); if(h) startGroupEdit(h.dataset.group);});
+$('presetList').addEventListener('keydown',e=>{
+  const h=e.target.closest&&e.target.closest('[data-group]'); if(!h||e.target!==h||e.altKey) return;
+  if(e.key==='Enter'||e.key===' '){e.preventDefault(); toggleGroup(h.dataset.group);}
+  else if(e.key==='F2'){e.preventDefault(); startGroupEdit(h.dataset.group);}
+});
+$('presetList').addEventListener('contextmenu',e=>{
+  const r=e.target.closest('[data-preset]'), h=e.target.closest('[data-group]'); if(!r&&!h) return;
+  e.preventDefault(); commitEdit();
+  if(h){
+    const id=h.dataset.group, g=S.groups.find(x=>x.id===id); if(!g) return;
+    showCtx(e.clientX,e.clientY,[['Rename this group',()=>startGroupEdit(id)],[g.collapsed?'Show its presets':'Hide its presets',()=>toggleGroup(id)],'-',
+      ['Remove this group (keep its presets)',()=>removeGroup(id),'danger']]);
+    return;
+  }
+  const P=S.presets.find(p=>p.id===r.dataset.preset); if(!P) return;
+  const items=[['New group with this preset',()=>newGroup(P)]], others=S.groups.filter(g=>g.id!==P.group);
+  if(others.length) items.push('-',...others.map(g=>[`Move to ${g.name}`,()=>presetToGroup(P,g.id)]));
+  if(P.group) items.push('-',[`Take out of ${groupName(P.group)}`,()=>presetToGroup(P,null)]);
+  showCtx(e.clientX,e.clientY,items);
 });
 $('presetList').addEventListener('click',e=>{
   if(performance.now()-presetDragAt<300) return;   /* the click that ends a drag */
@@ -3130,13 +3306,15 @@ function askPresetName(title,make){
 }
 const addPreset=(name,extra)=>{const p={id:uid(),name:name||'Preset '+presetNum({},S.presets.length),...(name?{}:{auto:true}),pips:[],...extra};
   S.presets.push(p);S.cur=p.id;sel=null;renderAll();touch();};
-$('pNew').onclick=()=>askPresetName('New preset',v=>addPreset(v));
+/* a new preset or a copy joins the group of the preset you're on, at the end of that group */
+const inGroup=()=>{const g=groupOf(preset()); return g?{group:g.id}:{};};
+$('pNew').onclick=()=>askPresetName('New preset',v=>addPreset(v,inGroup()));
 $('pDup').onclick=()=>{const src=preset();askPresetName(`Duplicate ${src.name||'preset'}`,v=>{
   /* new ids for the copies; the rulers' attachments point at the copied PiPs and rulers, not the originals */
   const ids=new Map(), nid=id=>{if(!ids.has(id)) ids.set(id,uid()); return ids.get(id);};
   const pips=src.pips.map(x=>({...x,id:nid(x.id)})), rulers=(src.rulers||[]).map(x=>{const c=JSON.parse(JSON.stringify(x)); c.id=nid(x.id);
     if(c.at) for(const ref of Object.values(c.at)) if(ref.k==='p'||ref.k==='r') ref.id=nid(ref.id); return c;});
-  addPreset(v,{notes:src.notes,pips,...(rulers.length?{rulers}:{})});});};
+  addPreset(v,{notes:src.notes,pips,...(rulers.length?{rulers}:{}),...inGroup()});});};
 $('pDel').onclick=()=>{if(S.presets.length<2) return;S.presets=S.presets.filter(p=>p.id!==S.cur);S.cur=S.presets[0].id;sel=null;renderAll();touch();};
 $('useLabels').onchange=e=>{S.useLabels=e.target.checked;renderAll();touch();};
 $('screenList').addEventListener('click',e=>{const b=e.target.closest('[data-screen]'); if(!b) return; sel={kind:'screen',id:b.dataset.screen}; renderAll();});
@@ -3919,8 +4097,11 @@ function makeThumb(P,s){
 function buildModel(){
   syncAutoNames();
   const scr=screenOrder(), thumbs=$('optThumbs').checked, sheets=[];
+  /* with groups, every sheet that lists presets starts with a Group column; without, the sheets look as they always have */
+  tidyGroups();
+  const grp=S.presets.some(groupOf), G=P=>grp?[(groupOf(P)||{}).name||'']:[], GH=grp?['Group']:[], off=grp?3:2;
   // presets: one row per preset, one column per screen, cells list the PiPs (sources) on that screen
-  const pr=[['Preset number','Preset name',...scr.map(sname),'Notes']];
+  const pr=[[...GH,'Preset number','Preset name',...scr.map(sname),'Notes']];
   S.presets.forEach((P,k)=>{
     const on=scr.map(()=>[]);
     frontFirst(P).forEach(([p,i])=>{
@@ -3928,29 +4109,29 @@ function buildModel(){
       const put=(label,r)=>screensFor(r).forEach(h=>on[scr.indexOf(h.s)].push(label));
       put(nm,p); const m=mirrorRect(p); if(m) put(nm,m);
     });
-    pr.push([xlNum(presetNum(P,k)),P.name||'Untitled',...on.map(a=>a.length?[...new Set(a)].join(', '):NOT_USED),P.notes||'']);
+    pr.push([...G(P),xlNum(presetNum(P,k)),P.name||'Untitled',...on.map(a=>a.length?[...new Set(a)].join(', '):NOT_USED),P.notes||'']);
   });
-  const pres={name:'Presets',rows:pr,head:[0],freeze:true,px:{[scr.length+2]:360},rowPt:{}};
+  const pres={name:'Presets',rows:pr,head:[0],freeze:true,px:{[scr.length+off]:360},rowPt:{},col0:off};
   if(thumbs){
     const tH=Math.max(...scr.map(s=>Math.round(THUMB_W*s.h/s.w)),60), rowPx=tH+54;
-    scr.forEach((s,j)=>{pres.px[j+2]=THUMB_W+16;});
+    scr.forEach((s,j)=>{pres.px[j+off]=THUMB_W+16;});
     S.presets.forEach((P,k)=>{pres.rowPt[k+1]=Math.round(rowPx*0.75);});
     pres.thumbs={scr,tH};
     pres.bottom=true;
   }
   sheets.push(pres);
   // all layouts
-  const all=[]; S.presets.forEach((P,k)=>{const r=pipRows(P,true); if(k===0)all.push(['Preset number',...r[0]]); all.push(...r.slice(1).map(row=>[xlNum(presetNum(P,k)),...row]));});
+  const all=[]; S.presets.forEach((P,k)=>{const r=pipRows(P,true); if(k===0)all.push([...GH,'Preset number',...r[0]]); all.push(...r.slice(1).map(row=>[...G(P),xlNum(presetNum(P,k)),...row]));});
   sheets.push({name:'PiP detail',rows:all,head:[0],freeze:true});
   // screens
   sheets.push({name:'Screens',rows:[['Screen','Type'],...scr.map(s=>[sname(s),s.kind==='custom'?'Custom':'Video wall'])],head:[0],freeze:true});
   // notes: general notes for the show, then each preset's own notes
   const gen=S.notes||'', lines=Math.max(3,gen.split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/80)),0));
-  sheets.push({name:'Notes',head:[4],label:[0,1,2],text:[[2,1]],px:{2:360},rowPt:{2:Math.min(400,16*lines)},
-    merges:[[2,1,2,2],[0,1,0,2],[1,1,1,2]],
+  sheets.push({name:'Notes',head:[4],label:[0,1,2],text:[[2,1]],px:{[off]:360},rowPt:{2:Math.min(400,16*lines)},
+    merges:[[2,1,2,off],[0,1,0,off],[1,1,1,off]],
     rows:[['Show',S.name||'Untitled show'],['Exported',new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'})],
-      ['General notes',gen],[],['Preset number','Preset name','Notes'],
-      ...S.presets.map((P,k)=>[xlNum(presetNum(P,k)),P.name||'Untitled',P.notes||''])]});
+      ['General notes',gen],[],[...GH,'Preset number','Preset name','Notes'],
+      ...S.presets.map((P,k)=>[...G(P),xlNum(presetNum(P,k)),P.name||'Untitled',P.notes||''])]});
   return {sheets};
 }
 const XB={style:'thin',color:{argb:'FFC3CBD6'}}, XBORDER={top:XB,bottom:XB,left:XB,right:XB};
@@ -3976,7 +4157,7 @@ async function buildWorkbook(){
           if(sh.head&&sh.head.includes(r)) st=XHEAD;
           else if(sh.label&&sh.label.includes(r)&&c===0) st=XLABEL;
           else if(sh.text&&sh.text.some(t=>t[0]===r&&t[1]===c)) st=XTEXT;
-          else if(sh.bottom&&r>0&&c>=2&&c<ncol-1) st=XBOTTOM;
+          else if(sh.bottom&&r>0&&c>=(sh.col0||2)&&c<ncol-1) st=XBOTTOM;
           Object.assign(cell,JSON.parse(JSON.stringify(st)));
         }
       }
@@ -3989,7 +4170,7 @@ async function buildWorkbook(){
         sh.thumbs.scr.forEach((s,j)=>{
           const id=wb.addImage({base64:makeThumb(P,s),extension:'png'});
           const h=Math.round(THUMB_W*s.h/s.w);
-          ws.addImage(id,{tl:{col:j+2+8/(THUMB_W+16),row:k+1+6/((sh.rowPt[k+1]||60)/0.75)},ext:{width:THUMB_W,height:h},editAs:'oneCell'});
+          ws.addImage(id,{tl:{col:j+(sh.col0||2)+8/(THUMB_W+16),row:k+1+6/((sh.rowPt[k+1]||60)/0.75)},ext:{width:THUMB_W,height:h},editAs:'oneCell'});
         });
       });
     }
@@ -4000,12 +4181,14 @@ async function buildWorkbook(){
 let expKind='xlsx';
 const expObjects=()=>S.expObjects!==false;
 const expRulers=()=>S.expRulers===true;   /* off unless ticked, so exports look as they always have */
+const expGrpTitle=()=>S.expGrpTitle!==false, expGrpName=()=>S.expGrpName!==false;   /* both on unless unticked */
 /* One Export… button: the window asks what to export and shows only that format's options (the last choice is remembered). */
 const EXP_NAMES={xlsx:'Excel',pptx:'PowerPoint',png:'PNG sheet',pdf:'PDF summary'};
 function setExpKind(kind){
   expKind=EXP_NAMES[kind]?kind:'xlsx';
   for(const r of document.querySelectorAll('input[name="expFmt"]')) r.checked=r.value===expKind;
   $('optThumbsRow').hidden=expKind!=='xlsx'; $('optPageRow').hidden=expKind!=='pdf';
+  $('optGroupsRow').hidden=expKind!=='pptx'||!S.presets.some(groupOf);   /* group options only when there are groups */
   $('expGo').textContent='Export '+EXP_NAMES[expKind];
 }
 document.querySelectorAll('input[name="expFmt"]').forEach(r=>r.onchange=()=>{ if(r.checked){ setExpKind(r.value); S.expKind=r.value; touch(); } });
@@ -4013,10 +4196,13 @@ $('btnExport').onclick=()=>openExport(S.expKind||'xlsx');
 function openExport(kind){
   $('optPage').value=S.pdfPage||'letter'; setExpKind(kind);
   $('optObjs').checked=expObjects(); $('optRulers').checked=expRulers();
+  $('optGrpTitle').checked=expGrpTitle(); $('optGrpName').checked=expGrpName();
   $('dlgExport').showModal(); $('expGo').focus();
 }
 $('optObjs').onchange=e=>{S.expObjects=e.target.checked; touch();};
 $('optRulers').onchange=e=>{S.expRulers=e.target.checked; touch();};
+$('optGrpTitle').onchange=e=>{S.expGrpTitle=e.target.checked; touch();};
+$('optGrpName').onchange=e=>{S.expGrpName=e.target.checked; touch();};
 
 $('optPage').onchange=e=>{S.pdfPage=e.target.value; touch();};
 $('expCancel').onclick=()=>$('dlgExport').close();
@@ -4104,7 +4290,30 @@ async function buildPptx(){
   }
   /* the largest notes size that fits, or null */
   const notesSize=(txt,w,h)=>{for(let fs=12;fs>=8;fs-=0.5) if(linesOf(txt,fs,w)<=linesIn(h,fs)) return fs; return null;};
+  /* Groups: a title slide before each group's first preset (its name and the presets in it), and the group's name
+     after each preset's name on its slide. Each is an option in the Export window. */
+  tidyGroups();
+  const grpTitle=expGrpTitle(), grpName=expGrpName(); let lastGroup=null;
+  function groupSlide(g){
+    const gs=pptx.addSlide(); gs.background={color:'FFFFFF'};
+    gs.addShape(pptx.ShapeType.rect,{x:0,y:0,w:0.28,h:7.5,fill:{color:NAVY},line:{color:NAVY,width:0}});
+    gs.addText(S.name||'',{x:9.4,y:0.3,w:3.53,h:0.55,fontSize:12,color:MUTED,align:'right',valign:'middle',fontFace:FONT});
+    gs.addText(g.name||'Group',{x:0.8,y:1.2,w:11.9,h:1.1,fontSize:40,bold:true,color:INK,fontFace:FONT,valign:'middle',fit:'shrink'});
+    const mem=S.presets.map((P,k)=>[P,k]).filter(([P])=>P.group===g.id);
+    gs.addText(`${mem.length} preset${mem.length===1?'':'s'}`,{x:0.8,y:2.3,w:6,h:0.4,fontSize:14,color:MUTED,fontFace:FONT});
+    const ent=mem.map(([P,k])=>{const n=presetNum(P,k), nm='   '+(P.name||'Untitled'); return {text:n+nm,runs:[{text:n,options:{bold:true,color:NAVY}},{text:nm,options:{color:INK}}]};});
+    const L=packList(ent,11.9,4.3,true);
+    L.cols.forEach((col,c)=>{
+      if(!col.length) return;
+      const runs=[]; col.forEach((e,n)=>{const last=n===col.length-1&&!(c===L.cols.length-1&&L.more); runs.push(e.runs[0],{...e.runs[1],options:{...e.runs[1].options,breakLine:!last}});});
+      if(c===L.cols.length-1&&L.more) runs.push({text:`…and ${L.more} more`,options:{italic:true,color:MUTED}});
+      gs.addText(runs,{x:0.8+c*(L.cw+GAP),y:2.9,w:L.cw,h:4.3,fontSize:Math.min(L.fs+3,16),valign:'top',fontFace:FONT,paraSpaceAfter:4});
+    });
+  }
   S.presets.forEach((P,k)=>{
+    const grp=groupOf(P);
+    if(grp&&grp.id!==lastGroup&&grpTitle) groupSlide(grp);
+    lastGroup=grp?grp.id:null;
     /* what is on each screen, front PiP first, worked out first because its size sets the size of the drawing panel */
     const used=usedScreens(P), unused=S.screens.filter(s=>!used.has(s));
     const entries=[];
@@ -4128,7 +4337,11 @@ async function buildPptx(){
     const area={...AREA,h:AREA.h-extra};
     const sl=pptx.addSlide(); sl.background={color:'FFFFFF'};
     sl.addText([{text:presetNum(P,k),options:{color:'FFFFFF',bold:true,fontSize:20}}],{shape:pptx.ShapeType.roundRect,rectRadius:0.08,x:0.4,y:0.3,w:0.75,h:0.55,fill:{color:NAVY},align:'center',valign:'middle',fontFace:FONT});
-    sl.addText(P.name||'Untitled',{x:1.3,y:0.3,w:8.2,h:0.55,fontSize:26,bold:true,color:INK,fontFace:FONT,valign:'middle',fit:'shrink'});
+    {const nm=P.name||'Untitled', gn=grp&&grpName?'  ·  '+(grp.name||'Group'):'';
+     /* the title box is one line: the size comes down for a long name, as PowerPoint's own shrink-to-fit only acts once the box is edited */
+     const fs=Math.max(14,Math.min(26,(8.2-0.22)*72/(Math.max(1,nm.length*0.55+gn.length*0.42)*1.02)));
+     sl.addText([{text:nm,options:{bold:true,color:INK}},...(gn?[{text:gn,options:{color:MUTED,fontSize:Math.round(fs*0.75)}}]:[])],
+       {x:1.3,y:0.3,w:8.2,h:0.55,fontSize:fs,color:INK,fontFace:FONT,valign:'middle',fit:'shrink'});}
     sl.addText(S.name||'',{x:9.4,y:0.3,w:3.53,h:0.55,fontSize:12,color:MUTED,align:'right',valign:'middle',fontFace:FONT});
     sl.addShape(pptx.ShapeType.roundRect,{x:area.x,y:area.y,w:area.w,h:area.h,rectRadius:0.06,fill:{color:'0D1015'},line:{color:'0D1015',width:0}});
     /* scale every screen and PiP of this preset to fit the panel */
@@ -4667,8 +4880,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.31.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.31';
+// (pixelplanner-v4.32.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.32';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -7897,6 +8110,7 @@ const KEYS = {
     ['Double-click', 'Edit a screen, object or note'], ['Enter / Backspace / Esc', 'While drawing a shape: finish it, remove the last corner, cancel'], ['Esc', 'Close the menu or editor, stop measuring, clear the selection, leave full screen'], ['?', 'This list']]],
   presets: ['Preset Guide layout', [
     ['M', 'Ruler on or off'], ['F', 'Full screen layout on or off'], ['+ / −', 'Zoom in or out'], ['0', 'Fit the canvas'], ['Page Down / Page Up', 'Next or previous preset'],
+    ['Alt + Up / Down', 'In the preset list: move a preset (into or out of a group at its edge), or a whole group from its header'],
     ['Arrow keys', 'Nudge the selected PiP, screen or ruler 1 px'], ['Shift + arrow keys', 'Nudge 10 px'], ['Delete', 'Delete what is selected'],
     ['Ctrl + C / Ctrl + V', 'Copy and paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Shift + Z or Ctrl + Y', 'Redo'], ['Ctrl + S / Ctrl + O', 'Save or open the show'],
     ['Shift-click or Ctrl-click', 'Pick several PiPs, to move, line up, space out or match them'], ['Ctrl while dragging', 'Place freely, without snapping'], ['Shift while drawing a ruler', 'Keep the ruler straight'],
