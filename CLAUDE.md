@@ -5,12 +5,14 @@ Notes for Claude sessions working on PixelPlanner.
 ## About the owner
 The owner is not a programmer and doesn't know networking or GitHub well. Explain changes in plain language and in detail, define technical terms when you use them, and say what to click or check rather than assuming knowledge.
 
-## Working branch
-**Always work on the `pixelplanner-v4` branch**, even if the session was started on a different (for example `claude/...`) branch. At the start of a session, fetch and check out `pixelplanner-v4`, then commit and push there.
-
-- Push to `main` (which makes the change live) only when the owner says so, for example "push to main" or "make it live".
-- This rule stays until the owner starts v5. When they do, create a `pixelplanner-v5` branch from the latest `main` and change this section to name `pixelplanner-v5`.
-- The version number follows the branch: v4 started at `4.00` (then 4.01, 4.02 and so on). Starting v5 means setting the version to `5.00` and the `<title>` to `PixelPlanner v5`.
+## Branches
+Every BOHtools repository uses the same two branch names:
+- **`test`**: work in progress. The BOHtools test site shows this branch. At the start of a session, fetch and check out `test` (even if the session was started on a different, for example `claude/...` or `ccr-...`, branch), then commit and push there, after asking the owner.
+- **`live`**: what bohtools.com/pixelplanner/ shows. Push to `live` only when the owner says so, for example "push to live" or "make it live", and only commits that are already on `test`.
+- Pushing here doesn't change either site by itself: the site is rebuilt from the BOHtools repository (a push to its `test` / `live` branch, or its publish Action run by hand). Offer to start that rebuild after pushing.
+- **GitHub Pages** (https://videostuff.github.io/PixelPlanner/) still deploys from `main` until the owner switches it to `live` (Settings → Pages). Until then, when pushing to `live`, also push the same commit to `main`. Once it is switched, `main` is no longer used.
+- Versions are marked with git tags (for example `v4.30`), not branch names. The version number still starts at `X.00` for a new major version (v5 means setting the version to `5.00` and the `<title>` to `PixelPlanner v5`), with no new branch.
+- `pixelplanner-v4` was the working branch until v4.30; it is kept for now but no longer used.
 
 ## The project
 PixelPlanner is a single-page web app for planning multiscreen video layouts at live events (LED walls, projection screens, monitors, PiP presets and exports).
@@ -24,7 +26,7 @@ PixelPlanner is a single-page web app for planning multiscreen video layouts at 
   If you add or change an outside library or font, add it to `LIBS` in `sw.js` so it works offline.
 - **Fonts:** on bohtools.com (and its preview) the shared BOHtools fonts (`/shared/fonts/fonts.css`, built by the BOHtools repo's `tools/fonts.mjs`), anywhere else Google Fonts. A small script at the top of the page's `<head>` and of the Preset Guide (`#pgSrc`) chooses, and falls back to Google if the shared fonts don't load. A font or weight the app starts using must be added to both Google Fonts addresses and to `tools/fonts.mjs` in BOHtools.
 - **`README.md`** is the user-facing documentation, shown on GitHub.
-- **Live site:** https://videostuff.github.io/PixelPlanner/, served by GitHub Pages from the `main` branch. Anything merged into `main` goes live, so don't push to `main` unless the owner asks.
+- **Live site:** https://videostuff.github.io/PixelPlanner/, served by GitHub Pages from the `main` branch (to be switched to `live`), and on bohtools.com/pixelplanner/ from the `live` branch. Don't push to `live` or `main` unless the owner asks.
 
 ### Layout of `index.html`
 - **Help & README dialog** (`#readme`): it holds an HTML copy of the README between `<!-- README:START -->` and `<!-- README:END -->`.
@@ -41,7 +43,7 @@ PixelPlanner is a single-page web app for planning multiscreen video layouts at 
    - any related `data-tip` info tooltips or the keyboard shortcuts list
 3. **Test in the browser.** Serve the folder (for example `python3 -m http.server`) and load it with the pre-installed Playwright/Chromium, check there are no console errors, and try the feature you changed. Test both the Screen Builder and the Preset Guide if shared code changed.
 4. **Commit** with the message `vX.YY: Short plain description` (sentence case, no full stop). Example: `v4.01: AI disclaimer in the README and Help`. One version per commit.
-5. **Push** to the working branch named above, not `main`, unless the owner says otherwise.
+5. **Push** to `test` (after asking), not `live` or `main`, unless the owner says otherwise.
 6. **Send the owner the HTML to try.** After every change, copy `index.html` to the scratchpad as `pixelplanner-vX.YY.html` and send it with SendUserFile (`display: "attach"`), so they can download it and open it in their browser. Mention anything that only works on the live site (for example, installing as an app and offline use need a web server, so they don't work from a downloaded file).
 
 ## Style
