@@ -857,7 +857,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
             <select class="sel" id="pdfSize" aria-label="PDF page size" style="width:auto">
               <option value="letter">Letter</option><option value="tabloid">Tabloid 11 × 17</option><option value="a4">A4</option><option value="a3">A3</option>
             </select>
-            <button class="btn" type="button" id="btnPDF" aria-haspopup="dialog" title="A PDF for clients and crew: a summary page, then each layout's summary with its spec sheet and its canvas export. A window opens first, where you can edit its wording, add your own text and a logo, and see the pages.">PDF spec pack…</button>
+            <button class="btn" type="button" id="btnPDF" aria-haspopup="dialog" title="A PDF for clients and crew: a summary page, then each layout's summary with its spec sheet and its canvas export. A window opens first, where you can add your own text and a logo, and see the pages.">PDF spec pack…</button>
           </div>
           <div class="exp-actions">
             <span class="eyebrow">Client guide</span>
@@ -925,7 +925,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li><strong>Fill a screen</strong>: right-click a PiP and choose <strong>Fill screen</strong> to make it cover the whole screen it is on, whatever its shape. The PiP stays on the same layer.</li><li><strong>Backgrounds</strong>: right-click a PiP and choose <strong>Make background</strong> to fill its screen and send it to the back, behind every other PiP. <strong>Make all backgrounds</strong> fills every screen with it (one copy per screen), all at the back, in the preset you're on. Right-click a PiP in the <strong>PiP library</strong> for <strong>Make all backgrounds</strong> too. A PiP of the same name that already fills a screen is reused rather than doubled.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Preset groups</strong>: put presets in named groups, such as <em>Keynote presets</em> or <em>Dinner presets</em>. <strong>+ Group</strong> makes a group with the selected preset in it; type its name. Drag presets into or out of a group (or right-click a preset and choose <strong>Move to…</strong> or <strong>Take out of…</strong>), drag a group's header to move the whole group, click its arrow to hide or show its presets, double-click its name to rename it, and click <strong>×</strong> to remove the group (its presets stay). <strong>+ New</strong> adds to the same group as the last preset you made (or to no group, if that one isn't in a group), and <strong>Duplicate</strong> adds the copy to the group of the preset it copies. Groups show in the Excel export (a Group column), the PNG sheet (a heading above each group), the PDF summary (a Group column on the cover, and the group on each preset's page) and in PowerPoint, where the Export window lets you add a title slide for each group, the group's name after each preset's name, or both.</li>
 <li>Deleting a screen (the <strong>Delete</strong> key, its right-click menu or <strong>Remove screen</strong>) asks first, since every preset uses it. Undo brings it back.</li><li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export</strong> (at the top of the page, while you're in the Preset Guide) lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary (which opens the Edit PDF window first): a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels. On the PowerPoint slides, a long PiP list spreads over up to three columns, and the layout picture gets a little shorter when it needs the room, so the text always stays on the slide.</li></ul>
 <h3>Exports</h3>
-<ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack (opens the <strong>Edit PDF</strong> window first, see below), PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. Every section's text is filled in for you and can be edited; text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. The guide warns you about sizes H.264 can't handle.</li><li><strong>Edit PDF window</strong>: the spec pack, the preset PDF summary and the content guide all open the same window before they are saved, with a preview of the pages on the right that updates as you type. <strong>Cover note</strong> is printed under the title on the first page, and <strong>Closing notes</strong> on a page at the end (start a line with - for a bullet point; leave a box empty to leave it out). The spec pack has a <strong>note for each layout</strong> and the preset PDF a <strong>note for each preset</strong>, printed above the picture on that page. <strong>Wording</strong> changes any title, heading, footer or column name (leave a box empty to use the standard wording, or press <strong>Reset all wording</strong>). <strong>Logo</strong>: choose a PNG, JPEG or WebP picture, pick its size and place it on the left, center or right of the cover, and tick the box to also show a small one in the header of every page. One logo is shared by all three PDFs; it is shrunk to a small size and saved inside the guide file. Everything you type is saved with the guide.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
+<ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack (opens the <strong>Edit PDF</strong> window first, see below), PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. Every section's text is filled in for you and can be edited; text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. The guide warns you about sizes H.264 can't handle.</li><li><strong>Edit PDF window</strong>: the spec pack, the preset PDF summary and the content guide all open the same window before they are saved, with a preview of the pages on the right that updates as you type. <strong>Cover note</strong> is printed under the title on the first page, and <strong>Closing notes</strong> on a page at the end (start a line with - for a bullet point; leave a box empty to leave it out). The spec pack has a <strong>note for each layout</strong> and the preset PDF a <strong>note for each preset</strong>, printed above the picture on that page. <strong>Logo</strong>: choose a PNG, JPEG or WebP picture and pick its size; it is placed at the top right of every page. One logo is shared by all three PDFs; it is shrunk to a small size and saved inside the guide file. Everything you type is saved with the guide.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
 <h2>Using it</h2>
 <ol><li>You start with a blank layout. The first time, a welcome box offers to load an example layout instead (it's also in <strong>Options → Load example</strong>): an LED wall standing on its ground support on the ground line, with a projection screen each side. Add your screens on the left.</li><li>Arrange them on the layout, then switch to <strong>Preset Guide</strong> to plan PiPs.</li><li>Use the <strong>Export</strong> tab under the layout for files, and <strong>Save</strong> at the top to keep your show as a file on your computer.</li></ol>
 <p>Hover over (or tap) a circled <strong>i</strong> to see what a section does. The <strong>?</strong> at the top right opens Help: a quick start and a searchable reference made from this README. Press the <strong>?</strong> key for the keyboard shortcuts. The gear (<strong>Options</strong>) in the top bar holds the settings: <strong>Theme</strong> (Dark, the default; Light; or System, which follows your computer; on bohtools.com it's one setting for the whole site, shared with the homepage and the other tools), <strong>Layout text size</strong> to make the labels on both layouts smaller or larger, and the Screen Builder's <strong>Layout view</strong> switches (ground line, all dimensions, rulers, lock objects to canvas center).</p>
@@ -1000,11 +1000,9 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
               <input type="file" id="pdxLogoFile" accept="image/png,image/jpeg,image/webp" hidden>
             </div>
             <div id="pdxLogoOpts" class="pdx-in" hidden>
-              <label class="f">Size on the cover<select id="pdxLogoSize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label>
-              <label class="f">Place on the cover<select id="pdxLogoPos"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></label>
-              <label class="chkrow"><input type="checkbox" id="pdxLogoEvery"> Also show a small logo in the header of every page</label>
+              <label class="f">Logo size<select id="pdxLogoSize"><option value="s">Small</option><option value="m">Medium</option><option value="l">Large</option></select></label>
             </div>
-            <p class="hint">The same logo is used on the spec pack, the preset PDF and the content guide. It is kept inside the guide file.</p>
+            <p class="hint">The logo is placed at the top right of every page. The same logo is used on the spec pack, the preset PDF and the content guide. It is kept inside the guide file.</p>
           </div>
         </details>
         <details class="pdx-sec" open>
@@ -1018,14 +1016,6 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
         <details class="pdx-sec" id="pdxSecPer">
           <summary id="pdxPerH">Notes</summary>
           <div class="pdx-in"><p class="hint" id="pdxPerHint"></p><div id="pdxPer" class="pdx-in"></div></div>
-        </details>
-        <details class="pdx-sec">
-          <summary>Wording</summary>
-          <div class="pdx-in">
-            <p class="hint">Change any title, heading or column name. Leave a box empty to use the wording shown in it.</p>
-            <div id="pdxWords" class="pdx-in"></div>
-            <button class="btn cg-sm" type="button" id="pdxWordsReset">Reset all wording</button>
-          </div>
         </details>
         <details class="pdx-sec" data-pdxkind="cg">
           <summary>Text of each section</summary>
@@ -1522,7 +1512,7 @@ dialog::backdrop{background:rgba(0,0,0,.5)}
       <label class="fmt"><input type="radio" name="expFmt" value="xlsx"><span><b>Excel</b><small>The presets sheet: a row per preset, a column per screen, and the notes</small></span></label>
       <label class="fmt"><input type="radio" name="expFmt" value="pptx"><span><b>PowerPoint</b><small>One slide per preset, with every screen and its measurements</small></span></label>
       <label class="fmt"><input type="radio" name="expFmt" value="png"><span><b>PNG sheet</b><small>Every preset of this layout on one image, one under the other</small></span></label>
-      <label class="fmt"><input type="radio" name="expFmt" value="pdf"><span><b>PDF summary</b><small>A cover listing every preset, then a page per preset with its PiPs in pixels. Opens a window to edit the wording, add notes and a logo</small></span></label>
+      <label class="fmt"><input type="radio" name="expFmt" value="pdf"><span><b>PDF summary</b><small>A cover listing every preset, then a page per preset with its PiPs in pixels. Opens a window to add notes and a logo</small></span></label>
     </div>
     <div id="optThumbsRow" style="display:flex;flex-direction:column;gap:4px">
       <div style="display:flex;align-items:center"><label class="chk"><input type="checkbox" id="optThumbs" checked> Screen thumbnails</label><button type="button" class="info" data-tip="Adds a picture of each screen, with its PiPs, to the preset columns on the Presets sheet. The PiP names stay as text under each picture." aria-label="About screen thumbnails">i</button></div>
@@ -4693,8 +4683,8 @@ function pipTable(P){
 }
 /* PDF summary of the presets: a cover listing every preset, then a page per preset (its picture, notes and PiP table),
    continued on more pages when the table is long, then any closing notes. White pages, written by the Screen Builder's PDF writer.
-   Exporting opens the Screen Builder's "Edit PDF" window first (the same one the spec pack and the content guide use): it changes the
-   wording, adds a cover note, closing notes, a note for each preset and a logo, and shows the pages. The window asks makePresetPdf
+   Exporting opens the Screen Builder's "Edit PDF" window first (the same one the spec pack and the content guide use): it
+   adds a cover note, closing notes, a note for each preset and a logo, and shows the pages. The window asks makePresetPdf
    for the pages: small ones for its preview, full size to save. */
 async function exportPresetPdf(){
   try{
@@ -4704,19 +4694,6 @@ async function exportPresetPdf(){
     const plural=(n,w)=>n+' '+w+(n===1?'':'s');
     X.open('presets',{
       title:'Edit the preset PDF', pdfTitle:()=>sheetTitle()+' presets', opener:'Export…',
-      words:[
-        {k:'title',label:'Cover title',def:()=>'Preset guide'},
-        {k:'sub',label:'Cover subtitle',def:()=>plural(S.presets.length,'preset')+' · '+plural(S.screens.length,'screen')},
-        {k:'hdr',label:'Page header (right side)',def:()=>sheetTitle()},
-        {k:'foot',label:'Footer',def:()=>'PixelPlanner'},
-        {k:'cont',label:'Added to a page title that continues',def:()=>'(continued)'},
-        {k:'notes_label',label:'Label before a preset\'s notes',def:()=>'Notes:'},
-        {k:'empty',label:'Message for a preset with no PiPs',def:()=>'No PiPs in this preset.'},
-        {k:'closing_h',label:'Heading of the closing notes page',def:()=>'Notes'},
-        {k:'th_num',label:'Cover column: number',def:()=>'#'},{k:'th_group',label:'Cover column: group',def:()=>'Group'},{k:'th_preset',label:'Cover column: preset',def:()=>'Preset'},
-        {k:'th_pips',label:'Cover column: PiPs',def:()=>'PiPs'},{k:'th_screens',label:'Cover column: screens used',def:()=>'Screens used'},{k:'th_notes',label:'Cover column: notes',def:()=>'Notes'},
-        {k:'th_pip',label:'Preset page column: PiP',def:()=>'PiP'},{k:'th_screen',label:'Preset page column: screen',def:()=>'Screen'},{k:'th_x',label:'Preset page column: X',def:()=>'X (px)'},
-        {k:'th_y',label:'Preset page column: Y',def:()=>'Y (px)'},{k:'th_size',label:'Preset page column: size',def:()=>'Size (px)'},{k:'th_pic',label:'Preset page column: picture',def:()=>'Picture'}],
       per:{head:'Note for each preset',hint:'Printed on that preset\'s page, under its picture. (A preset\'s own Notes field is printed too.)',items:S.presets.map((P,k)=>({id:P.id,label:presetNum(P,k)+' · '+(P.name||'Untitled')}))},
       page:{get:()=>S.pdfPage||'letter',set:v=>{S.pdfPage=v; touch();}},
       make:makePresetPdf,
@@ -4728,7 +4705,7 @@ async function exportPresetPdf(){
 }
 async function makePresetPdf(o){
   {
-    const X=parent.__ppPdx, cfg=X.cfg('presets'), Wd=cfg.w, NL=Wd('notes_label','Notes:')+' ';
+    const X=parent.__ppPdx, cfg=X.cfg('presets'), NL='Notes: ';
     const grp=S.presets.some(groupOf), gname=P=>(groupOf(P)||{}).name||'';   /* with groups: a Group column on the cover, the group on each page */
     const SIZES={letter:[792,612],tabloid:[1224,792],a4:[842,595],a3:[1191,842]}, [pw,ph]=SIZES[S.pdfPage]||SIZES.letter;
     const DPI=o.dpi||200, LW=k=>k*DPI/200, W=Math.round(pw/72*DPI), H=Math.round(ph/72*DPI), M=Math.round(DPI*0.45);
@@ -4739,8 +4716,8 @@ async function makePresetPdf(o){
     const cover=S.presets.map((P,k)=>{const used=[...new Set(P.pips.flatMap(p=>[p,mirrorRect(p)].filter(Boolean).flatMap(r=>screensFor(r).map(h=>sname(h.s)))))];
       return [presetNum(P,k),...(grp?[gname(P)||'—']:[]),P.name||'Untitled',String(P.pips.length),used.join(', ')||'—',(P.notes||'').replace(/\s+/g,' ').trim()||'—'];});
     const sc=document.createElement('canvas').getContext('2d'), NF=`500 ${fs*1.1}px ${F}`, NLH=fs*1.5, rowsOf=(t,w)=>X.rows(sc,t,NF,w,fs*1.2);
-    const logoH=X.band(cfg,null,0,0,W-2*M,DPI), introRows=rowsOf(cfg.intro,W-2*M), introH=introRows.length?X.rowsH(introRows,NLH)+DPI*0.15:0;   /* the logo and the cover note take room from the first cover page */
-    const perCover=Math.max(1,Math.floor((bottom-(top+DPI*0.9))/rowH)-1), firstCover=Math.max(1,Math.floor((bottom-(top+DPI*0.9)-logoH-introH)/rowH)-1), plan=[];
+    const introRows=rowsOf(cfg.intro,W-2*M), introH=introRows.length?X.rowsH(introRows,NLH)+DPI*0.15:0;   /* the cover note takes room from the first cover page */
+    const perCover=Math.max(1,Math.floor((bottom-(top+DPI*0.9))/rowH)-1), firstCover=Math.max(1,Math.floor((bottom-(top+DPI*0.9)-introH)/rowH)-1), plan=[];
     for(let i=0;i<Math.max(1,cover.length);){ const n=i?perCover:firstCover; plan.push({kind:'cover',rows:cover.slice(i,i+n),cont:i>0}); i+=n; }
     const picH=Math.min((H-top-M)*0.52,(W-2*M)*A.h/A.w), moreRows=Math.max(1,Math.floor((bottom-top-DPI*0.2)/rowH)-1);
     S.presets.forEach((P,k)=>{ const rows=pipTable(P), noteRows=rowsOf(cfg.note(P.id),W-2*M), noteH=noteRows.length?X.rowsH(noteRows,NLH)+DPI*0.1:0,
@@ -4762,22 +4739,22 @@ async function makePresetPdf(o){
     const draw=(pg,idx)=>{
       const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const c=cv.getContext('2d');
       c.fillStyle='#FFFFFF'; c.fillRect(0,0,W,H); c.textAlign='left'; c.textBaseline='alphabetic';
-      const heading=pg.kind==='cover'?Wd('title','Preset guide'):pg.kind==='notes'?Wd('closing_h','Notes'):`${presetNum(pg.P,pg.k)} · ${pg.P.name||'Untitled'}`;
-      c.fillStyle=pg.kind==='preset'?ACC:INK; c.font=`700 ${DPI*0.26}px ${F}`; c.fillText(heading+(pg.cont?' '+Wd('cont','(continued)'):''),M,M+DPI*0.22);
+      const heading=pg.kind==='cover'?'Preset guide':pg.kind==='notes'?'Notes':`${presetNum(pg.P,pg.k)} · ${pg.P.name||'Untitled'}`;
+      c.fillStyle=pg.kind==='preset'?ACC:INK; c.font=`700 ${DPI*0.26}px ${F}`; c.fillText(heading+(pg.cont?' '+'(continued)':''),M,M+DPI*0.22);
       c.fillStyle=MUTED; c.font=`500 ${DPI*0.12}px ${F}`;
-      c.fillText((pg.kind==='cover'?Wd('sub',`${S.presets.length} preset${S.presets.length===1?'':'s'} · ${S.screens.length} screen${S.screens.length===1?'':'s'}`):pg.kind==='notes'?'':`${gname(pg.P)?gname(pg.P)+' · ':''}${pg.P.pips.length} PiP${pg.P.pips.length===1?'':'s'}`).toUpperCase(),M,M+DPI*0.42);
-      const hl=pg.kind==='cover'?0:X.header(cfg,c,W-M,M,DPI);   /* a small logo in every page's header, if asked for */
-      c.textAlign='right'; c.font=`500 ${DPI*0.1}px ${MONO}`; c.fillText(Wd('hdr',title),W-M-hl,M+DPI*0.22); c.textAlign='left';
+      c.fillText((pg.kind==='cover'?`${S.presets.length} preset${S.presets.length===1?'':'s'} · ${S.screens.length} screen${S.screens.length===1?'':'s'}`:pg.kind==='notes'?'':`${gname(pg.P)?gname(pg.P)+' · ':''}${pg.P.pips.length} PiP${pg.P.pips.length===1?'':'s'}`).toUpperCase(),M,M+DPI*0.42);
+      const hl=X.header(cfg,c,W-M,top-DPI*0.1,DPI);   /* the logo, top right of every page */
+      c.textAlign='right'; c.font=`500 ${DPI*0.1}px ${MONO}`; c.fillText((title),W-M-hl,M+DPI*0.22); c.textAlign='left';
       c.strokeStyle=LINE; c.lineWidth=LW(3); c.beginPath(); c.moveTo(M,top-DPI*0.05); c.lineTo(W-M,top-DPI*0.05); c.stroke();
       const fy=H-M*0.7; c.beginPath(); c.moveTo(M,fy-DPI*0.16); c.lineTo(W-M,fy-DPI*0.16); c.stroke();
-      c.fillStyle=MUTED; c.font=`500 ${DPI*0.09}px ${MONO}`; c.fillText(date+' · '+Wd('foot','PixelPlanner'),M,fy); c.textAlign='right'; c.fillText(`Page ${idx+1} of ${plan.length}`,W-M,fy); c.textAlign='left';
+      c.fillStyle=MUTED; c.font=`500 ${DPI*0.09}px ${MONO}`; c.fillText(date+' · '+'PixelPlanner',M,fy); c.textAlign='right'; c.fillText(`Page ${idx+1} of ${plan.length}`,W-M,fy); c.textAlign='left';
       if(pg.kind==='notes'){ X.draw(c,pg.rows,M,top+DPI*0.2,NLH,NF,INK,ACC,NLH*0.72); }
       else if(pg.kind==='cover'){
         let y=top+DPI*0.15;
-        if(!pg.cont){ y+=X.band(cfg,c,M,y,W-2*M,DPI); c.fillStyle=INK; c.font=`700 ${DPI*0.36}px ${F}`; c.textBaseline='alphabetic'; c.fillText(title,M,y+DPI*0.36); y+=DPI*0.65;
+        if(!pg.cont){ c.fillStyle=INK; c.font=`700 ${DPI*0.36}px ${F}`; c.textBaseline='alphabetic'; c.fillText(title,M,y+DPI*0.36); y+=DPI*0.65;
           if(introRows.length) y=X.draw(c,introRows,M,y,NLH,NF,INK,ACC,NLH*0.72)+DPI*0.15; }
-        if(grp) table(c,y,[Wd('th_num','#'),Wd('th_group','Group'),Wd('th_preset','Preset'),Wd('th_pips','PiPs'),Wd('th_screens','Screens used'),Wd('th_notes','Notes')],pg.rows,[0.06,0.16,0.19,0.06,0.25,0.28]);
-        else table(c,y,[Wd('th_num','#'),Wd('th_preset','Preset'),Wd('th_pips','PiPs'),Wd('th_screens','Screens used'),Wd('th_notes','Notes')],pg.rows,[0.06,0.22,0.07,0.3,0.35]);
+        if(grp) table(c,y,['#','Group','Preset','PiPs','Screens used','Notes'],pg.rows,[0.06,0.16,0.19,0.06,0.25,0.28]);
+        else table(c,y,['#','Preset','PiPs','Screens used','Notes'],pg.rows,[0.06,0.22,0.07,0.3,0.35]);
       }else{
         let y=top+DPI*0.1;
         if(pg.pic){   /* the preset, dark on the white page */
@@ -4789,8 +4766,8 @@ async function makePresetPdf(o){
           if(notes){ c.fillStyle=MUTED; c.font=`500 ${fs}px ${F}`; c.textBaseline='middle'; let s=notes; while(s.length>1&&c.measureText(NL+s).width>W-2*M) s=s.slice(0,-1); c.fillText(NL+s+(s===notes?'':'…'),M,y+fs*.6); y+=fs*1.8; }
           if(pg.noteRows&&pg.noteRows.length) y=X.draw(c,pg.noteRows,M,y,NLH,NF,INK,ACC,NLH*0.72)+DPI*0.1;   /* this preset's own note */
         }
-        if(pg.rows.length) table(c,y,[Wd('th_pip','PiP'),Wd('th_screen','Screen'),Wd('th_x','X (px)'),Wd('th_y','Y (px)'),Wd('th_size','Size (px)'),Wd('th_pic','Picture')],pg.rows,[0.24,0.24,0.1,0.1,0.14,0.18]);
-        else{ c.fillStyle=MUTED; c.font=`500 ${fs}px ${F}`; c.textBaseline='middle'; c.fillText(Wd('empty','No PiPs in this preset.'),M,y+rowH/2); }
+        if(pg.rows.length) table(c,y,['PiP','Screen','X (px)','Y (px)','Size (px)','Picture'],pg.rows,[0.24,0.24,0.1,0.1,0.14,0.18]);
+        else{ c.fillStyle=MUTED; c.font=`500 ${fs}px ${F}`; c.textBaseline='middle'; c.fillText('No PiPs in this preset.',M,y+rowH/2); }
       }
       return {cv,w:pw,h:ph};
     };
@@ -5082,8 +5059,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.39.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.39';
+// (pixelplanner-v4.40.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.40';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -5482,22 +5459,21 @@ function sanitizeCG(o){
     ppt: o.ppt === 'custom' ? 'custom' : 'screens', pw: cgNum(o.pw, 16), ph: cgNum(o.ph, 9)};
 }
 
-// What each PDF can have edited before it is saved (see "Editable PDFs"): changed wording, a cover note, closing notes and
+// What each PDF can have edited before it is saved (see "Editable PDFs"): a cover note, closing notes and
 // a note for each layout or preset. The logo is shared by all three PDFs. Anything that isn't valid is dropped.
 function sanitizePdfx(o){
   o = o && typeof o === 'object' ? o : {};
   const str = (v, n) => typeof v === 'string' ? v.slice(0, n) : '';
   const one = p => {
     p = p && typeof p === 'object' ? p : {};
-    const words = {}, notes = {};
-    if (p.words && typeof p.words === 'object') for (const [k, v] of Object.entries(p.words).slice(0, 80)) if (/^[a-z0-9_]{1,30}$/i.test(k) && typeof v === 'string' && v.trim()) words[k] = v.slice(0, 300);
+    const notes = {};
     if (p.notes && typeof p.notes === 'object') for (const [k, v] of Object.entries(p.notes).slice(0, 400)) if (k.length <= 40 && typeof v === 'string' && v.trim()) notes[k] = v.slice(0, 2000);
-    return {words, intro: str(p.intro, 4000), closing: str(p.closing, 8000), notes};
+    return {intro: str(p.intro, 4000), closing: str(p.closing, 8000), notes};
   };
   const lg = o.logo && typeof o.logo === 'object' ? o.logo : null;
   const logo = lg && typeof lg.data === 'string' && lg.data.length < 600000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(lg.data)
     ? {data: lg.data, w: Math.max(1, Math.min(4000, Math.round(+lg.w) || 1)), h: Math.max(1, Math.min(4000, Math.round(+lg.h) || 1)),
-      size: ['s', 'm', 'l'].includes(lg.size) ? lg.size : 'm', pos: ['left', 'center', 'right'].includes(lg.pos) ? lg.pos : 'left', every: !!lg.every} : null;
+      size: ['s', 'm', 'l'].includes(lg.size) ? lg.size : 'm'} : null;
   return {spec: one(o.spec), presets: one(o.presets), cg: one(o.cg), logo};
 }
 
@@ -9529,14 +9505,14 @@ window.__ppWritePDF = writePDF; // the Preset Guide (same origin) builds its pre
 // One page: white, with a title bar, a picture fitted into the body, and a footer.
 /* ---------- Editable PDFs ---------- */
 // The spec pack, the Preset Guide's PDF summary and the content guide all open this "Edit PDF" window before they are saved. It
-// changes the wording, adds a cover note, closing notes and a note for each layout or preset, places a logo, and shows the pages as
+// adds a cover note, closing notes and a note for each layout or preset, places a logo, and shows the pages as
 // they will print. Each PDF hands the window an "api" and keeps drawing its own pages:
-//   title, pdfTitle(), words [{k, label, def()}], per {head, hint, items [{id, label}]} or null, page {get, set},
+//   title, pdfTitle(), per {head, hint, items [{id, label}]} or null, page {get, set},
 //   make({dpi}) -> {count, page(i)} (small pages for the preview, 200 dpi to save), status() -> {forText, warnings, disabled},
 //   deliver(blob), focus(), and for the content guide onOpen / onInput / onChange / onClick.
 // The settings live in S.pdfx (saved with the guide); the logo is shared by all three PDFs.
 const pdxS = () => S.pdfx || (S.pdfx = sanitizePdfx());
-const PDX_LOGO_H = {s: 0.4, m: 0.7, l: 1.05};   // how tall the logo is on a cover, in inches, at most
+const PDX_LOGO_H = {s: 0.28, m: 0.4, l: 0.5};   // how tall the logo is at the top right of every page, in inches, at most
 let pdxImg = {data: '', el: null};
 // Loads the logo's picture, so the page drawing (which can't wait) can use it.
 async function pdxPrep(){
@@ -9546,13 +9522,12 @@ async function pdxPrep(){
   const el = new Image(); el.src = lg.data;
   try { await el.decode(); pdxImg = {data: lg.data, el}; } catch (e) { pdxImg = {data: '', el: null}; }
 }
-// What a PDF reads from its settings: cfg.w(key, default) is a piece of wording, cfg.note(id) a layout's or preset's note.
+// What a PDF reads from its settings: cfg.note(id) is a layout's or preset's note, cfg.logo the logo (null if none).
 function pdxCfg(kind){
   const p = pdxS()[kind], lg = pdxS().logo;
   return {intro: p.intro.trim(), closing: p.closing.trim(),
-    w: (k, d) => (Object.prototype.hasOwnProperty.call(p.words, k) && p.words[k].trim()) || d,
     note: id => (Object.prototype.hasOwnProperty.call(p.notes, id) && p.notes[id].trim()) || '',
-    logo: lg && pdxImg.el && pdxImg.data === lg.data ? {img: pdxImg.el, w: lg.w, h: lg.h, size: lg.size, pos: lg.pos, every: lg.every} : null};
+    logo: lg && pdxImg.el && pdxImg.data === lg.data ? {img: pdxImg.el, w: lg.w, h: lg.h, size: lg.size} : null};
 }
 // Text split into lines that fit maxW, with the content guide's rules: a blank line starts a new paragraph, and a line starting
 // with -, • or * is a bullet. Each row is {t: the line, x: its indent, dot: starts a bullet, after: the gap under it, in lines}.
@@ -9602,22 +9577,16 @@ function pdxChunks(rows, lh, firstH, nextH){
   }
   out.push(cur); return out;
 }
-// The logo on a cover, in a band of its own. Returns the band's height (0 with no logo); with a canvas c it also draws it.
-function pdxLogoBand(cfg, c, x, y, w, dpi){
+// The logo at the top right of a page, sitting on the line `bottom` (the header's rule, a little above it). Returns the width it
+// takes, so the header text can move over; with no logo, 0. With a canvas c it also draws it.
+function pdxHeaderLogo(cfg, c, right, bottom, dpi){
   const lg = cfg.logo; if (!lg) return 0;
-  const hMax = PDX_LOGO_H[lg.size] * dpi, k = Math.min(hMax / lg.h, Math.min(w * .5, hMax * 4.5) / lg.w), dw = lg.w * k, dh = lg.h * k;
-  if (c){ c.imageSmoothingQuality = 'high'; c.drawImage(lg.img, x + (lg.pos === 'center' ? (w - dw) / 2 : lg.pos === 'right' ? w - dw : 0), y, dw, dh); }
-  return dh + dpi * .2;
-}
-// A small logo at the right end of a page header, when it is asked for on every page. Returns the width it takes.
-function pdxHeaderLogo(cfg, c, right, y, dpi){
-  const lg = cfg.logo; if (!lg || !lg.every) return 0;
-  const hMax = dpi * .34, k = Math.min(hMax / lg.h, dpi * 1.4 / lg.w), dw = lg.w * k, dh = lg.h * k;
-  if (c){ c.imageSmoothingQuality = 'high'; c.drawImage(lg.img, right - dw, y + (hMax - dh) / 2, dw, dh); }
+  const hMax = PDX_LOGO_H[lg.size] * dpi, k = Math.min(hMax / lg.h, dpi * 1.8 / lg.w), dw = lg.w * k, dh = lg.h * k;
+  if (c){ c.imageSmoothingQuality = 'high'; c.drawImage(lg.img, right - dw, bottom - dh, dw, dh); }
   return dw + dpi * .15;
 }
 // The Preset Guide (its own page inside this one) uses the same window and helpers.
-window.__ppPdx = {open: (kind, api) => pdxOpen(kind, api), cfg: pdxCfg, rows: pdxRows, rowsH: pdxRowsH, draw: pdxDrawRows, chunks: pdxChunks, band: pdxLogoBand, header: pdxHeaderLogo};
+window.__ppPdx = {open: (kind, api) => pdxOpen(kind, api), cfg: pdxCfg, rows: pdxRows, rowsH: pdxRowsH, draw: pdxDrawRows, chunks: pdxChunks, header: pdxHeaderLogo};
 
 let pdx = null;   // the open window: {kind, api, page, seq, timer}
 function pdxOpen(kind, api){
@@ -9626,7 +9595,6 @@ function pdxOpen(kind, api){
   if (api.per){ const keep = new Set(api.per.items.map(i => i.id)); for (const k of Object.keys(p.notes)) if (!keep.has(k)) delete p.notes[k]; }   // notes of layouts or presets that are gone
   $('#pdxTitle').textContent = api.title;
   document.querySelectorAll('#pdx [data-pdxkind]').forEach(e => { e.hidden = e.dataset.pdxkind !== kind; });
-  $('#pdxWords').innerHTML = api.words.map(w => `<label class="f">${esc(w.label)}<input data-pdxw="${esc(w.k)}" maxlength="300" autocomplete="off" spellcheck="true"></label>`).join('');
   $('#pdxSecPer').hidden = !api.per;
   if (api.per){
     $('#pdxPerH').textContent = api.per.head; $('#pdxPerHint').textContent = api.per.hint;
@@ -9634,7 +9602,6 @@ function pdxOpen(kind, api){
   }
   $('#pdxPage').value = api.page.get();
   $('#pdxIntro').value = p.intro; $('#pdxClosing').value = p.closing;
-  document.querySelectorAll('#pdxWords [data-pdxw]').forEach(i => { i.value = Object.prototype.hasOwnProperty.call(p.words, i.dataset.pdxw) ? p.words[i.dataset.pdxw] : ''; });
   document.querySelectorAll('#pdxPer [data-pdxn]').forEach(i => { i.value = Object.prototype.hasOwnProperty.call(p.notes, i.dataset.pdxn) ? p.notes[i.dataset.pdxn] : ''; });
   pdxLogoUI();
   if (api.onOpen) api.onOpen();
@@ -9654,7 +9621,6 @@ function pdxStatus(){
   $('#pdxFor').textContent = st.forText;
   $('#pdxWarn').innerHTML = st.warnings.map(w => `<p${w.bad ? ' class="bad"' : ''}>${esc(w.t)}</p>`).join('');
   $('#pdxSave').disabled = !!st.disabled || pdx.saving;
-  document.querySelectorAll('#pdxWords [data-pdxw]').forEach((el, i) => { el.placeholder = api.words[i].def(); });
 }
 // The preview redraws a moment after the last change. Only the page being looked at is drawn.
 function pdxSoon(ms = 300){ if (!pdx) return; clearTimeout(pdx.timer); pdx.timer = setTimeout(pdxRender, ms); }
@@ -9705,7 +9671,7 @@ async function pdxLoadLogo(file){
     }
     if (!out) throw new Error('too big');
     const old = pdxS().logo || {};
-    pdxS().logo = {data: out.data, w: out.w, h: out.h, size: old.size || 'm', pos: old.pos || 'left', every: !!old.every};
+    pdxS().logo = {data: out.data, w: out.w, h: out.h, size: old.size || 'm'};
     save(); pdxLogoUI(); pdxSoon(0);
   } catch (e) { toast('That picture couldn\'t be used as a logo. Choose a PNG, JPEG or WebP picture.'); }
   finally { URL.revokeObjectURL(url); }
@@ -9715,7 +9681,7 @@ function pdxLogoUI(){
   $('#pdxLogoThumb').hidden = !lg; if (lg) $('#pdxLogoThumb').src = lg.data;
   $('#pdxLogoOpts').hidden = !lg; $('#pdxLogoRemove').hidden = !lg;
   $('#pdxLogoPick').textContent = lg ? 'Change logo…' : 'Choose a logo…';
-  if (lg){ $('#pdxLogoSize').value = lg.size; $('#pdxLogoPos').value = lg.pos; $('#pdxLogoEvery').checked = lg.every; }
+  if (lg) $('#pdxLogoSize').value = lg.size;
 }
 $('#pdxSave').addEventListener('click', pdxSave);
 $('#pdxClose').addEventListener('click', pdxClose);
@@ -9731,7 +9697,6 @@ $('#pdx').addEventListener('input', e => {
   if (pdx.api.onInput && pdx.api.onInput(e)){}
   else if (t.id === 'pdxIntro') p.intro = t.value.slice(0, 4000);
   else if (t.id === 'pdxClosing') p.closing = t.value.slice(0, 8000);
-  else if (t.dataset.pdxw){ if (t.value.trim()) p.words[t.dataset.pdxw] = t.value.slice(0, 300); else delete p.words[t.dataset.pdxw]; }
   else if (t.dataset.pdxn){ if (t.value.trim()) p.notes[t.dataset.pdxn] = t.value.slice(0, 2000); else delete p.notes[t.dataset.pdxn]; }
   else return;
   save(); pdxStatus(); pdxSoon();
@@ -9741,8 +9706,6 @@ $('#pdx').addEventListener('change', e => {
   const t = e.target, lg = pdxS().logo;
   if (t.id === 'pdxPage') pdx.api.page.set(t.value);
   else if (t.id === 'pdxLogoSize' && lg) lg.size = t.value;
-  else if (t.id === 'pdxLogoPos' && lg) lg.pos = t.value;
-  else if (t.id === 'pdxLogoEvery' && lg) lg.every = t.checked;
   else if (!(pdx.api.onChange && pdx.api.onChange(e))) return;
   save(); pdxStatus(); pdxSoon(0);
 });
@@ -9750,7 +9713,6 @@ $('#pdx').addEventListener('click', e => {
   if (!pdx) return;
   const b = e.target.closest('button'); if (!b) return;
   if (b.id === 'pdxLogoRemove'){ pdxS().logo = null; pdxLogoUI(); }
-  else if (b.id === 'pdxWordsReset'){ pdxS()[pdx.kind].words = {}; document.querySelectorAll('#pdxWords [data-pdxw]').forEach(i => { i.value = ''; }); }
   else if (!(pdx.api.onClick && pdx.api.onClick(e))) return;
   save(); pdxStatus(); pdxSoon(0);
 });
@@ -9766,12 +9728,12 @@ function pdfPage(size, heading, sub, pic, pageNo, pageCount, o){
   c.fillStyle = INK; c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.font = `700 ${DPI * 0.26}px ${DISP}`;
   c.fillText(heading, M, M + DPI * 0.22);
   c.fillStyle = MUTED; c.font = `500 ${DPI * 0.12}px ${DISP}`; c.fillText(sub.toUpperCase(), M, M + DPI * 0.42);
-  const hl = o.cover ? 0 : pdxHeaderLogo(cfg, c, W - M, M, DPI);   // a small logo in every page's header, if asked for
-  c.textAlign = 'right'; c.font = `500 ${DPI * 0.1}px ${MONO}`; c.fillText(cfg.w('hdr', S.name || 'Untitled guide'), W - M - hl, M + DPI * 0.22);
+  const hl = pdxHeaderLogo(cfg, c, W - M, top - DPI * 0.05, DPI);   // the logo, top right of every page
+  c.textAlign = 'right'; c.font = `500 ${DPI * 0.1}px ${MONO}`; c.fillText((S.name || 'Untitled guide'), W - M - hl, M + DPI * 0.22);
   c.strokeStyle = LINE; c.lineWidth = LW(3); c.beginPath(); c.moveTo(M, top); c.lineTo(W - M, top); c.stroke();
   c.beginPath(); c.moveTo(M, fy - DPI * 0.16); c.lineTo(W - M, fy - DPI * 0.16); c.stroke();
   c.fillStyle = MUTED; c.font = `500 ${DPI * 0.09}px ${MONO}`; c.textAlign = 'left';
-  c.fillText(new Date().toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric'}) + ' · ' + cfg.w('foot', 'PixelPlanner'), M, fy);
+  c.fillText(new Date().toLocaleDateString(undefined, {year: 'numeric', month: 'short', day: 'numeric'}) + ' · ' + 'PixelPlanner', M, fy);
   c.textAlign = 'right'; c.fillText(`Page ${pageNo} of ${pageCount}`, W - M, fy);
   let py = top + DPI * 0.15;
   if (o.note && o.note.length) py = pdxDrawRows(c, o.note, M, py, DPI * 0.2, `500 ${DPI * 0.14}px ${BODY}`, INK, '#0A6C97', DPI * 0.2 * .72) + DPI * 0.1;   // this layout's note, above its picture
@@ -9807,26 +9769,26 @@ function specPic(e){
 }
 // The spec pack's pages: a cover, then for each layout its summary with its spec sheet and its canvas export, then any closing notes.
 async function specMake(o){
-  const dpi = o.dpi || 200, size = PAGES[S.exp.page] || PAGES.letter, cfg = pdxCfg('spec'), Wd = cfg.w, {M, top, fy, W} = pdfGeo(size, dpi), CW = W - 2 * M;
+  const dpi = o.dpi || 200, size = PAGES[S.exp.page] || PAGES.letter, cfg = pdxCfg('spec'), {M, top, fy, W} = pdfGeo(size, dpi), CW = W - 2 * M;
   const rows = [], list = [], BODY = '"Barlow", system-ui, sans-serif', INK = '#1A1F26', MUTED = '#5A6473', ACC = '#0A6C97';
   for (const l of S.layouts) withLayout(l.id, () => {
     rows.push(layoutSummary());
     if (!live().length) return;
     const nm = curLayout().name, L = canvasLayout(), k = Math.min(1, 4200 / L.W, 2600 / L.H);
-    list.push({id: l.id, which: 'draw', title: nm, sub: Wd('sub_draw', 'Layout summary and spec sheet'), note: cfg.note(l.id)});
-    list.push({id: l.id, which: 'canvas', title: nm, sub: `${Wd('sub_canvas', 'Canvas export')} · ${L.W} × ${L.H} px${k < 1 ? ' · shown reduced' : ''}`, note: ''});
+    list.push({id: l.id, which: 'draw', title: nm, sub: 'Layout summary and spec sheet', note: cfg.note(l.id)});
+    list.push({id: l.id, which: 'canvas', title: nm, sub: `${'Canvas export'} · ${L.W} × ${L.H} px${k < 1 ? ' · shown reduced' : ''}`, note: ''});
   });
   const sc = document.createElement('canvas').getContext('2d'), NF = `500 ${dpi * 0.14}px ${BODY}`, NLH = dpi * 0.2, rowsOf = t => pdxRows(sc, t, NF, CW, dpi * 0.2);
   const introRows = rowsOf(cfg.intro), endRoom = fy - dpi * 0.3 - (top + dpi * 0.2), endPages = cfg.closing ? pdxChunks(rowsOf(cfg.closing), NLH, endRoom, endRoom) : [];
   const count = 1 + list.length + endPages.length;
   const cover = () => {
-    const n = S.layouts.length, pg = pdfPage(size, Wd('title', 'Spec pack'), Wd('sub', `${n} layout${n === 1 ? '' : 's'} · units ${uLabel()}`), null, 1, count, {dpi, cfg, cover: true});
-    const {M, top, W, DPI, c} = pg.body, LINE = '#C9CFD8', MONO = '"JetBrains Mono", Consolas, monospace', lb = pdxLogoBand(cfg, c, M, top + DPI * 0.1, W - 2 * M, DPI);
+    const n = S.layouts.length, pg = pdfPage(size, 'Spec pack', `${n} layout${n === 1 ? '' : 's'} · units ${uLabel()}`, null, 1, count, {dpi, cfg, cover: true});
+    const {M, top, W, DPI, c} = pg.body, LINE = '#C9CFD8', MONO = '"JetBrains Mono", Consolas, monospace', lb = 0;
     c.textAlign = 'left'; c.fillStyle = INK; c.font = `700 ${DPI * 0.42}px "Barlow Semi Condensed", "Arial Narrow", sans-serif`;
     c.fillText(S.name || 'Untitled guide', M, top + DPI * 0.75 + lb);
     let ty = top + DPI * 1.15 + lb;
     if (introRows.length) ty = Math.max(ty, pdxDrawRows(c, introRows, M, top + DPI * 0.95 + lb, NLH, NF, INK, ACC, NLH * .72) + DPI * 0.2);   // the cover note
-    const head = [Wd('th_layout', 'Layout'), Wd('th_screens', 'Screens'), Wd('th_canvas', 'Content canvas'), Wd('th_span', 'Layout span'), Wd('th_ref', 'Reference density'), Wd('th_cab', 'LED cabinets')], keys = ['name', 'screens', 'canvas', 'span', 'ref', 'cabinets'];
+    const head = ['Layout', 'Screens', 'Content canvas', 'Layout span', 'Reference density', 'LED cabinets'], keys = ['name', 'screens', 'canvas', 'span', 'ref', 'cabinets'];
     const fs0 = DPI * 0.15;
     // Column widths measured in the fonts the cells are drawn in, then the whole table shrunk if it's too wide.
     const widths = f => head.map((h, i) => { c.font = `700 ${f * .85}px ${BODY}`; let m = c.measureText(h.toUpperCase()).width; c.font = `500 ${f}px ${i ? MONO : BODY}`; for (const r of rows) m = Math.max(m, c.measureText(String(r[keys[i]])).width); return m + f * 1.6; });
@@ -9841,14 +9803,14 @@ async function specMake(o){
     rows.forEach((r, i) => drawRow(keys.map(k => r[k]), ty + rowH * (i + 1), {fill: i % 2 ? '#F4F6F8' : null}));
     let y = ty + rowH * (rows.length + 1) + DPI * 0.4;
     c.textBaseline = 'alphabetic'; c.fillStyle = MUTED; c.font = `500 ${DPI * 0.12}px ${BODY}`;
-    const contents = [Wd('contents_h', 'What\'s inside:')].concat(list.map((p, i) => `Page ${i + 2} · ${p.title} · ${p.sub}`), endPages.length ? [`Page ${list.length + 2} · ${Wd('closing_h', 'Notes')}`] : []);
+    const contents = [('What\'s inside:')].concat(list.map((p, i) => `Page ${i + 2} · ${p.title} · ${p.sub}`), endPages.length ? [`Page ${list.length + 2} · ${'Notes'}`] : []);
     for (const t of contents){ if (y > pg.body.fy - DPI * 0.4) break; c.fillText(t, M, y); y += DPI * 0.2; }
     return pg;
   };
   const page = async i => {
     if (i === 0) return cover();
     if (i <= list.length){ const e = list[i - 1]; return pdfPage(size, e.title, e.sub, specPic(e), i + 1, count, {dpi, cfg, note: e.note ? rowsOf(e.note) : null}); }
-    const pg = pdfPage(size, Wd('closing_h', 'Notes'), '', null, i + 1, count, {dpi, cfg});
+    const pg = pdfPage(size, 'Notes', '', null, i + 1, count, {dpi, cfg});
     pdxDrawRows(pg.body.c, endPages[i - 1 - list.length], M, top + dpi * 0.2, NLH, NF, INK, ACC, NLH * .72);
     return pg;
   };
@@ -9858,18 +9820,6 @@ function specApi(){
   const n = S.layouts.length;
   return {
     title: 'Edit the spec pack PDF', pdfTitle: () => `${S.name} spec pack`,
-    words: [
-      {k: 'title', label: 'Cover title', def: () => 'Spec pack'},
-      {k: 'sub', label: 'Cover subtitle', def: () => `${n} layout${n === 1 ? '' : 's'} · units ${uLabel()}`},
-      {k: 'hdr', label: 'Page header (right side)', def: () => S.name || 'Untitled guide'},
-      {k: 'foot', label: 'Footer', def: () => 'PixelPlanner'},
-      {k: 'contents_h', label: 'Heading of the contents list', def: () => 'What\'s inside:'},
-      {k: 'sub_draw', label: 'Subtitle of a layout summary page', def: () => 'Layout summary and spec sheet'},
-      {k: 'sub_canvas', label: 'Subtitle of a canvas page', def: () => 'Canvas export'},
-      {k: 'closing_h', label: 'Heading of the closing notes page', def: () => 'Notes'},
-      {k: 'th_layout', label: 'Cover column: layout', def: () => 'Layout'}, {k: 'th_screens', label: 'Cover column: screens', def: () => 'Screens'},
-      {k: 'th_canvas', label: 'Cover column: content canvas', def: () => 'Content canvas'}, {k: 'th_span', label: 'Cover column: layout span', def: () => 'Layout span'},
-      {k: 'th_ref', label: 'Cover column: reference density', def: () => 'Reference density'}, {k: 'th_cab', label: 'Cover column: LED cabinets', def: () => 'LED cabinets'}],
     per: {head: 'Note for each layout', hint: 'Printed above the picture on that layout\'s summary page. Layouts with no screens have no pages.', items: S.layouts.map(l => ({id: l.id, label: l.name}))},
     page: {get: () => PAGES[S.exp.page] ? S.exp.page : 'letter', set: v => { S.exp.page = v; $('#pdfSize').value = v; }},
     make: specMake,
@@ -9964,7 +9914,7 @@ function cgSlide(w, h){
 // The pages, portrait, drawn on canvases at 200 dpi like the spec pack.
 function cgPages(x){
   const base = PAGES[S.exp.page] || PAGES.letter, pw = Math.min(base.w, base.h), ph = Math.max(base.w, base.h);
-  const DPI = x.dpi || 200, cfg = pdxCfg('cg'), Wd = cfg.w, pt = v => v / 72 * DPI, W = Math.round(pw / 72 * DPI), H = Math.round(ph / 72 * DPI), M = Math.round(pt(54));
+  const DPI = x.dpi || 200, cfg = pdxCfg('cg'), pt = v => v / 72 * DPI, W = Math.round(pw / 72 * DPI), H = Math.round(ph / 72 * DPI), M = Math.round(pt(54));
   const INK = '#1A1F26', MUTED = '#5A6473', LINE = '#D3D9E1', ACC = '#0A6C97', SOFT = '#EEF5F9', ZEBRA = '#F5F7F9';
   const DISP = '"Barlow Semi Condensed", "Arial Narrow", sans-serif', BODY = '"Barlow", system-ui, sans-serif';
   const BF = `400 ${pt(10.5)}px ${BODY}`, LEAD = pt(15.5), top = M + pt(22), bottom = H - M - pt(10), CW = W - 2 * M;
@@ -9976,8 +9926,8 @@ function cgPages(x){
     pages.push({cv, w: pw, h: ph, c});
     if (pages.length > 1){
       c.font = `600 ${pt(8.5)}px ${DISP}`; c.fillStyle = MUTED; c.fillText(x.event.toUpperCase(), M, M);
-      const hl = pdxHeaderLogo(cfg, c, W - M, M - pt(30), DPI);   // a small logo in every page's header, if asked for
-      c.textAlign = 'right'; c.fillText(Wd('label', 'Content guide').toUpperCase(), W - M - hl, M); c.textAlign = 'left';
+      const hl = pdxHeaderLogo(cfg, c, W - M, M + pt(3), DPI);   // the logo, top right of every page
+      c.textAlign = 'right'; c.fillText('Content guide'.toUpperCase(), W - M - hl, M); c.textAlign = 'left';
       c.strokeStyle = LINE; c.lineWidth = pt(.7); c.beginPath(); c.moveTo(M, M + pt(7)); c.lineTo(W - M, M + pt(7)); c.stroke();
     }
     y = top;
@@ -10073,8 +10023,8 @@ function cgPages(x){
   // First page: title and the key facts at a glance.
   page();
   c.fillStyle = ACC; c.fillRect(0, 0, W, pt(9));
-  y += pdxLogoBand(cfg, c, M, y, CW, DPI);
-  c.font = `700 ${pt(11)}px ${DISP}`; c.fillStyle = ACC; c.fillText(Wd('label', 'Content guide').toUpperCase(), M, y + pt(6)); y += pt(14);
+  pdxHeaderLogo(cfg, c, W - M, M + pt(3), DPI);   // the logo, top right of the first page too
+  c.font = `700 ${pt(11)}px ${DISP}`; c.fillStyle = ACC; c.fillText('Content guide'.toUpperCase(), M, y + pt(6)); y += pt(14);
   const TF = `700 ${pt(30)}px ${DISP}`;
   for (const l of wrap(x.event, TF, CW)){ c.font = TF; c.fillStyle = INK; c.fillText(l, M, y + pt(28)); y += pt(34); }
   c.font = `500 ${pt(11)}px ${BODY}`; c.fillStyle = MUTED; c.fillText((S.layouts.length > 1 ? curLayout().name + ' · ' : '') + date, M, y + pt(14)); y += pt(32);
@@ -10083,12 +10033,12 @@ function cgPages(x){
     .concat(x.due ? [['Files due', x.due]] : [], x.contact ? [['Contact', x.contact]] : []));
 
   if (cfg.intro) textBlock(cfg.intro);   // the cover note
-  if (on('intro')){ heading(Wd('h_intro', 'About this guide')); textBlock(cgText('intro', x)); }
+  if (on('intro')){ heading('About this guide'); textBlock(cgText('intro', x)); }
   if (on('screens')){
-    heading(Wd('h_screens', 'Screens and sizes')); textBlock(cgText('screens', x));
+    heading('Screens and sizes'); textBlock(cgText('screens', x));
     if (x.canvas){
       const items = x.sc.map(s => x.L.items.find(i => i.s === s)).filter(Boolean);
-      table([Wd('th_screen', 'Screen'), Wd('th_size', 'Size in pixels'), Wd('th_pos', 'Position on canvas (X, Y)'), Wd('th_aspect', 'Aspect ratio'), Wd('th_phys', 'Physical size')],
+      table(['Screen', 'Size in pixels', 'Position on canvas (X, Y)', 'Aspect ratio', 'Physical size'],
         items.map(i => [i.s.label || 'Screen', `${i.w} × ${i.h}`, `${i.x}, ${i.y}`, aspect(i.w, i.h), phys(i.s)]).concat([['Full canvas', `${x.L.W} × ${x.L.H}`, '0, 0', aspect(x.L.W, x.L.H), '']]));
       const L = x.L, gc = cgMemoGet('g' + S.cur + x.canvas, () => {
         const k = Math.min(1, 4200 / L.W, 2600 / L.H), gc = document.createElement('canvas');
@@ -10097,7 +10047,7 @@ function cgPages(x){
         return gc;
       });
       picture(gc, `The canvas, ${L.W} × ${L.H} pixels. Each labeled area is a screen: build that screen's content inside its area. Anything between the screens won't be seen.`);
-    } else table([Wd('th_screen', 'Screen'), Wd('th_size', 'Size in pixels'), Wd('th_aspect', 'Aspect ratio'), Wd('th_phys', 'Physical size')], x.sc.map(s => [s.label || 'Screen', `${s.rw} × ${s.rh}`, aspect(s.rw, s.rh), phys(s)]));
+    } else table(['Screen', 'Size in pixels', 'Aspect ratio', 'Physical size'], x.sc.map(s => [s.label || 'Screen', `${s.rw} × ${s.rh}`, aspect(s.rw, s.rh), phys(s)]));
     // How the screens look in the room. Layout notes are left out: they're usually for the crew.
     const lv = cgMemoGet('v' + S.cur + x.canvas, () => {
       const was = S.exp.notes; S.exp.notes = false;
@@ -10106,7 +10056,7 @@ function cgPages(x){
     picture(lv, 'How the screens are arranged, to scale, as seen from the audience.');
   }
   if (on('video')){
-    heading(Wd('h_video', 'Video files'));
+    heading('Video files');
     const sizeNote = x.canvas ? `${x.L.W} × ${x.L.H} pixels (the full canvas)` : 'Each screen\'s own size, listed under Screens and sizes';
     const per = x.canvas ? '' : ` for the largest screen (${x.big.w} × ${x.big.h})`;
     facts([['Codec', x.codec.box], ['Frame rate', `${x.fps} frames per second`], ['Size', sizeNote]]
@@ -10116,21 +10066,21 @@ function cgPages(x){
     textBlock(cgText('video', x));
   }
   if (on('ppt')){
-    heading(Wd('h_ppt', 'PowerPoint')); textBlock(cgText('ppt', x));
+    heading('PowerPoint'); textBlock(cgText('ppt', x));
     if (x.ppt === 'custom' && x.slide) facts([['Slide shape', cgRatio(x.slide)], ['Slide size to use', cgSlide(x.slide.w, x.slide.h)]]
       .concat(x.slide.px ? [['Size in pixels', `${x.slide.w} × ${x.slide.h}, if you export slides as pictures or video`]] : []));
-    else table([Wd('th_screen', 'Screen'), Wd('th_size', 'Size in pixels'), Wd('th_aspect', 'Aspect ratio'), Wd('th_slide', 'Slide size to use')],
+    else table(['Screen', 'Size in pixels', 'Aspect ratio', 'Slide size to use'],
       x.sc.map(s => { const c = x.canvas ? content(s) : {w: s.rw, h: s.rh}; return [s.label || 'Screen', `${c.w} × ${c.h}`, aspect(c.w, c.h), cgSlide(c.w, c.h)]; })
         .concat(x.canvas ? [['Full canvas', `${x.L.W} × ${x.L.H}`, aspect(x.L.W, x.L.H), cgSlide(x.L.W, x.L.H)]] : []));
   }
-  if (on('tips')){ heading(Wd('h_tips', 'Tips for great-looking content')); textBlock(cgText('tips', x)); }
-  if (on('send')){ heading(Wd('h_send', 'Sending your files')); textBlock(cgText('send', x)); }
-  if (cfg.closing){ heading(Wd('closing_h', 'Notes')); textBlock(cfg.closing); }   // the closing notes
+  if (on('tips')){ heading('Tips for great-looking content'); textBlock(cgText('tips', x)); }
+  if (on('send')){ heading('Sending your files'); textBlock(cgText('send', x)); }
+  if (cfg.closing){ heading('Notes'); textBlock(cfg.closing); }   // the closing notes
 
   // Footer with page numbers, once the page count is known.
   pages.forEach((p, i) => {
     const q = p.c; q.font = `500 ${pt(8)}px ${BODY}`; q.fillStyle = MUTED;
-    q.textAlign = 'left'; q.fillText(`${x.event} · ${Wd('foot', 'Content guide')} · ${date}`, M, H - M + pt(16));
+    q.textAlign = 'left'; q.fillText(`${x.event} · ${'Content guide'} · ${date}`, M, H - M + pt(16));
     q.textAlign = 'right'; q.fillText(`Page ${i + 1} of ${pages.length}`, W - M, H - M + pt(16));
     delete p.c;
   });
@@ -10194,15 +10144,8 @@ function cgClick(e){
   delete cgS().text[b.dataset.cgreset]; return true;
 }
 function cgApi(){
-  const D = {h_intro: 'About this guide', h_screens: 'Screens and sizes', h_video: 'Video files', h_ppt: 'PowerPoint', h_tips: 'Tips for great-looking content', h_send: 'Sending your files'};
-  const word = (k, label, d) => ({k, label, def: () => d});
   return {
     title: 'Edit the content guide', pdfTitle: () => `${cgCtx().event} content guide`,
-    words: [word('label', 'Label on the first page and page headers', 'Content guide'), word('foot', 'Footer', 'Content guide'), word('closing_h', 'Heading of the closing notes', 'Notes'),
-      word('h_intro', 'Heading: about this guide', D.h_intro), word('h_screens', 'Heading: screens and sizes', D.h_screens), word('h_video', 'Heading: video files', D.h_video),
-      word('h_ppt', 'Heading: PowerPoint', D.h_ppt), word('h_tips', 'Heading: tips', D.h_tips), word('h_send', 'Heading: sending your files', D.h_send),
-      word('th_screen', 'Table column: screen', 'Screen'), word('th_size', 'Table column: size in pixels', 'Size in pixels'), word('th_pos', 'Table column: position on canvas', 'Position on canvas (X, Y)'),
-      word('th_aspect', 'Table column: aspect ratio', 'Aspect ratio'), word('th_phys', 'Table column: physical size', 'Physical size'), word('th_slide', 'Table column: slide size to use', 'Slide size to use')],
     per: null,
     page: {get: () => PAGES[S.exp.page] ? S.exp.page : 'letter', set: v => { S.exp.page = v; $('#pdfSize').value = v; }},
     make: cgMake, status: cgStatus, onOpen: cgFill, onInput: cgInput, onChange: cgChange, onClick: cgClick,
