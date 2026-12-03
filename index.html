@@ -559,6 +559,17 @@ td.acc{color:var(--accent)}
 .cgb-facts dt{font-size:10px;text-transform:uppercase;color:#5A6473;font-weight:700;padding-top:2px}.cgb-facts dd{margin:0}
 .cgb-pic canvas{max-width:100%;height:auto;display:block;margin:4px auto;border:1px solid #d3d9e1}
 .cgb-pb{border-top:2px dashed #9fb3c0;color:#6b7684;font-size:12px;text-align:center;padding-top:4px}
+.cgtpl{display:grid;gap:8px;margin:2px 0 6px}
+.cgtpl-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cgtpl-panel{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+.cgtpl-item{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}.cgtpl-item:first-child{border-top:0}
+.cgtpl-n{flex:1 1 160px;font-weight:600;font-size:14px}.cgtpl-n em{font-weight:400;font-style:normal;color:var(--muted);font-size:12px}
+.cgask{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--accent);border-radius:8px;background:var(--accent-soft);font-size:14px}
+.cgask span{flex:1 1 240px}
+.cgb-img img{display:block;margin:4px auto;max-width:100%;border:1px solid #d3d9e1}
+.cgb-imgrow{display:flex;gap:6px;justify-content:center}
+.cgb-cap{flex:1 1 auto;max-width:420px;border:1px solid #c9d6df;border-radius:5px;padding:4px 8px;font:12px var(--f-body);color:#1A1F26;background:#fff}
+.cgb-imgrow select{border:1px solid #c9d6df;border-radius:5px;padding:4px 6px;font:12px var(--f-body);color:#1A1F26;background:#fff}
 .cgmenu{position:fixed;z-index:80;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px;display:grid;min-width:220px;box-shadow:0 6px 24px rgba(0,0,0,.45)}
 .cgmenu button{text-align:left;background:none;border:0;color:var(--ink);padding:6px 10px;border-radius:5px;font:13px var(--f-body);cursor:pointer}
 .cgmenu button:hover{background:var(--accent-soft)}.cgm-h{padding:6px 10px 2px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
@@ -961,7 +972,7 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
 <ul><li>Uses the screens from the Screen Builder. Each Screen Builder layout has its own presets, so changes in one layout don't affect another.</li><li>Build presets of PiPs on each screen, with mirroring and aspect ratio lock. <strong>+ New</strong> and <strong>Duplicate</strong> ask for the preset's name; leave it blank for "Preset" and its number.</li><li>Quick layouts: right-click a screen and choose <strong>Create… → Quick layout</strong> to fill it with PiPs (full screen, halves, thirds, 2 × 2, 3 × 3, one large + two small, corner inset), cut on whole pixels.</li><li><strong>Fill a screen</strong>: right-click a PiP and choose <strong>Fill screen</strong> to make it cover the whole screen it is on, whatever its shape. The PiP stays on the same layer.</li><li><strong>Backgrounds</strong>: right-click a PiP and choose <strong>Make background</strong> to fill its screen and send it to the back, behind every other PiP. <strong>Make all backgrounds</strong> fills every screen with it (one copy per screen), all at the back, in the preset you're on. Right-click a PiP in the <strong>PiP library</strong> for <strong>Make all backgrounds</strong> too. A PiP of the same name that already fills a screen is reused rather than doubled.</li><li>Shift- or Ctrl-click to pick several PiPs, then move them together or line them up, space them out and match their sizes. Snap lines show what a PiP snaps to.</li><li><strong>Preset groups</strong>: put presets in named groups, such as <em>Keynote presets</em> or <em>Dinner presets</em>. <strong>+ Group</strong> makes a group with the selected preset in it; type its name. Drag presets into or out of a group (or right-click a preset and choose <strong>Move to…</strong> or <strong>Take out of…</strong>), drag a group's header to move the whole group, click its arrow to hide or show its presets, double-click its name to rename it, and click <strong>×</strong> to remove the group (its presets stay). <strong>+ New</strong> adds to the same group as the last preset you made (or to no group, if that one isn't in a group), and <strong>Duplicate</strong> adds the copy to the group of the preset it copies. Groups show in the Excel export (a Group column), the PNG sheet (a heading above each group), the PDF summary (a Group column on the cover, and the group on each preset's page) and in PowerPoint, where the Export window lets you add a title slide for each group, the group's name after each preset's name, or both.</li>
 <li>Deleting a screen (the <strong>Delete</strong> key, its right-click menu or <strong>Remove screen</strong>) asks first, since every preset uses it. Undo brings it back.</li><li><strong>Page Up / Page Down</strong> step through presets.</li><li>Size a PiP by exact resolution or percentage of its screen, and see or set its X, Y position in that screen's own pixels.</li><li><strong>Ruler</strong> (or press <strong>M</strong>): drag on the layout to measure a distance in the screen's own pixels: its length, how far across and down, and where each end sits on the screen. Ends snap to screen, PiP and object edges, centres and other rulers (choose which under <strong>Snap ruler ends to</strong> in the inspector); hold Shift for a straight line. A zoom loupe beside the pointer magnifies the spot where each end lands and shows its X, Y in the screen's pixels. Placed rulers stay in the preset and PiPs snap to their ends. An end that snaps to a PiP, screen or object stays attached to it (a small ring shows this): move or resize that PiP or screen and the ruler follows, growing or shrinking to keep measuring. <strong>Lock</strong> a ruler (in the inspector or its right-click menu) to keep it exactly where it is. To set an exact size, type its <strong>Length</strong>, <strong>Across</strong> or <strong>Down</strong> in pixels in the inspector: it grows from left to right, then top to bottom. Click a ruler to move it, drag its ends, nudge it with the arrow keys or delete it. Each preset has its own rulers (Duplicate copies them). Tick <strong>Include ruler measurements</strong> in the Export window to draw them, with their readings, on the Excel thumbnails, PowerPoint slides, PNG sheet and PDF pages.</li><li><strong>Picture library</strong>: add pictures (or drop image files) and put them in PiPs, shared by every preset. Fill, fit or stretch each one, and choose per PiP type (all PiPs with the same name) whether the name shows on the picture. Pictures are shrunk to at most 1920 px, kept in your browser, saved inside the show file, and shown in the PowerPoint and Excel exports.</li><li>Works with touch: pinch to zoom, drag to scroll, double-tap the background to fit, press and hold for the menu.</li><li><strong>Export</strong> (at the top of the page, while you're in the Preset Guide) lets you choose: Excel, PowerPoint, a PNG sheet with every preset of the layout one under the other, or a PDF summary (which opens the Edit PDF window first): a cover listing every preset (PiPs, screens used, notes), then a page per preset with its picture, notes and a table of its PiPs in each screen's pixels. On the PowerPoint slides, a long PiP list spreads over up to three columns, and the layout picture gets a little shorter when it needs the room, so the text always stays on the slide.</li></ul>
 <h3>Exports</h3>
-<ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack (opens the <strong>Edit PDF</strong> window first, see below), PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. <strong>Edit the guide</strong> like a document: click any text to change it, hover a block to move it up or down, delete it, copy it or add a heading, text or page break below it, and use <strong>Put back something you deleted</strong> in the Add menu to bring a deleted block back. The tables and pictures are made from your layout, so they stay correct; you can move or delete them. Text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. <strong>Page preview</strong> shows how the pages will print; <strong>Reset the whole guide</strong> goes back to the standard order and text. The guide warns you about sizes H.264 can't handle.</li><li><strong>Edit PDF window</strong>: the spec pack, the preset PDF summary and the content guide all open the same window before they are saved, with a preview of the pages on the right that updates as you type. On the spec pack and the preset PDF, <strong>Cover note</strong> is printed under the title on the first page, and <strong>Closing notes</strong> on a page at the end (start a line with - for a bullet point; leave a box empty to leave it out). The spec pack has a <strong>note for each layout</strong> and the preset PDF a <strong>note for each preset</strong>, printed above the picture on that page. <strong>Logo</strong>: choose a PNG, JPEG or WebP picture and pick its size; it is placed at the top right of every page. One logo is shared by all three PDFs; it is shrunk to a small size and saved inside the guide file. Everything you type is saved with the guide.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
+<ul><li>Canvas export PNG at exact pixel size, layout snapshot, layout summary and test patterns.</li><li>PDF spec pack (opens the <strong>Edit PDF</strong> window first, see below), PowerPoint template, layered PSD and SVG.</li><li><strong>Client content guide</strong> (Export tab → <strong>Content guide creator…</strong>): a plain-language PDF for the client's content team, for the layout you're on. It lists every screen's size in pixels: with one file for the full canvas, at its content resolution (its area on the canvas, never its native resolution, so clients aren't confused) and its place on the canvas; with a file per screen, at the screen's own native resolution, with no canvas shown, the video format to send, PowerPoint slide sizes and setup, tips for great-looking content, and how to send files. Choose the video codec (ProRes 422, NotchLC, DXV or H.264), the frame rate, and whether to deliver one file for the full canvas or a file per screen, and add the event name, a contact and a due date. For PowerPoint, list a slide size for each screen, choose one slide shape for every slide (a ratio like 3 : 1 or a pixel size, for slides that play in a PiP on a wide canvas), or leave PowerPoint out. <strong>Edit the guide</strong> like a document: click any text to change it, hover a block to move it up or down, delete it, copy it or add a heading, text or page break below it, and use <strong>Put back something you deleted</strong> in the Add menu to bring a deleted block back. The tables and pictures are made from your layout, so they stay correct; you can move or delete them. Text you haven't changed follows your settings, and <strong>Reset text</strong> brings back the default. <strong>Page preview</strong> shows how the pages will print; <strong>Reset the whole guide</strong> goes back to the standard order and text. <strong>Pictures</strong>: Add below → <strong>Picture…</strong> puts one of your pictures (a logo, a sample slide, a map) in the guide; pick its size and type a caption, or use <strong>Replace picture</strong>. Pictures are shrunk to a small size and saved inside the guide file. <strong>Templates</strong>: <strong>Save as template…</strong> keeps this guide's order, text, headings and pictures (not the event name, contact, due date or video settings) in this browser, ready for your next show; under <strong>Templates…</strong> you can <strong>Use</strong> one, mark it <strong>Use for new guides</strong> (a guide you haven't changed yet then starts from it), <strong>Download</strong> it as a file, or <strong>Open a template file…</strong> to bring one in from another browser or computer. Resetting the app erases the saved templates, so download the ones you want to keep. The guide warns you about sizes H.264 can't handle.</li><li><strong>Edit PDF window</strong>: the spec pack, the preset PDF summary and the content guide all open the same window before they are saved, with a preview of the pages on the right that updates as you type. On the spec pack and the preset PDF, <strong>Cover note</strong> is printed under the title on the first page, and <strong>Closing notes</strong> on a page at the end (start a line with - for a bullet point; leave a box empty to leave it out). The spec pack has a <strong>note for each layout</strong> and the preset PDF a <strong>note for each preset</strong>, printed above the picture on that page. <strong>Logo</strong>: choose a PNG, JPEG or WebP picture and pick its size; it is placed at the top right of every page. One logo is shared by all three PDFs; it is shrunk to a small size and saved inside the guide file. Everything you type is saved with the guide.</li><li>Spec sheet as CSV.</li><li>Switcher planning <code>.xml</code> (screens, layers and auxes).</li><li><strong>Advanced → EDID (experimental):</strong> an EDID <code>.bin</code> for a screen, with connector, refresh rate, CVT blanking and a split across outputs. Check results on your hardware before you rely on them.</li></ul>
 <h2>Using it</h2>
 <ol><li>You start with a blank layout. The first time, a welcome box offers to load an example layout instead (it's also in <strong>Options → Load example</strong>): an LED wall standing on its ground support on the ground line, with a projection screen each side. Add your screens on the left.</li><li>Arrange them on the layout, then switch to <strong>Preset Guide</strong> to plan PiPs.</li><li>Use the <strong>Export</strong> tab under the layout for files, and <strong>Save</strong> at the top to keep your show as a file on your computer.</li></ol>
 <p>Hover over (or tap) a circled <strong>i</strong> to see what a section does. The <strong>?</strong> at the top right opens Help: a quick start and a searchable reference made from this README. Press the <strong>?</strong> key for the keyboard shortcuts. The gear (<strong>Options</strong>) in the top bar holds the settings: <strong>Theme</strong> (Dark, the default; Light; or System, which follows your computer; on bohtools.com it's one setting for the whole site, shared with the homepage and the other tools), <strong>Layout text size</strong> to make the labels on both layouts smaller or larger, and the Screen Builder's <strong>Layout view</strong> switches (ground line, all dimensions, rulers, lock objects to canvas center).</p>
@@ -1061,6 +1072,21 @@ button,select,label,summary{touch-action:manipulation} /* no tap delay or double
         </div>
         <div id="pdxPaneEdit" hidden>
           <p class="hint">Click any text to edit it. Hover a block to move it up or down, delete it or add something below it. The tables and pictures are made from your layout, so they stay correct; you can move or delete them.</p>
+          <div class="cgtpl">
+            <div class="cgtpl-row"><button class="btn cg-sm" type="button" id="cgTplSave">Save as template…</button><button class="btn cg-sm" type="button" id="cgTplUse">Templates…</button></div>
+            <div id="cgTplSavePanel" class="cgtpl-panel" hidden>
+              <label class="f">Template name<input id="cgTplName" maxlength="60" autocomplete="off" placeholder="For example, Standard content guide"></label>
+              <p class="hint">Keeps this guide's order, text, headings and pictures (not the event name, contact, due date or video settings), so you can start another show from it.</p>
+              <div class="cgtpl-row"><button class="btn primary cg-sm" type="button" id="cgTplSaveGo">Save in this browser</button><button class="btn cg-sm" type="button" id="cgTplSaveFile">Download as a file</button><button class="btn cg-sm" type="button" id="cgTplSaveNo">Cancel</button></div>
+            </div>
+            <div id="cgTplUsePanel" class="cgtpl-panel" hidden>
+              <div id="cgTplItems"></div>
+              <div class="cgtpl-row"><button class="btn cg-sm" type="button" id="cgTplOpen">Open a template file…</button><button class="btn cg-sm" type="button" id="cgTplUseNo">Close</button></div>
+              <input type="file" id="cgTplFile" accept=".json,application/json" hidden>
+            </div>
+            <div id="cgAsk" class="cgask" role="alertdialog" hidden><span id="cgAskMsg"></span><button class="btn primary cg-sm" type="button" id="cgAskOk">Yes</button><button class="btn cg-sm" type="button" id="cgAskNo">Cancel</button></div>
+          </div>
+          <input type="file" id="cgImgFile" accept="image/*" hidden>
           <div id="cgDoc" class="cgdoc"></div>
           <div id="cgAddMenu" class="cgmenu" hidden></div>
         </div>
@@ -5102,8 +5128,8 @@ picTx('readonly',st=>st.getAll()).then(list=>{
 (() => {
 const $ = s => document.querySelector(s);
 // App version: shown in the header and written into saved .json files. The HTML file sent out is named with it too
-// (pixelplanner-v4.41.html). Bump it with every release, together with VERSION in sw.js.
-const APP_VERSION = '4.41';
+// (pixelplanner-v4.42.html). Bump it with every release, together with VERSION in sw.js.
+const APP_VERSION = '4.42';
 $('#appVer').textContent = 'v' + APP_VERSION;
 // Installable app: the service worker (sw.js) keeps a copy of PixelPlanner, its fonts and its export libraries so it can
 // be installed from the browser and opens without internet. It only runs from a web server, not a file opened directly.
@@ -5497,7 +5523,7 @@ function sanitizeCGBlocks(list){
     if (!b || typeof b !== 'object') continue;
     const t = b.t, k = b.k;
     const ok = t === 'h' || t === 'txt' ? keys.includes(k) : t === 'facts' ? k === 'video' : t === 'tbl' ? k === 'screens' || k === 'ppt'
-      : t === 'pic' ? k === 'canvas' || k === 'view' : t === 'uh' || t === 'ut' || t === 'pb';
+      : t === 'pic' ? k === 'canvas' || k === 'view' : t === 'img' ? typeof k === 'string' && k.length > 0 && k.length <= 40 : t === 'uh' || t === 'ut' || t === 'pb';
     if (!ok) continue;
     let id = typeof b.id === 'string' && b.id.length <= 40 ? b.id : '';
     if (!id || seen.has(id)) id = 'u' + Date.now().toString(36) + out.length;
@@ -5505,7 +5531,17 @@ function sanitizeCGBlocks(list){
     const n = {id, t}; if (k) n.k = k;
     if ((t === 'h' || t === 'uh') && typeof b.text === 'string') n.text = b.text.slice(0, 200);
     if (t === 'ut' && typeof b.text === 'string') n.text = b.text.slice(0, 8000);
+    if (t === 'img'){ if (typeof b.cap === 'string') n.cap = b.cap.slice(0, 300); n.size = ['s', 'm', 'l'].includes(b.size) ? b.size : 'l'; }
     out.push(n);
+  }
+  return out;
+}
+// The pictures of the guide (kept apart from the blocks, so the undo snapshots can leave them out): {id: {data, w, h}}.
+function sanitizeCGImages(o){
+  const out = {};
+  if (o && typeof o === 'object') for (const [id, v] of Object.entries(o).slice(0, 40)){
+    if (id.length <= 40 && v && typeof v.data === 'string' && v.data.length < 700000 && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v.data))
+      out[id] = {data: v.data, w: Math.max(1, Math.min(8000, Math.round(+v.w) || 1)), h: Math.max(1, Math.min(8000, Math.round(+v.h) || 1))};
   }
   return out;
 }
@@ -5518,7 +5554,7 @@ function sanitizeCG(o){
     if (o.off && o.off[k]) off[k] = true;
   }
   return {event: str(o.event, 120), contact: str(o.contact, 200), due: str(o.due, 80), deliver: o.deliver === 'screens' ? 'screens' : 'canvas',
-    codec: CG_CODECS[o.codec] ? o.codec : 'prores', fps: CG_FPS.includes(o.fps) ? o.fps : '30', text, off, blocks: sanitizeCGBlocks(o.blocks),
+    codec: CG_CODECS[o.codec] ? o.codec : 'prores', fps: CG_FPS.includes(o.fps) ? o.fps : '30', text, off, blocks: sanitizeCGBlocks(o.blocks), images: sanitizeCGImages(o.images), started: !!o.started,
     // PowerPoint: a slide size for each screen, or one slide shape (a ratio like 3 : 1, or a pixel size) for every slide.
     ppt: o.ppt === 'custom' ? 'custom' : 'screens', pw: cgNum(o.pw, 16), ph: cgNum(o.ph, 9)};
 }
@@ -5657,8 +5693,8 @@ function save(){
 const hist = {past: [], future: [], cur: null, t: 0};
 let lastTyped = -1e9;
 document.addEventListener('input', e => { const el = e.target; if ((el.tagName === 'INPUT' && (el.type === 'text' || el.type === 'range' || el.type === 'color')) || el.tagName === 'TEXTAREA') lastTyped = performance.now(); }, true);
-// The logo's picture is left out of the snapshots (it can be large, and there are up to 200 of them); the current logo is kept on undo and redo.
-const histSnap = () => JSON.stringify(Object.assign({}, S, {sel: undefined, pdfx: S.pdfx && Object.assign({}, S.pdfx, {logo: S.pdfx.logo ? Object.assign({}, S.pdfx.logo, {data: ''}) : null})}));
+// The logo's picture and the content guide's pictures are left out of the snapshots (they can be large, and there are up to 200 of them); the current ones are kept on undo and redo.
+const histSnap = () => JSON.stringify(Object.assign({}, S, {sel: undefined, cg: S.cg && Object.assign({}, S.cg, {images: {}}), pdfx: S.pdfx && Object.assign({}, S.pdfx, {logo: S.pdfx.logo ? Object.assign({}, S.pdfx.logo, {data: ''}) : null})}));
 function histCommit(){
   clearTimeout(hist.t);
   const j = histSnap(); if (j === hist.cur) return;
@@ -5678,6 +5714,7 @@ function histGo(back){
   const sel = S.sel, n = sanitize(JSON.parse(hist.cur)); if (!n) return;
   if (n.screens.some(x => x.id === sel)) n.sel = sel;
   n.pdfx.logo = S.pdfx ? S.pdfx.logo : null;
+  if (S.cg) n.cg.images = S.cg.images;
   S = n;
   if (!pop.hidden) closeGapEditor();
   closeCtx(); refreshAll();
@@ -9684,6 +9721,7 @@ function pdxClose(){
   if (!pdx) return;
   const api = pdx.api; clearTimeout(pdx.timer); pdx.seq++; pdx = null;
   $('#pdx').hidden = true; specCache.clear(); cgMemo = {};
+  if (api === cgApiNow) cgPruneImages();
   if (api.onClose) api.onClose();
   if (api.focus) api.focus();
 }
@@ -9724,8 +9762,9 @@ async function pdxSave(){
   } catch (e) { if (api.fail) api.fail(e); else bigFail(e); }
   finally { me.saving = false; btn.textContent = label; if (pdx === me){ pdxStatus(); pdxSoon(0); } }
 }
-// The logo is shrunk to a few hundred pixels and kept inside the guide, so it stays small in the saved file and the browser.
-async function pdxLoadLogo(file){
+// A picture file shrunk to fit maxW × maxH and under `limit` characters of data, as {data, w, h}. It is kept inside the guide, so it stays
+// small in the saved file and the browser. PNG keeps see-through areas; if that is too big it becomes a JPEG on white.
+async function pdxShrink(file, maxW, maxH, limit){
   const url = URL.createObjectURL(file);
   try {
     const img = new Image(); img.src = url; await img.decode();
@@ -9735,18 +9774,22 @@ async function pdxLoadLogo(file){
       const c = cv.getContext('2d'); if (white){ c.fillStyle = '#fff'; c.fillRect(0, 0, cv.width, cv.height); }
       c.imageSmoothingQuality = 'high'; c.drawImage(img, 0, 0, cv.width, cv.height); return cv;
     };
-    let k = Math.min(1, 900 / w0, 400 / h0), out = null;
-    for (let tries = 0; tries < 5 && !out; tries++, k *= .75){
+    let k = Math.min(1, maxW / w0, maxH / h0), out = null;
+    for (let tries = 0; tries < 6 && !out; tries++, k *= .75){
       const png = draw(k, false), d = png.toDataURL('image/png');
-      if (d.length < 400000) out = {data: d, w: png.width, h: png.height};
-      else { const jp = draw(k, true), j = jp.toDataURL('image/jpeg', .9); if (j.length < 400000) out = {data: j, w: jp.width, h: jp.height}; }
+      if (d.length < limit) out = {data: d, w: png.width, h: png.height};
+      else { const jp = draw(k, true), j = jp.toDataURL('image/jpeg', .88); if (j.length < limit) out = {data: j, w: jp.width, h: jp.height}; }
     }
     if (!out) throw new Error('too big');
-    const old = pdxS().logo || {};
+    return out;
+  } finally { URL.revokeObjectURL(url); }
+}
+async function pdxLoadLogo(file){
+  try {
+    const out = await pdxShrink(file, 900, 400, 400000), old = pdxS().logo || {};
     pdxS().logo = {data: out.data, w: out.w, h: out.h, size: old.size || 'm'};
     save(); pdxLogoUI(); pdxSoon(0);
   } catch (e) { toast('That picture couldn\'t be used as a logo. Choose a PNG, JPEG or WebP picture.'); }
-  finally { URL.revokeObjectURL(url); }
 }
 function pdxLogoUI(){
   const lg = pdxS().logo;
@@ -10140,11 +10183,11 @@ function cgPages(x){
   };
   // A picture across the width with a caption under it. It shrinks to fit the rest of the page if it can stay a
   // useful size there; otherwise it starts a new page.
-  const picture = (pic, cap) => {
-    const CF = `400 ${pt(9)}px ${BODY}`, capLines = wrap(cap, CF, CW), capH = capLines.length * pt(13) + pt(16);
-    let k = Math.min(CW / pic.width, (bottom - top) * 0.6 / pic.height);
+  const picture = (pic, cap, fr = 1) => {   // fr: the share of the page width it may take
+    const CF = `400 ${pt(9)}px ${BODY}`, capLines = cap ? wrap(cap, CF, CW) : [], capH = capLines.length * pt(13) + pt(cap ? 16 : 6);
+    let k = Math.min(CW * fr / pic.width, (bottom - top) * 0.6 / pic.height);
     if (y + pic.height * k + capH > bottom){
-      const kr = Math.min(CW / pic.width, (bottom - y - capH) / pic.height);
+      const kr = Math.min(CW * fr / pic.width, (bottom - y - capH) / pic.height);
       if (kr * pic.height >= (bottom - top) * 0.28) k = kr; else page();
     }
     const dw = pic.width * k, dh = pic.height * k, xx = M + (CW - dw) / 2;
@@ -10176,6 +10219,7 @@ function cgPages(x){
     else if (b.t === 'facts') facts(cgVideoFacts(x));
     else if (b.t === 'tbl'){ const d = b.k === 'screens' ? cgScreensTable(x) : cgPptTable(x); if (d.facts) facts(d.facts); else table(d.head, d.rows); }
     else if (b.t === 'pic'){ const pc = cgPicture(b.k, x); if (pc) picture(pc.cv, pc.cap); }
+    else if (b.t === 'img'){ const im = cgS().images[b.k], ie = cgImgEls.get(b.k); if (im && ie && ie.data === im.data) picture(ie.el, b.cap || '', {s: .4, m: .65, l: 1}[b.size] || 1); }
   }
 
   // Footer with page numbers, once the page count is known.
@@ -10190,7 +10234,19 @@ function cgPages(x){
 // The content guide's part of the Edit PDF window (see Editable PDFs): its settings, then the editable text of every section.
 let cgMemo = {};   // the pictures drawn for the window, kept while it is open so a change to the text doesn't redraw them
 const cgMemoGet = (key, make) => cgMemo[key] || (cgMemo[key] = make());
+// The guide's own pictures, decoded ahead of drawing (the page drawing can't wait for them).
+const cgImgEls = new Map();
+async function cgPrepImages(){
+  const g = cgS();
+  for (const b of cgBlocks()){
+    const im = b.t === 'img' && g.images[b.k]; if (!im) continue;
+    const have = cgImgEls.get(b.k); if (have && have.data === im.data) continue;
+    const el = new Image(); el.src = im.data;
+    try { await el.decode(); cgImgEls.set(b.k, {data: im.data, el}); } catch (e) {}
+  }
+}
 async function cgMake(o){
+  await cgPrepImages();
   const x = cgCtx(); x.dpi = o.dpi;
   const pages = cgPages(x);
   return {count: pages.length, page: i => pages[i]};
@@ -10235,7 +10291,18 @@ function cgApi(){
     deliver: blob => offer(`${slug(cgCtx().event)}-content-guide.pdf`, blob, () => toast('Saving files isn\'t available here. Open this page on its own (outside the viewer) to save the PDF.')),
     focus: () => $('#btnCG').focus({preventScroll: true})};
 }
-$('#btnCG').addEventListener('click', () => { cgMemo = {}; pdxOpen('cg', cgApi()); });
+let cgApiNow = null;
+$('#btnCG').addEventListener('click', () => {
+  cgMemo = {};
+  const g = cgS();
+  if (!g.started){   // the first time this guide is opened: start from the template marked "for new guides", if the guide is still untouched
+    g.started = true;
+    const def = cgTplList().find(t => t.id === cgTplDefaultId());
+    if (def && !cgTplIsCustom()){ cgTplApply(def); toast(`Started from your template “${def.name}”.`); }
+    save();
+  }
+  cgApiNow = cgApi(); pdxOpen('cg', cgApiNow);
+});
 /* ---------- Content guide: editing the document ---------- */
 // The "Edit the guide" view: the blocks of the guide on a white page. Text is edited in place, blocks move, go and come back, and
 // the person adds headings, text and page breaks of their own. The first change to the order stores the list in S.cg.blocks.
@@ -10260,6 +10327,11 @@ function cgDocData(d){
 }
 const cgTextOf = (b, x) => b.t === 'txt' ? cgText(b.k, x) : (b.text || '');
 function cgBlockBody(b, x){
+  if (b.t === 'img'){
+    const im = cgS().images[b.k]; if (!im) return '<p class="cgb-hint">This picture is missing. Use Replace picture to choose it again.</p>';
+    const sz = b.size || 'l', opt = (v, t) => `<option value="${v}"${sz === v ? ' selected' : ''}>${t}</option>`;
+    return `<div class="cgb-img"><img src="${im.data}" alt="" style="width:${{s: 40, m: 65, l: 100}[sz] || 100}%"><div class="cgb-imgrow"><input class="cgb-cap" data-cgf="cap" maxlength="300" placeholder="Caption (optional)" value="${esc(b.cap || '')}" aria-label="Picture caption"><select data-cgf="size" aria-label="Picture size">${opt('s', 'Small')}${opt('m', 'Medium')}${opt('l', 'Full width')}</select></div></div>`;
+  }
   if (b.t === 'h' || b.t === 'uh') return `<input class="cgb-h" data-cgf="title" value="${esc(b.text ?? (b.t === 'h' ? cgSecTitle(b.k) : ''))}" placeholder="Heading" maxlength="200" aria-label="Heading">`;
   if (b.t === 'txt' || b.t === 'ut'){ const t = cgTextOf(b, x); return `<div class="cgb-t${t.trim() ? '' : ' empty'}" data-cgf="text" tabindex="0" role="textbox" aria-label="Text. Press Enter to edit it.">${cgMarkupHtml(t)}</div>`; }
   if (b.t === 'pb') return '<div class="cgb-pb">Page break: what follows starts a new page</div>';
@@ -10271,15 +10343,16 @@ function cgDocRender(x){
   const root = $('#cgDoc'); if (!root) return;
   x = x || cgCtx();
   const g = cgS(), blocks = cgBlocks(), scroll = $('#pdxPaneEdit').parentNode.scrollTop;
-  const label = b => b.t === 'h' || b.t === 'uh' ? 'Heading' : b.t === 'txt' || b.t === 'ut' ? 'Text' : b.t === 'pb' ? 'Page break' : CG_LABELS[b.t + ':' + b.k] + ' · made from your layout';
+  const label = b => b.t === 'h' || b.t === 'uh' ? 'Heading' : b.t === 'txt' || b.t === 'ut' ? 'Text' : b.t === 'pb' ? 'Page break' : b.t === 'img' ? 'Picture' : CG_LABELS[b.t + ':' + b.k] + ' · made from your layout';
   const note = b => b.k === 'ppt' && g.off.ppt ? 'Left out: PowerPoint is switched off in the guide settings.' : b.t === 'pic' && b.k === 'canvas' && !x.canvas ? 'Not used: each screen gets its own file.' : '';
   const cover = `<div class="cgb-cover"><div class="cgb-cl">Content guide</div><div class="cgb-ct">${esc(x.event)}</div><div class="cgb-cd">${esc((S.layouts.length > 1 ? curLayout().name + ' · ' : '') + new Date().toLocaleDateString(undefined, {year: 'numeric', month: 'long', day: 'numeric'}))}</div>${cgDocData({facts: cgCoverFacts(x)})}<p class="cgb-hint">The first page's title and box come from the guide settings on the left.</p></div>`;
   root.innerHTML = cover + `<div class="cgb-add"><button type="button" class="btn cg-sm" id="cgAddTop">＋ Add at the top</button></div>`
     + blocks.map((b, i) => {
-      const user = b.t === 'uh' || b.t === 'ut', nt = note(b), edited = b.t === 'txt' && typeof g.text[b.k] === 'string';
+      const user = b.t === 'uh' || b.t === 'ut' || b.t === 'img', nt = note(b), edited = b.t === 'txt' && typeof g.text[b.k] === 'string';
       return `<section class="cgb${nt ? ' dim' : ''}" data-bi="${i}"><div class="cgb-bar"><span class="cgb-lab">${esc(label(b))}</span>`
         + `<button type="button" data-cgact="up" title="Move up" aria-label="Move up"${i ? '' : ' disabled'}>▲</button><button type="button" data-cgact="down" title="Move down" aria-label="Move down"${i < blocks.length - 1 ? '' : ' disabled'}>▼</button>`
         + `<button type="button" data-cgact="add" title="Add something below">＋ Add below</button>`
+        + (b.t === 'img' ? '<button type="button" data-cgact="replace" title="Choose a different picture">Replace picture</button>' : '')
         + (user ? '<button type="button" data-cgact="dup" title="Copy this block">Copy</button>' : '')
         + (b.t === 'txt' ? `<button type="button" data-cgact="reset" title="Back to the standard text, which follows the guide settings"${edited ? '' : ' hidden'}>Reset text</button>` : '')
         + '<button type="button" data-cgact="del" title="Delete this block">Delete</button></div>'
@@ -10308,19 +10381,20 @@ function cgEditText(sec, tx){
   ta.addEventListener('blur', () => { const cur = cgBlocks()[i]; if (!cur) return; const body = sec.querySelector('.cgb-body'); if (body) body.innerHTML = cgBlockBody(cur, cgCtx()); });
 }
 function cgDocChanged(){ save(); cgDocRender(); }
-let cgAddAt = -1;
+let cgAddAt = -1, cgPendingImg = null;
 function cgOpenAddMenu(at, anchor){
   cgAddAt = at;
   const have = new Set(cgBlocks().map(b => b.id)), missing = cgDefaultBlocks().filter(b => !have.has(b.id));
   const lab = b => b.t === 'h' ? 'Heading: ' + cgSecTitle(b.k) : b.t === 'txt' ? 'Text of: ' + cgSecTitle(b.k) : CG_LABELS[b.t + ':' + b.k];
   const m = $('#cgAddMenu');
-  m.innerHTML = '<button type="button" data-cgadd="uh">Heading</button><button type="button" data-cgadd="ut">Text</button><button type="button" data-cgadd="pb">Page break</button>'
+  m.innerHTML = '<button type="button" data-cgadd="uh">Heading</button><button type="button" data-cgadd="ut">Text</button><button type="button" data-cgadd="img">Picture…</button><button type="button" data-cgadd="pb">Page break</button>'
     + (missing.length ? '<div class="cgm-h">Put back something you deleted</div>' + missing.map(b => `<button type="button" data-cgadd="restore:${esc(b.id)}">${esc(lab(b))}</button>`).join('') : '');
   const r = anchor.getBoundingClientRect(); m.hidden = false;
   m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + 'px';
   m.style.top = Math.max(8, Math.min(r.bottom + 4, innerHeight - m.offsetHeight - 8)) + 'px';
 }
 function cgDocAdd(what){
+  if (what === 'img'){ $('#cgAddMenu').hidden = true; cgPendingImg = {at: cgAddAt}; $('#cgImgFile').click(); return; }
   const bl = cgEditBlocks(); let nb;
   if (what.startsWith('restore:')) nb = cgDefaultBlocks().find(b => b.id === what.slice(8));
   else nb = {id: 'u' + nid(), t: what, ...(what === 'uh' || what === 'ut' ? {text: ''} : {})};
@@ -10334,6 +10408,7 @@ function cgDocAdd(what){
 function cgDocAct(act, i, el){
   const g = cgS();
   if (act === 'add'){ cgOpenAddMenu(i, el); return; }
+  if (act === 'replace'){ cgPendingImg = {replace: i}; $('#cgImgFile').click(); return; }
   const bl = cgEditBlocks(), b = bl[i]; if (!b) return;
   if (act === 'up' && i > 0){ [bl[i - 1], bl[i]] = [bl[i], bl[i - 1]]; }
   else if (act === 'down' && i < bl.length - 1){ [bl[i + 1], bl[i]] = [bl[i], bl[i + 1]]; }
@@ -10351,7 +10426,7 @@ function cgDocAct(act, i, el){
     if (e.target.id === 'cgAddTop'){ cgOpenAddMenu(-1, e.target); return; }
     if (e.target.id === 'cgAddEnd'){ cgOpenAddMenu(cgBlocks().length - 1, e.target); return; }
     if (e.target.id === 'cgResetDoc'){
-      if (confirm('Put the whole guide back to its standard order and text? Your changes to its text, headings and blocks will be lost. (Undo can bring them back.)')){ const g = cgS(); g.blocks = undefined; g.text = {}; cgDocChanged(); }
+      cgAsk('Put the whole guide back to its standard order and text? Your changes to its text, headings, pictures and blocks will be lost. (Undo can bring them back.)', 'Reset', () => { const g = cgS(); g.blocks = undefined; g.text = {}; cgDocChanged(); });
       return;
     }
     const tx = e.target.closest('.cgb-t'); if (tx && sec) cgEditText(sec, tx);
@@ -10365,14 +10440,17 @@ function cgDocAct(act, i, el){
     const t = e.target, sec = t.closest('.cgb'); if (!sec) return;
     const i = +sec.dataset.bi, g = cgS(), b = cgBlocks()[i]; if (!b) return;
     if (t.dataset.cgf === 'title') cgEditBlocks()[i].text = t.value.slice(0, 200);
+    else if (t.dataset.cgf === 'cap') cgEditBlocks()[i].cap = t.value.slice(0, 300);
     else if (t.tagName === 'TEXTAREA'){
       if (b.t === 'txt'){ g.text[b.k] = t.value.slice(0, 8000); const r = sec.querySelector('[data-cgact="reset"]'); if (r) r.hidden = false; }
       else cgEditBlocks()[i].text = t.value.slice(0, 8000);
     } else return;
     save();
   });
-  doc.addEventListener('change', e => {   // a heading left empty goes back to its standard title
-    const t = e.target, sec = t.closest('.cgb'); if (!sec || t.dataset.cgf !== 'title') return;
+  doc.addEventListener('change', e => {   // a heading left empty goes back to its standard title; a picture's size
+    const t = e.target, sec = t.closest('.cgb'); if (!sec) return;
+    if (t.dataset.cgf === 'size'){ const b = cgEditBlocks()[+sec.dataset.bi]; if (b){ b.size = t.value; cgDocChanged(); } return; }
+    if (t.dataset.cgf !== 'title') return;
     const b = cgEditBlocks()[+sec.dataset.bi]; if (b && b.t === 'h' && !t.value.trim()){ delete b.text; cgDocChanged(); }
   });
   $('#cgAddMenu').addEventListener('keydown', e => { if (e.key === 'Escape'){ e.stopPropagation(); e.currentTarget.hidden = true; } });   // closes the menu, not the window
@@ -10380,6 +10458,114 @@ function cgDocAct(act, i, el){
   document.addEventListener('click', e => { const m = $('#cgAddMenu'); if (!m.hidden && !m.contains(e.target) && !e.target.closest('[data-cgact="add"],#cgAddTop,#cgAddEnd')) m.hidden = true; });
 }
 
+
+// Pictures nothing uses any more (deleted blocks) are dropped when the window closes, so they don't fill the browser's storage.
+const CG_PIC_BUDGET = 3000000;   // characters of picture data a guide may hold
+function cgPruneImages(){
+  const g = cgS(), used = new Set(cgBlocks().filter(b => b.t === 'img').map(b => b.k));
+  for (const id of Object.keys(g.images)) if (!used.has(id)) delete g.images[id];
+}
+$('#cgImgFile').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; e.target.value = '';
+  const job = cgPendingImg; cgPendingImg = null; if (!f || !job) return;
+  try {
+    cgPruneImages();
+    const out = await pdxShrink(f, 1600, 1600, 420000), g = cgS(), bl = cgEditBlocks();
+    const old = job.replace != null && bl[job.replace] && g.images[bl[job.replace].k];
+    const total = Object.values(g.images).reduce((a, v) => a + v.data.length, 0) - (old ? old.data.length : 0);
+    if (total + out.data.length > CG_PIC_BUDGET){ toast('The guide has too many pictures for this browser to keep. Delete one, or use a smaller picture.'); return; }
+    const id = 'i' + nid(); g.images[id] = out;
+    if (job.replace != null && bl[job.replace]) bl[job.replace].k = id;
+    else bl.splice((job.at ?? bl.length - 1) + 1, 0, {id: 'u' + nid(), t: 'img', k: id, size: 'l', cap: ''});
+    cgDocChanged();
+  } catch (err) { toast('That picture couldn\'t be used. Choose a PNG, JPEG, WebP or other picture file.'); }
+});
+
+/* ---------- Content guide: templates ---------- */
+// A template is a guide's order, text, headings and pictures (not the event name, contact, due date or video settings, which belong to
+// one show). Templates are kept in this browser and can be saved as a file to carry to another browser or computer. One of them can be
+// marked "for new guides": a guide nobody has changed yet starts from it.
+const CG_TPL_KEY = 'pp-cg-templates', CG_TPL_DEF = 'pp-cg-default-template';
+function cgTplClean(t){
+  if (!t || typeof t !== 'object' || typeof t.name !== 'string' || !Array.isArray(t.blocks)) return null;
+  const c = sanitizeCG({blocks: t.blocks, text: t.text, images: t.images}), blocks = c.blocks || [], images = {};
+  for (const b of blocks) if (b.t === 'img' && c.images[b.k]) images[b.k] = c.images[b.k];
+  return {id: typeof t.id === 'string' && t.id.length <= 40 ? t.id : 't' + nid(), name: t.name.trim().slice(0, 60) || 'Template', savedAt: +t.savedAt || 0, blocks, text: c.text, images};
+}
+function cgTplList(){ try { const a = JSON.parse(localStorage.getItem(CG_TPL_KEY) || '[]'); return (Array.isArray(a) ? a : []).map(cgTplClean).filter(Boolean); } catch (e){ return []; } }
+function cgTplStore(list){ try { localStorage.setItem(CG_TPL_KEY, JSON.stringify(list)); return true; } catch (e){ return false; } }
+const cgTplDefaultId = () => { try { return localStorage.getItem(CG_TPL_DEF) || ''; } catch (e){ return ''; } };
+function cgTplSetDefault(id){ try { if (id) localStorage.setItem(CG_TPL_DEF, id); else localStorage.removeItem(CG_TPL_DEF); } catch (e){} }
+function cgTplFromGuide(name){
+  const g = cgS(), blocks = cgBlocks().map(b => Object.assign({}, b)), images = {};
+  for (const b of blocks) if (b.t === 'img' && g.images[b.k]) images[b.k] = g.images[b.k];
+  return {id: 't' + nid(), name: name.trim().slice(0, 60) || 'Template', savedAt: Date.now(), blocks, text: Object.assign({}, g.text), images};
+}
+function cgTplApply(t){
+  const g = cgS();
+  g.blocks = t.blocks.map(b => Object.assign({}, b)); g.text = Object.assign({}, t.text);
+  for (const id of Object.keys(t.images)) g.images[id] = t.images[id];
+}
+const cgTplIsCustom = () => { const g = cgS(); return !!g.blocks || Object.keys(g.text).length > 0; };
+const cgTplFile = t => JSON.stringify({format: 'pixelplanner-content-guide-template', version: 1, name: t.name, savedAt: t.savedAt, blocks: t.blocks, text: t.text, images: t.images}, null, 2);
+function cgTplDownload(t){ return offer(`${slug(t.name)}-guide-template.json`, cgTplFile(t), () => toast('Saving files isn\'t available here. Open this page on its own (outside the viewer) to save the file.')); }
+// A question answered inside the window (the viewer blocks the browser's own confirm box).
+let cgAskFn = null;
+function cgAsk(msg, okLabel, fn){ cgAskFn = fn; $('#cgAskMsg').textContent = msg; $('#cgAskOk').textContent = okLabel; $('#cgAsk').hidden = false; $('#cgAskNo').focus({preventScroll: true}); }
+function cgTplShow(panel){
+  for (const id of ['cgTplSavePanel', 'cgTplUsePanel']) $('#' + id).hidden = id !== panel;
+  $('#cgAsk').hidden = true;
+  if (panel === 'cgTplSavePanel'){ $('#cgTplName').value = ''; $('#cgTplName').focus({preventScroll: true}); }
+  if (panel === 'cgTplUsePanel') cgTplItems();
+}
+function cgTplItems(){
+  const list = cgTplList(), def = cgTplDefaultId();
+  $('#cgTplItems').innerHTML = list.length ? list.map(t => `<div class="cgtpl-item" data-tid="${esc(t.id)}"><span class="cgtpl-n">${esc(t.name)}${t.id === def ? ' <em>· used for new guides</em>' : ''}</span>`
+    + `<button type="button" class="btn cg-sm" data-tpl="use">Use</button><button type="button" class="btn cg-sm" data-tpl="def">${t.id === def ? 'Stop using for new guides' : 'Use for new guides'}</button>`
+    + '<button type="button" class="btn cg-sm" data-tpl="dl">Download</button><button type="button" class="btn cg-sm" data-tpl="del">Delete</button></div>').join('')
+    : '<p class="hint">No templates yet. Use Save as template… to keep this guide\'s layout and text for later.</p>';
+}
+{
+  $('#cgTplSave').addEventListener('click', () => cgTplShow('cgTplSavePanel'));
+  $('#cgTplUse').addEventListener('click', () => cgTplShow('cgTplUsePanel'));
+  $('#cgTplSaveNo').addEventListener('click', () => { $('#cgTplSavePanel').hidden = true; });
+  $('#cgTplUseNo').addEventListener('click', () => { $('#cgTplUsePanel').hidden = true; });
+  $('#cgTplSaveGo').addEventListener('click', () => {
+    const name = $('#cgTplName').value.trim(); if (!name){ toast('Type a name for the template.'); $('#cgTplName').focus(); return; }
+    cgPruneImages();
+    const t = cgTplFromGuide(name), list = cgTplList(), at = list.findIndex(x => x.name.toLowerCase() === name.toLowerCase());
+    if (at >= 0){ t.id = list[at].id; list[at] = t; } else list.push(t);
+    if (cgTplStore(list)){ $('#cgTplSavePanel').hidden = true; toast(at >= 0 ? `Updated the template “${t.name}”.` : `Saved the template “${t.name}”. Find it under Templates….`); }
+    else toast('This browser has no room to keep the template. Use Download as a file instead.');
+  });
+  $('#cgTplSaveFile').addEventListener('click', () => { const name = $('#cgTplName').value.trim(); if (!name){ toast('Type a name for the template.'); $('#cgTplName').focus(); return; } cgPruneImages(); cgTplDownload(cgTplFromGuide(name)); });
+  $('#cgTplName').addEventListener('keydown', e => { if (e.key === 'Enter'){ e.preventDefault(); $('#cgTplSaveGo').click(); } });
+  $('#cgTplOpen').addEventListener('click', () => $('#cgTplFile').click());
+  $('#cgTplFile').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return;
+    try {
+      const raw = JSON.parse(await f.text());
+      if (!raw || raw.format !== 'pixelplanner-content-guide-template') throw new Error('not a template');
+      const t = cgTplClean(raw); if (!t) throw new Error('bad template');
+      const list = cgTplList(); t.id = 't' + nid(); let n = t.name, i = 2; while (list.some(x => x.name.toLowerCase() === n.toLowerCase())) n = `${t.name} (${i++})`; t.name = n;
+      list.push(t);
+      if (!cgTplStore(list)){ toast('This browser has no room to keep the template.'); return; }
+      cgTplItems(); toast(`Added the template “${t.name}”.`);
+    } catch (err) { toast('That file isn\'t a content guide template.'); }
+  });
+  $('#cgTplItems').addEventListener('click', e => {
+    const b = e.target.closest('[data-tpl]'), row = e.target.closest('[data-tid]'); if (!b || !row) return;
+    const list = cgTplList(), t = list.find(x => x.id === row.dataset.tid); if (!t) return;
+    if (b.dataset.tpl === 'use'){
+      const go = () => { cgTplApply(t); $('#cgTplUsePanel').hidden = true; cgDocChanged(); toast(`Using the template “${t.name}”.`); };
+      if (cgTplIsCustom()) cgAsk(`Replace this guide's order, text and pictures with the template “${t.name}”? (Undo can bring them back.)`, 'Replace', go); else go();
+    } else if (b.dataset.tpl === 'def'){ cgTplSetDefault(cgTplDefaultId() === t.id ? '' : t.id); cgTplItems(); }
+    else if (b.dataset.tpl === 'dl') cgTplDownload(t);
+    else if (b.dataset.tpl === 'del') cgAsk(`Delete the template “${t.name}”? This can't be undone.`, 'Delete', () => { cgTplStore(list.filter(x => x.id !== t.id)); if (cgTplDefaultId() === t.id) cgTplSetDefault(''); cgTplItems(); });
+  });
+  $('#cgAskOk').addEventListener('click', () => { const fn = cgAskFn; cgAskFn = null; $('#cgAsk').hidden = true; if (fn) fn(); });
+  $('#cgAskNo').addEventListener('click', () => { cgAskFn = null; $('#cgAsk').hidden = true; });
+}
 /* ---------- PowerPoint template (.potx / .pptx) ---------- */
 // A small ZIP writer (Office files are ZIP archives of XML). Entries are deflated when the browser can.
 async function zipFiles(files){
